@@ -330,6 +330,11 @@ export default function Goh2Page() {
                     </div>
                     {chosenOpt.good ? (
                       <>
+                        {curScene.decision.reply && (
+                          <p style={{ margin: '0 0 8px', fontSize: 14.5, fontStyle: 'italic', color: 'var(--espresso)' }}>
+                            <strong>{curScene.decision.reply.who}:</strong> “{tGoh2(curScene.decision.reply.key, lang)}”
+                          </p>
+                        )}
                         <p style={{ margin: '0 0 8px', fontSize: 14.5 }}>{tGoh2(curScene.decision.feedback, lang)}</p>
                         <p style={{ margin: '0 0 14px', fontSize: 13.5, color: 'var(--orange-900)', fontWeight: 700 }}>
                           Key Learning: {tGoh2(curScene.decision.learning, lang)}

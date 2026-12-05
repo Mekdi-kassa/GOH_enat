@@ -172,6 +172,7 @@ function buildEnvironment(bg) {
 
 export default function Stage3D({ cast = ['hana'], speaker = 'hana', bg = 'campus' }) {
   const mountRef = useRef(null);
+  const castKey = (cast || ['hana']).join(',');
 
   useEffect(() => {
     const container = mountRef.current;
@@ -216,7 +217,7 @@ export default function Stage3D({ cast = ['hana'], speaker = 'hana', bg = 'campu
     scene.add(buildEnvironment(bg));
 
     const actors = [];
-    const list = cast.length ? cast : ['hana'];
+    const list = castKey ? castKey.split(',') : ['hana'];
     const spacing = 1.45;
     list.forEach((who, idx) => {
       const mesh = buildCharacterMesh(who, who === speaker);
@@ -293,7 +294,7 @@ export default function Stage3D({ cast = ['hana'], speaker = 'hana', bg = 'campu
       window.removeEventListener('resize', onResize);
       renderer.dispose();
     };
-  }, [cast, speaker, bg]);
+  }, [castKey, speaker, bg]);
 
   return (
     <div style={{ position: 'relative', width: '100%', height: 290, background: '#fff1e3', cursor: 'grab' }}>
