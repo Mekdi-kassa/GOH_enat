@@ -136,7 +136,7 @@ export default function AppShell({ children }) {
             </div>
             <div style={{ textAlign: 'left' }}>
               <div style={{ fontSize: 21, fontWeight: 800, color: 'var(--espresso)', lineHeight: 1.05 }}>Goh</div>
-              <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--orange-700)' }}>{tr('young_women_tag')}</div>
+              <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--orange-700)' }} className="hide-mobile">{tr('young_women_tag')}</div>
             </div>
           </button>
 
@@ -185,6 +185,7 @@ export default function AppShell({ children }) {
             >
               <Globe size={14} color="var(--orange-600)" />
               <select
+                className="mobile-lang-select"
                 value={lang}
                 onChange={(e) => setLang(e.target.value)}
                 aria-label={tr('language')}
@@ -208,7 +209,7 @@ export default function AppShell({ children }) {
 
             <button
               onClick={() => navigate('login')}
-              className="shape-pill"
+              className="shape-pill hide-mobile"
               style={{
                 background: auth ? 'var(--orange-100)' : '#fff',
                 color: 'var(--orange-800)',
@@ -252,7 +253,7 @@ export default function AppShell({ children }) {
 
             <button
               onClick={() => navigate('login')}
-              className="shape-pill"
+              className="shape-pill hide-mobile"
               style={{
                 background: auth ? 'var(--orange-100)' : '#fff',
                 color: 'var(--orange-800)',
@@ -348,6 +349,22 @@ export default function AppShell({ children }) {
                 </button>
               ))
               }
+              <button
+                onClick={() => handleNav('login')}
+                style={{
+                  textAlign: 'left',
+                  padding: '10px 14px',
+                  borderRadius: 12,
+                  border: 'none',
+                  background: route.page === 'login' ? 'var(--orange-100)' : 'var(--orange-50)',
+                  color: 'var(--orange-800)',
+                  fontWeight: 700,
+                  fontSize: 14.5,
+                  cursor: 'pointer',
+                }}
+              >
+                {auth ? `@${auth.username}` : 'Sign In (Encrypted Vault)'}
+              </button>
             </div >
           )
         }
