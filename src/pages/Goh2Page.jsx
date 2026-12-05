@@ -93,9 +93,18 @@ export default function Goh2Page() {
     if (!line) return;
     const text = tGoh2(line.key, lang);
     const v = line.who === 'dawit' || line.who === 'elder' ? 'Charon' : 'Kore';
+    let cancelled = false;
     setVoiceLoading(true);
-    speakText(text, lang, () => setVoiceLoading(false), v);
-    return () => stopSpeech();
+    speakText(text, lang, () => {
+      if (!cancelled) setVoiceLoading(false);
+    }, v).then((ok) => {
+      if (!ok && !cancelled) setVoiceLoading(false);
+    });
+    return () => {
+      cancelled = true;
+      stopSpeech();
+      setVoiceLoading(false);
+    };
   }, [autoVoice, mode, storyDone, inDecision, sceneIdx, lineIdx, lang]);
 
   const resetStory = () => {

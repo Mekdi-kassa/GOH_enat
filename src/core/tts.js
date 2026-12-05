@@ -56,7 +56,7 @@ export async function speakText(text, lang = 'en', onEnd, voice = 'Kore') {
         return true;
       }
     } catch {
-      // Fall back to Web Speech API if offline or blocked
+      stopSpeech();
     }
   }
 
