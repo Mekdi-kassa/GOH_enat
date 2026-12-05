@@ -28,20 +28,20 @@ import mythsData from '../data/myths.json';
 
 const FEATURE_CARDS = [
   {
-    id: 'learn',
-    key: 'learn',
-    descKey: 'desc_learn',
-    icon: BookOpen,
-    shape: 'shape-squircle',
-    bg: 'linear-gradient(135deg, #ff7e29, #ea580c)',
-  },
-  {
     id: 'goh2',
     key: 'goh2_nav',
     descKey: 'desc_goh2',
     icon: Gamepad2,
     shape: 'shape-hex',
     bg: 'linear-gradient(135deg, #fb923c, #d9480f)',
+  },
+  {
+    id: 'learn',
+    key: 'learn',
+    descKey: 'desc_learn',
+    icon: BookOpen,
+    shape: 'shape-squircle',
+    bg: 'linear-gradient(135deg, #ff7e29, #ea580c)',
   },
   {
     id: 'checkin',
@@ -276,7 +276,11 @@ export default function HomePage() {
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              <button className="btn-orange" onClick={() => navigate('learn')}>
+              <button className="btn-orange" onClick={() => navigate('goh2')}>
+                <Gamepad2 size={17} />
+                {tr('play_3d_game_btn')}
+              </button>
+              <button className="btn-outline-orange" style={{ background: '#fff' }} onClick={() => navigate('learn')}>
                 <BookOpen size={17} />
                 {tr('explore_learn_btn')}
               </button>
