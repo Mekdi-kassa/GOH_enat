@@ -122,22 +122,56 @@ export default function TutorPage() {
 
     if (!reply) {
       const matches = searchCorpus(scrubbed);
-      reply =
-        matches.length > 0
-          ? {
-            isUser: false,
-            grounded: true,
-            scrubbed: wasScrubbed,
-            text: matches.map((m) => m.text).join('\n\n'),
-            sources: matches.map((m) => ({ id: m.id, title: m.title })),
+      const fallbackPassages = matches.length > 0 ? matches : (corpusData.passages || []).slice(0, 3);
+
+      if (isOnline) {
+        try {
+          const gRes = await fetch('/api/gemini-chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              mode: 'tutor',
+              lang,
+              message: scrubbed,
+              passages: fallbackPassages,
+              history: turns.slice(-6),
+            }),
+          });
+          if (gRes.ok) {
+            const gData = await gRes.json();
+            if (gData?.reply) {
+              reply = {
+                isUser: false,
+                grounded: matches.length > 0,
+                scrubbed: wasScrubbed,
+                text: gData.reply,
+                sources: matches.map((m) => ({ id: m.id, title: m.title })),
+              };
+            }
           }
-          : {
-            isUser: false,
-            grounded: false,
-            scrubbed: wasScrubbed,
-            text: 'I could not find a verified passage matching that exact question. You can try asking about emotional abuse, financial control, digital stalking, myths, or talk to a human support service.',
-            sources: [],
-          };
+        } catch {
+          // fall back to offline corpus text below
+        }
+      }
+
+      if (!reply) {
+        reply =
+          matches.length > 0
+            ? {
+              isUser: false,
+              grounded: true,
+              scrubbed: wasScrubbed,
+              text: matches.map((m) => m.text).join('\n\n'),
+              sources: matches.map((m) => ({ id: m.id, title: m.title })),
+            }
+            : {
+              isUser: false,
+              grounded: false,
+              scrubbed: wasScrubbed,
+              text: 'I could not find a verified passage matching that exact question. You can try asking about emotional abuse, financial control, digital stalking, myths, or talk to a human support service.',
+              sources: [],
+            };
+      }
     }
 
     setLoading(false);

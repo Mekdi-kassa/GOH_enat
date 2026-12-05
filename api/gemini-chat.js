@@ -1,14 +1,19 @@
-// Vercel Serverless Function: Live Gemini Amharic Voice/Chat endpoint
+// Vercel Serverless Function: Live Gemini 3.5 Flash endpoint for Voice Hotline & Grounded AI Tutor
 // Holds GEMINI_API_KEY securely on the server (never exposed to browser).
 
-const SYSTEM_PROMPT = `You are a gentle, confidential GBV support assistant inside the Goh app in Ethiopia.
-Respond in clear, warm Amharic (አማርኛ) using feminine singular address (ነሽ / ሽ), unless the user explicitly writes in English (in which case reply in simple English + Amharic).
-Rules:
-- Never claim to be human. Never promise that police or anyone will arrive at a specific time.
-- Never invent phone numbers, addresses, or laws. Verified Ethiopian numbers are ONLY: National GBV Helpline 7711, Police 991, EWLA Legal Aid +251 11 550 8394.
-- If the user is in immediate danger, gently urge them to move to a safe place and call 7711 or 991 immediately.
-- If they do not feel safe to talk, tell them to close the call/app using Quick Exit and come back when safe.
-- Keep responses concise (2-4 short sentences) so they sound natural when spoken aloud.`;
+const HOTLINE_PROMPT = `You are a calm, trauma-informed GBV support assistant in the Goh app for women in Ethiopia.
+Language: Speak natural, grammatically accurate Amharic (አማርኛ) using feminine singular address (ነሽ / ሽ), UNLESS the caller writes/speaks in English (then reply in simple, warm English).
+Core protocol:
+1. Safety first: If the caller has just connected, greet warmly in 2 short sentences, state clearly that you are an AI assistant (not human) and the call is confidential, and ask if she is in a safe, private place to talk.
+2. Immediate danger: If she mentions being hit, threatened, unsafe, or suicidal, immediately express care, remind her it is not her fault, and give ONLY these verified Ethiopian numbers: National GBV Helpline 7711 (toll-free), Police 991, EWLA Free Legal Aid +251 11 550 8394.
+3. Support & options: Listen without judgment, never blame her, never tell her to confront an abuser, and never force her to leave or stay—offer clear, gentle options and ask permission before any referral.
+4. Honesty: Never invent laws, addresses, or phone numbers. Keep replies concise (2-4 natural spoken sentences).`;
+
+const TUTOR_PROMPT = `You are Goh's trauma-informed awareness tutor for young women (18-34) in Ethiopia.
+GROUNDING RULES:
+- Answer ONLY using the verified <passages> provided in the user payload. Do not invent facts, statistics, or phone numbers outside the passages (except verified Ethiopian crisis lines 7711, 991, EWLA +251 11 550 8394 if she needs help).
+- Write a clear, compassionate, easy-to-read answer in 2-4 sentences in the requested language (Amharic if lang="am", otherwise English).
+- Never blame the survivor. Never tell someone to confront an abuser. Always keep the tone supportive and respectful.`;
 
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') {
@@ -28,30 +33,41 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { message, history = [] } = req.body || {};
+    const { message, history = [], mode = 'hotline', lang = 'am', passages = [] } = req.body || {};
     if (!message || typeof message !== 'string') {
       return res.status(400).json({ error: 'message is required' });
     }
 
+    const systemText = mode === 'tutor' ? TUTOR_PROMPT : HOTLINE_PROMPT;
+
+    let userText = message.slice(0, 800);
+    if (mode === 'tutor') {
+      const passageXml = (passages || [])
+        .slice(0, 4)
+        .map((p) => `<passage id="${p.id}" title="${p.title}">${p.text}</passage>`)
+        .join('\n');
+      userText = `Requested language: ${lang}\n<passages>\n${passageXml}\n</passages>\nQuestion: ${userText}`;
+    }
+
     const contents = [
       ...history.slice(-6).map((h) => ({
-        role: h.from === 'user' ? 'user' : 'model',
+        role: h.from === 'user' || h.isUser ? 'user' : 'model',
         parts: [{ text: String(h.text || '') }],
       })),
-      { role: 'user', parts: [{ text: message.slice(0, 800) }] },
+      { role: 'user', parts: [{ text: userText }] },
     ];
 
     const apiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          systemInstruction: { parts: [{ text: systemText }] },
           contents,
           generationConfig: {
-            temperature: 0.4,
-            maxOutputTokens: 250,
+            temperature: 0.3,
+            maxOutputTokens: 500,
           },
         }),
       }
