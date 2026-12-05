@@ -171,6 +171,12 @@ export const STRINGS = {
     om: 'Barnoota Ilaali',
     ti: 'ትምህርቲ ርአ',
   },
+  play_3d_game_btn: {
+    en: 'Play 3D Story Game',
+    am: 'የ3D ታሪክ ጨዋታ ይጫወቱ',
+    om: 'Tapha Seenaa 3D Taphadhu',
+    ti: 'ጸወታ ታሪኽ 3D ተጻወት',
+  },
   play_games_btn: {
     en: 'Play Ally Games',
     am: 'የአጋርነት ጨዋታዎችን ይጫወቱ',
