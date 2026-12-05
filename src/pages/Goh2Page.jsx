@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../core/appContext';
 import { isSpeechSupported, speakText, stopSpeech } from '../core/tts';
+import Stage3D from '../components/Stage3D';
 import storyJson from '../data/goh2/story.json';
 import whisperJson from '../data/goh2/whisper.json';
 import enDict from '../data/goh2/en.json';
@@ -185,25 +186,30 @@ export default function Goh2Page() {
       {/* STORY 1: THE LINE WE MUST NOT CROSS */}
       {mode === 'story' && !storyDone && curScene && (
         <div className="orange-card shape-squircle" style={{ overflow: 'hidden' }}>
-          {/* Visual Stage */}
-          <div
-            style={{
-              background: 'linear-gradient(180deg, #ffedd5 0%, #fed7aa 70%, #fdba74 100%)',
-              padding: '20px 18px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 12,
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12.5, fontWeight: 700, color: 'var(--orange-900)' }}>
-              <span>Scene {sceneIdx + 1} of {scenes.length}</span>
-              <span style={{ textTransform: 'capitalize' }}>Setting: {curScene.bg || 'campus'}</span>
-            </div>
-
-            <div style={{ display: 'flex', justifyContent: 'center', gap: 22, flexWrap: 'wrap' }}>
-              {(curScene.cast || curLines[lineIdx]?.show || [curLines[lineIdx]?.who || 'hana']).map((who, i) => (
-                <CharacterCard key={i} who={who} mood={curLines[lineIdx]?.mood} />
-              ))}
+          {/* Interactive 3D WebGL Stage */}
+          <div style={{ position: 'relative' }}>
+            <Stage3D
+              cast={curScene.cast || curLines[lineIdx]?.show || [curLines[lineIdx]?.who || 'hana']}
+              speaker={curLines[lineIdx]?.who || 'hana'}
+              bg={curLines[lineIdx]?.bg || curScene.bg || 'campus'}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                top: 10,
+                left: 12,
+                right: 12,
+                display: 'flex',
+                justifyContent: 'space-between',
+                pointerEvents: 'none',
+              }}
+            >
+              <span className="shape-pill" style={{ background: 'rgba(255,255,255,0.88)', padding: '4px 12px', fontSize: 12, fontWeight: 800, color: 'var(--orange-900)' }}>
+                Scene {sceneIdx + 1} / {scenes.length}
+              </span>
+              <span className="shape-pill" style={{ background: 'rgba(255,255,255,0.88)', padding: '4px 12px', fontSize: 12, fontWeight: 800, color: 'var(--orange-900)', textTransform: 'capitalize' }}>
+                {curLines[lineIdx]?.bg || curScene.bg || 'campus'}
+              </span>
             </div>
           </div>
 
@@ -323,6 +329,10 @@ export default function Goh2Page() {
       {/* STORY 2: THE LONG WALK HOME - THE WHISPER */}
       {mode === 'whisper' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="orange-card shape-squircle" style={{ overflow: 'hidden' }}>
+            <Stage3D cast={['hana']} speaker="hana" bg="whisper" />
+          </div>
+
           {/* Trust / Safety / Support Bars */}
           <div className="orange-card" style={{ padding: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
             <StatBar label="Trust" value={wStats.trust} />
