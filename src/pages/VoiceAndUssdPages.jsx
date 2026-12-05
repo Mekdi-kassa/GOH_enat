@@ -32,6 +32,7 @@ export function VoicePage() {
   const { lang, tr, setDistressOpen } = useApp();
   const [inCall, setInCall] = useState(false);
   const [liveConnected, setLiveConnected] = useState(false);
+  const [cloudLive, setCloudLive] = useState(false);
   const [callSeconds, setCallSeconds] = useState(0);
   const [muted, setMuted] = useState(false);
   const [listening, setListening] = useState(false);
@@ -150,10 +151,32 @@ export function VoicePage() {
 
     const wsUrl = import.meta.env.VITE_HOTLINE_WS_URL || 'ws://127.0.0.1:8765';
     let fellBack = false;
-    const fallbackToDemo = () => {
+    const callCloudGemini = async (msg, hist = []) => {
+      const res = await fetch('/api/gemini-chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: msg, history: hist }),
+      });
+      if (!res.ok) throw new Error('Cloud Gemini unavailable');
+      return res.json();
+    };
+
+    const fallbackToCloudOrDemo = async () => {
       if (fellBack) return;
       fellBack = true;
       setLiveConnected(false);
+      try {
+        const data = await callCloudGemini('The call just connected. Greet the caller warmly in Amharic (2 short sentences) and ask if she is safe and free to talk.');
+        if (data?.reply) {
+          setCloudLive(true);
+          setTranscript((t) => [...t, { from: 'ai', text: data.reply }]);
+          if (isSpeechSupported()) speakText(data.reply, 'am');
+          return;
+        }
+      } catch {
+        // Offline fallback
+      }
+      setCloudLive(false);
       addAiTurn(
         GREETING_AM,
         'Hello. I am a computer assistant, not a person. This call is confidential. Are you safe? Are you free to talk now?'
@@ -168,9 +191,9 @@ export function VoicePage() {
       const connectTimer = setTimeout(() => {
         if (ws.readyState !== WebSocket.OPEN) {
           ws.close();
-          fallbackToDemo();
+          fallbackToCloudOrDemo();
         }
-      }, 1500);
+      }, 1000);
 
       ws.onopen = () => {
         clearTimeout(connectTimer);
@@ -202,34 +225,60 @@ export function VoicePage() {
 
       ws.onerror = () => {
         clearTimeout(connectTimer);
-        fallbackToDemo();
+        fallbackToCloudOrDemo();
       };
 
       ws.onclose = () => {
         clearTimeout(connectTimer);
-        if (!liveConnected) fallbackToDemo();
+        if (!liveConnected) fallbackToCloudOrDemo();
       };
     } catch {
-      fallbackToDemo();
+      fallbackToCloudOrDemo();
     }
   };
 
   const endCall = () => {
     stopSpeech();
     cleanupLiveAudio();
+    setCloudLive(false);
     setInCall(false);
     setListening(false);
   };
 
-  const handleCallerReply = (text) => {
+  const handleCallerReply = async (text) => {
     const clean = text.trim();
     if (!clean) return;
-    setTranscript((t) => [...t, { from: 'user', text: clean }]);
+    const nextHist = [...transcript, { from: 'user', text: clean }];
+    setTranscript(nextHist);
     setSpokenInput('');
 
     if (liveConnected && wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({ type: 'text', text: clean }));
       return;
+    }
+
+    if (looksUrgent(clean) || clean.toLowerCase().includes('danger') || clean.includes('አደጋ')) {
+      setDistressOpen(true);
+    }
+
+    if (cloudLive) {
+      try {
+        const res = await fetch('/api/gemini-chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: clean, history: transcript }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.reply) {
+            setTranscript((t) => [...t, { from: 'ai', text: data.reply }]);
+            if (isSpeechSupported()) speakText(data.reply, 'am');
+            return;
+          }
+        }
+      } catch {
+        // fall through to offline rules
+      }
     }
 
     const lower = clean.toLowerCase();
@@ -238,7 +287,6 @@ export function VoicePage() {
         EMERGENCY_AM,
         'If you are in danger now, call these emergency numbers first: 7711 or 991.'
       );
-      setDistressOpen(true);
       return;
     }
 
@@ -346,8 +394,8 @@ export function VoicePage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <div style={{ fontSize: 12, fontWeight: 800, color: liveConnected ? '#86efac' : '#fdba74', letterSpacing: '0.06em' }}>
-                  {liveConnected ? 'LIVE GEMINI API • AMHARIC (አማርኛ)' : 'GEMINI LIVE • AMHARIC (OFFLINE DEMO)'}
+                <div style={{ fontSize: 12, fontWeight: 800, color: liveConnected || cloudLive ? '#86efac' : '#fdba74', letterSpacing: '0.06em' }}>
+                  {liveConnected || cloudLive ? 'LIVE GEMINI AI • AMHARIC (ONLINE)' : 'GEMINI LIVE • AMHARIC (OFFLINE FALLBACK)'}
                 </div>
                 <div style={{ fontSize: 22, fontWeight: 800 }}>{formatTimer(callSeconds)}</div>
               </div>
