@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ArrowRight,
   Award,
@@ -75,6 +75,7 @@ export default function Goh2Page() {
   const [points, setPoints] = useState(0);
   const [storyDone, setStoryDone] = useState(false);
   const [voiceLoading, setVoiceLoading] = useState(false);
+  const [autoVoice, setAutoVoice] = useState(true);
 
   // Story 2: The Long Walk Home (Whisper)
   const [foundClues, setFoundClues] = useState([]);
@@ -85,6 +86,17 @@ export default function Goh2Page() {
   const curScene = scenes[sceneIdx];
   const curLines = curScene?.lines || [];
   const inDecision = curScene?.decision && lineIdx >= curLines.length;
+
+  useEffect(() => {
+    if (!autoVoice || mode !== 'story' || storyDone || inDecision) return;
+    const line = curLines[lineIdx];
+    if (!line) return;
+    const text = tGoh2(line.key, lang);
+    const v = line.who === 'dawit' || line.who === 'elder' ? 'Charon' : 'Kore';
+    setVoiceLoading(true);
+    speakText(text, lang, () => setVoiceLoading(false), v);
+    return () => stopSpeech();
+  }, [autoVoice, mode, storyDone, inDecision, sceneIdx, lineIdx, lang]);
 
   const resetStory = () => {
     stopSpeech();
@@ -174,12 +186,23 @@ export default function Goh2Page() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 8, marginTop: 14, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: 8, marginTop: 14, flexWrap: 'wrap', alignItems: 'center' }}>
           <button className={mode === 'story' ? 'btn-orange' : 'btn-outline-orange'} onClick={() => setMode('story')}>
             1. Marriage &amp; Consent
           </button>
           <button className={mode === 'whisper' ? 'btn-orange' : 'btn-outline-orange'} onClick={() => setMode('whisper')}>
             2. The Whisper (Clue Mystery)
+          </button>
+          <button
+            className={autoVoice ? 'btn-orange' : 'btn-outline-orange'}
+            style={{ marginLeft: 'auto', padding: '7px 14px', fontSize: 12.5 }}
+            onClick={() => {
+              if (autoVoice) stopSpeech();
+              setAutoVoice((a) => !a);
+            }}
+          >
+            <Volume2 size={15} />
+            Auto-Voice: {autoVoice ? 'ON' : 'OFF'}
           </button>
         </div>
       </div>
