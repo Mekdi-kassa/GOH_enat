@@ -1,0 +1,288 @@
+{
+ "scenes": [
+  {
+   "id": "opening",
+   "bg": "campus",
+   "lines": [
+    {
+     "who": "narrator",
+     "key": "o1",
+     "mood": "neutral",
+     "show": [
+      "hana"
+     ]
+    },
+    {
+     "who": "narrator",
+     "key": "o2",
+     "mood": "neutral",
+     "show": [
+      "hana",
+      "dawit"
+     ],
+     "bg": "garden"
+    },
+    {
+     "who": "narrator",
+     "key": "o3",
+     "mood": "neutral",
+     "show": [
+      "elder",
+      "mother"
+     ],
+     "bg": "home"
+    },
+    {
+     "who": "narrator",
+     "key": "o4",
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "bg": "garden",
+   "view": "hana",
+   "cast": [
+    "hana",
+    "dawit"
+   ],
+   "lines": [
+    {
+     "who": "dawit",
+     "key": "s1_1",
+     "mood": "upset"
+    },
+    {
+     "who": "hana",
+     "key": "s1_2",
+     "mood": "worried"
+    },
+    {
+     "who": "dawit",
+     "key": "s1_3",
+     "mood": "worried"
+    }
+   ],
+   "decision": {
+    "question": "s1_q",
+    "options": [
+     {
+      "key": "s1_a",
+      "good": true
+     },
+     {
+      "key": "s1_b",
+      "good": false
+     },
+     {
+      "key": "s1_c",
+      "good": false
+     }
+    ],
+    "reply": {
+     "who": "hana",
+     "key": "s1_ra",
+     "mood": "upset"
+    },
+    "feedback": "s1_fb",
+    "learning": "s1_l"
+   }
+  },
+  {
+   "id": "s2",
+   "bg": "home",
+   "view": "mother",
+   "cast": [
+    "mother",
+    "hana"
+   ],
+   "lines": [
+    {
+     "who": "mother",
+     "key": "s2_1",
+     "mood": "worried"
+    },
+    {
+     "who": "hana",
+     "key": "s2_2",
+     "mood": "worried"
+    },
+    {
+     "who": "mother",
+     "key": "s2_3",
+     "mood": "thoughtful"
+    }
+   ],
+   "decision": {
+    "question": "s2_q",
+    "options": [
+     {
+      "key": "s2_a",
+      "good": true
+     },
+     {
+      "key": "s2_b",
+      "good": false
+     },
+     {
+      "key": "s2_c",
+      "good": false
+     }
+    ],
+    "reply": {
+     "who": "mother",
+     "key": "s2_ra",
+     "mood": "thoughtful"
+    },
+    "feedback": "s2_fb",
+    "learning": "s2_l"
+   }
+  },
+  {
+   "id": "s3",
+   "bg": "cafeteria",
+   "view": "nahom",
+   "cast": [
+    "selam",
+    "hana"
+   ],
+   "lines": [
+    {
+     "who": "selam",
+     "key": "s3_1",
+     "mood": "worried"
+    },
+    {
+     "who": "hana",
+     "key": "s3_2",
+     "mood": "worried"
+    },
+    {
+     "who": "narrator",
+     "key": "s3_3",
+     "mood": "neutral",
+     "show": [
+      "dawit",
+      "nahom"
+     ],
+     "bg": "study_area"
+    }
+   ],
+   "decision": {
+    "question": "s3_q",
+    "options": [
+     {
+      "key": "s3_a",
+      "good": true
+     },
+     {
+      "key": "s3_b",
+      "good": false
+     },
+     {
+      "key": "s3_c",
+      "good": false
+     }
+    ],
+    "reply": {
+     "who": "nahom",
+     "key": "s3_ra",
+     "mood": "worried"
+    },
+    "feedback": "s3_fb",
+    "learning": "s3_l"
+   }
+  },
+  {
+   "id": "s4",
+   "bg": "home",
+   "view": "dawit",
+   "cast": [
+    "elder",
+    "hana",
+    "dawit"
+   ],
+   "lines": [
+    {
+     "who": "elder",
+     "key": "s4_1",
+     "mood": "thoughtful"
+    },
+    {
+     "who": "hana",
+     "key": "s4_2",
+     "mood": "neutral"
+    }
+   ],
+   "decision": {
+    "question": "s4_q",
+    "options": [
+     {
+      "key": "s4_a",
+      "good": true
+     },
+     {
+      "key": "s4_b",
+      "good": false
+     },
+     {
+      "key": "s4_c",
+      "good": false
+     }
+    ],
+    "reply": {
+     "who": "dawit",
+     "key": "s4_ra",
+     "mood": "thoughtful"
+    },
+    "feedback": "s4_fb",
+    "learning": "s4_l"
+   }
+  },
+  {
+   "id": "ending",
+   "bg": "home",
+   "lines": [
+    {
+     "who": "narrator",
+     "key": "e1",
+     "mood": "neutral",
+     "show": [
+      "elder",
+      "mother"
+     ]
+    },
+    {
+     "who": "narrator",
+     "key": "e2",
+     "mood": "happy",
+     "show": [
+      "mother",
+      "hana",
+      "selam",
+      "nahom"
+     ],
+     "bg": "campus"
+    },
+    {
+     "who": "narrator",
+     "key": "e3",
+     "mood": "neutral",
+     "show": [
+      "dawit",
+      "hana"
+     ],
+     "bg": "garden"
+    },
+    {
+     "who": "narrator",
+     "key": "e4",
+     "mood": "neutral",
+     "show": [],
+     "bg": "ceremony"
+    }
+   ]
+  }
+ ]
+}

@@ -56,6 +56,11 @@ export const STRINGS = {
     ti: 'ተማሃር። ድሕንነትካ ሓሉ። ንሓድሕድካ ደግፍ።',
   },
   learn: { en: 'Learn', am: 'ተማር', om: 'Baradhu', ti: 'ተማሃር' },
+  goh2_nav: { en: 'Story Game', am: 'የታሪክ ጨዋታ', om: 'Tapha Seenaa', ti: 'ጸወታ ታሪኽ' },
+  desc_goh2: {
+    en: 'Play "The Line We Must Not Cross" (marriage & consent) and "The Whisper" clue mystery from Goh 2.',
+    am: '“የማናልፈው መስመር” (ጋብቻና ፈቃድ) እና “ሹክሹክታው” የታሪክ ጨዋታዎችን ይጫወቱ።',
+  },
   game_title: { en: 'Ally Games', am: 'የአጋርነት ጨዋታዎች', om: 'Tapha Deeggartootaa', ti: 'ጸወታታት ምትሕግጋዝ' },
   checkin: { en: 'Check-in', am: 'ራስን መፈተሽ', om: 'Of ilaaluu', ti: 'ነብስኻ ምፍታሽ' },
   support: { en: 'Find support', am: 'ድጋፍ ያግኙ', om: 'Deeggarsa argadhu', ti: 'ደገፍ ርኸብ' },

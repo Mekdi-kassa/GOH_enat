@@ -36,6 +36,14 @@ const FEATURE_CARDS = [
     bg: 'linear-gradient(135deg, #ff7e29, #ea580c)',
   },
   {
+    id: 'goh2',
+    key: 'goh2_nav',
+    descKey: 'desc_goh2',
+    icon: Gamepad2,
+    shape: 'shape-hex',
+    bg: 'linear-gradient(135deg, #fb923c, #d9480f)',
+  },
+  {
     id: 'checkin',
     key: 'checkin',
     descKey: 'desc_checkin',

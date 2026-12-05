@@ -16,6 +16,7 @@ import { LANGUAGES } from '../core/i18n';
 const TOP_NAV = [
   { id: 'home', labelKey: 'home_nav' },
   { id: 'learn', labelKey: 'learn' },
+  { id: 'goh2', labelKey: 'goh2_nav' },
   { id: 'checkin', labelKey: 'checkin' },
   { id: 'plan', labelKey: 'plan' },
   { id: 'helplines', labelKey: 'support' },
@@ -457,6 +458,7 @@ export default function AppShell({ children }) {
               <div style={{ fontWeight: 800, fontSize: 14, marginBottom: 10 }}>{tr('footer_col_1')}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <FooterLink label={tr('learn')} onClick={() => navigate('learn')} />
+                <FooterLink label={tr('goh2_nav')} onClick={() => navigate('goh2')} />
                 <FooterLink label={tr('myths')} onClick={() => navigate('myths')} />
                 <FooterLink label={tr('ask')} onClick={() => navigate('tutor')} />
               </div>

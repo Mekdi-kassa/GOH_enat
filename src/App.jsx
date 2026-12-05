@@ -14,6 +14,7 @@ import TutorPage from './pages/TutorPage';
 import { HealthHomePage, PeriodTrackerPage, PostpartumPage, PregnancyPage } from './pages/HealthPages';
 import RevenuePage from './pages/RevenuePage';
 import AuthPage from './pages/AuthPage';
+import Goh2Page from './pages/Goh2Page';
 
 function MainRouter() {
   const { camouflaged, route } = useApp();
@@ -77,6 +78,9 @@ function MainRouter() {
         break;
       case 'login':
         page = <AuthPage />;
+        break;
+      case 'goh2':
+        page = <Goh2Page />;
         break;
       case 'home':
       default:

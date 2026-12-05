@@ -1,0 +1,747 @@
+{
+ "clues": {
+  "buzz": "Her phone has lit up five times. She turns it face down each time.",
+  "form": "Her robotics club form is filled in, then crossed out.",
+  "coffee": "Her buna has gone cold. She keeps watching the door.",
+  "deleted": "She sent you three messages last night and deleted them all.",
+  "location": "The screenshot she sent by mistake shows 'Dawit can see your location'.",
+  "absent": "The group says she has missed every meet-up for three weeks."
+ },
+ "hotspots": [
+  {
+   "id": "phone",
+   "label": "Hanna's phone",
+   "rect": [
+    520,
+    520,
+    120,
+    60
+   ],
+   "clue": "buzz",
+   "text": "It buzzes against the table. The screen shows 'Dawit (6)' before she flips it over."
+  },
+  {
+   "id": "form",
+   "label": "Paper under her bag",
+   "rect": [
+    360,
+    560,
+    140,
+    60
+   ],
+   "clue": "form",
+   "text": "A robotics club sign-up form. Her name is written neatly, then struck through twice."
+  },
+  {
+   "id": "cup",
+   "label": "Her coffee",
+   "rect": [
+    670,
+    520,
+    100,
+    60
+   ],
+   "clue": "coffee",
+   "text": "Cold. She has not touched it. Every time the door opens, she looks up."
+  },
+  {
+   "id": "owner",
+   "label": "Ato Bekele, the owner",
+   "rect": [
+    880,
+    300,
+    170,
+    190
+   ],
+   "node": "bekele"
+  },
+  {
+   "id": "board",
+   "label": "Noticeboard",
+   "rect": [
+    130,
+    130,
+    190,
+    50
+   ],
+   "text": "Community centre, open weekdays: youth counsellor, study room, quiet space. Ask for W/ro Almaz."
+  }
+ ],
+ "chats": {
+  "Class group": [
+   [
+    "Meron",
+    "Is Hanna even alive? 3 weeks no show 😅"
+   ],
+   [
+    "Yonas",
+    "She's always with D now"
+   ],
+   [
+    "Meron",
+    "He picked her up before class ended again"
+   ]
+  ],
+  "Hanna": [
+   [
+    "Hanna",
+    "This message was deleted"
+   ],
+   [
+    "Hanna",
+    "This message was deleted"
+   ],
+   [
+    "Hanna",
+    "This message was deleted"
+   ],
+   [
+    "Hanna",
+    "sorry ignore that. café tomorrow?"
+   ],
+   [
+    "Hanna",
+    "[screenshot: bus times — a banner at the top reads 'Dawit can see your location']"
+   ]
+  ],
+  "Mum": [
+   [
+    "Mum",
+    "Home before dark. Bring bread."
+   ]
+  ]
+ },
+ "chat_clues": {
+  "Class group": "absent",
+  "Hanna": [
+   "deleted",
+   "location"
+  ]
+ },
+ "nodes": {
+  "start": {
+   "who": "Hanna",
+   "text": "Sorry, I can't stay long. So... how was your day?",
+   "options": [
+    {
+     "text": "Long. I saved you the good seat, though.",
+     "to": "warm",
+     "trust": 1,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Forget my day. You've been weird lately. What's going on?",
+     "to": "guarded",
+     "trust": -2,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Fine. Did you finish the robotics thing?",
+     "to": "club",
+     "trust": 0,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "warm": {
+   "who": "Hanna",
+   "text": "(a small smile) You always do. I miss this.",
+   "options": [
+    {
+     "text": "Me too. No agenda. Just buna.",
+     "to": "open",
+     "trust": 1,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Then why do you keep cancelling?",
+     "to": "guarded",
+     "trust": -1,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "You turned your phone over like it bit you.",
+     "to": "buzz",
+     "trust": 0,
+     "safety": 0,
+     "support": 0,
+     "need": [
+      "buzz"
+     ],
+     "flag": null
+    }
+   ]
+  },
+  "club": {
+   "who": "Hanna",
+   "text": "Oh. I'm not doing it. It takes too many evenings.",
+   "options": [
+    {
+     "text": "I saw the form. You'd filled in every line.",
+     "to": "form_talk",
+     "trust": 1,
+     "safety": 0,
+     "support": 0,
+     "need": [
+      "form"
+     ],
+     "flag": null
+    },
+    {
+     "text": "Too many evenings for who?",
+     "to": "open",
+     "trust": 0,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "You're throwing away a real chance. That's silly.",
+     "to": "guarded",
+     "trust": -2,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "guarded": {
+   "who": "Hanna",
+   "text": "Nothing's going on. Why does everyone think something is going on?",
+   "options": [
+    {
+     "text": "That came out wrong. I'm not trying to corner you.",
+     "to": "open",
+     "trust": 1,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Because it's obvious. It's Dawit, isn't it?",
+     "to": "defend",
+     "trust": -2,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Okay. Want to split a sambusa and complain about exams?",
+     "to": "open",
+     "trust": 1,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "defend": {
+   "who": "Hanna",
+   "text": "Don't. You don't know him. He worries about me.",
+   "options": [
+    {
+     "text": "You're right, I don't. Tell me what he's like when he worries.",
+     "to": "open",
+     "trust": 1,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Worrying? He's controlling you.",
+     "to": "leave",
+     "trust": -2,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Sorry. I said that because I care about you, not to judge him.",
+     "to": "open",
+     "trust": 1,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "buzz": {
+   "who": "Hanna",
+   "text": "He just... likes to know where I am. It's easier if I answer fast.",
+   "options": [
+    {
+     "text": "Easier than what?",
+     "to": "open",
+     "trust": 0,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "That sounds tiring.",
+     "to": "open",
+     "trust": 2,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Block him. Right now.",
+     "to": "defend",
+     "trust": -1,
+     "safety": -2,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "form_talk": {
+   "who": "Hanna",
+   "text": "He said if I join, it means I'd rather be around other people than him.",
+   "options": [
+    {
+     "text": "What would you rather?",
+     "to": "open",
+     "trust": 2,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "The form doesn't have to be decided today.",
+     "to": "open",
+     "trust": 1,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "That's ridiculous. Hand it in.",
+     "to": "defend",
+     "trust": -1,
+     "safety": -1,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "open": {
+   "who": "Hanna",
+   "text": "Sometimes I send you things and then... I get scared he'll see.",
+   "options": [
+    {
+     "text": "You don't have to explain. If you ever want a way to reach me quietly, we'll make one.",
+     "to": "code",
+     "trust": 2,
+     "safety": 2,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "I noticed the location banner in your screenshot. Did you choose that?",
+     "to": "location",
+     "trust": 1,
+     "safety": 1,
+     "support": 0,
+     "need": [
+      "location"
+     ],
+     "flag": null
+    },
+    {
+     "text": "Show me your phone. I'll check what he's doing.",
+     "to": "guarded2",
+     "trust": -2,
+     "safety": -2,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Maybe just don't give him reasons to be upset.",
+     "to": "minimise",
+     "trust": -2,
+     "safety": -1,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "location": {
+   "who": "Hanna",
+   "text": "He turned it on. If I switch it off he'll know, and then it's worse.",
+   "options": [
+    {
+     "text": "Then don't touch it. Your safety comes first. Can we think of a code word?",
+     "to": "code",
+     "trust": 2,
+     "safety": 2,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Switch it off. He has no right.",
+     "to": "guarded2",
+     "trust": 0,
+     "safety": -3,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Would you talk to someone who knows about this? Only if you want.",
+     "to": "adult",
+     "trust": 0,
+     "safety": 0,
+     "support": 2,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "guarded2": {
+   "who": "Hanna",
+   "text": "No. Please. If anything changes on my phone he asks about it.",
+   "options": [
+    {
+     "text": "Okay. I won't touch anything. You decide.",
+     "to": "code",
+     "trust": 1,
+     "safety": 1,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "I only want to help and you won't let me.",
+     "to": "leave",
+     "trust": -2,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "minimise": {
+   "who": "Hanna",
+   "text": "...Yeah. I try. It's never the right thing.",
+   "options": [
+    {
+     "text": "I said that badly. It isn't your job to keep him calm.",
+     "to": "code",
+     "trust": 2,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Every couple has rough weeks.",
+     "to": "leave",
+     "trust": -2,
+     "safety": -1,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "adult": {
+   "who": "Hanna",
+   "text": "Not my parents. Maybe... not yet.",
+   "options": [
+    {
+     "text": "Not yet is fine. W/ro Almaz at the community centre is there when you want.",
+     "to": "code",
+     "trust": 1,
+     "safety": 0,
+     "support": 2,
+     "need": [],
+     "flag": "knows_centre"
+    },
+    {
+     "text": "I'm telling your mother tonight.",
+     "to": "leave",
+     "trust": -4,
+     "safety": -2,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Okay. Just us for now.",
+     "to": "code",
+     "trust": 1,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "code": {
+   "who": "Hanna",
+   "text": "A code... If I message you 'did you buy bread?', it means call me.",
+   "options": [
+    {
+     "text": "Bread. Got it. And I'll only call, I won't ask questions first.",
+     "to": "ring",
+     "trust": 1,
+     "safety": 2,
+     "support": 0,
+     "need": [],
+     "flag": "code_word"
+    },
+    {
+     "text": "Sure. Or just text me what's wrong.",
+     "to": "ring",
+     "trust": 0,
+     "safety": -1,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Can I tell one person we both trust, in case I miss it?",
+     "to": "ring",
+     "trust": 0,
+     "safety": 0,
+     "support": 1,
+     "need": [],
+     "flag": "asked_before_sharing"
+    }
+   ]
+  },
+  "ring": {
+   "who": "Hanna",
+   "text": "(Her phone rings. DAWIT. She goes still.) If he asks... I'm not with anyone.",
+   "options": [
+    {
+     "text": "(Move to the next table and open your book.)",
+     "to": "after",
+     "trust": 1,
+     "safety": 2,
+     "support": 0,
+     "need": [],
+     "flag": "gave_space"
+    },
+    {
+     "text": "(Whisper) Do what you need. I'm right here.",
+     "to": "after",
+     "trust": 2,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "(Take the phone) Leave her alone, Dawit.",
+     "to": "taken",
+     "trust": -3,
+     "safety": -4,
+     "support": 0,
+     "need": [],
+     "flag": "dawit_alerted"
+    },
+    {
+     "text": "(Whisper) Don't answer it.",
+     "to": "after",
+     "trust": 0,
+     "safety": -1,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ],
+   "timer": 9,
+   "timeout": {
+    "to": "after",
+    "trust": 0,
+    "safety": 0
+   }
+  },
+  "after": {
+   "who": "Hanna",
+   "text": "(She hangs up.) He's coming to walk me to the taxi station. I should wait outside.",
+   "options": [
+    {
+     "text": "Message me when you're home? Any emoji is enough.",
+     "to": "bye",
+     "trust": 1,
+     "safety": 1,
+     "support": 0,
+     "need": [],
+     "flag": "check_in"
+    },
+    {
+     "text": "I'll wait with you and tell him what I think.",
+     "to": "bye",
+     "trust": 0,
+     "safety": -2,
+     "support": 0,
+     "need": [],
+     "flag": "dawit_alerted"
+    },
+    {
+     "text": "Okay. Same table Thursday. No need to confirm.",
+     "to": "bye",
+     "trust": 2,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "taken": {
+   "who": "Hanna",
+   "text": "(She grabs the phone back, shaking.) You've made it worse. I have to go.",
+   "options": [
+    {
+     "text": "...I'm sorry. I'm still here when you want.",
+     "to": "bye",
+     "trust": 1,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "leave": {
+   "who": "Hanna",
+   "text": "I should go. (She pulls her bag onto her shoulder.)",
+   "options": [
+    {
+     "text": "Wait. No questions. Just know my phone is on.",
+     "to": "bye",
+     "trust": 1,
+     "safety": 1,
+     "support": 0,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "Fine. Go.",
+     "to": "bye",
+     "trust": -1,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "bye": {
+   "who": "Hanna",
+   "text": "...Thanks for the buna, Sam.",
+   "options": [
+    {
+     "text": "(Watch her go.)",
+     "to": "end",
+     "trust": 0,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "bekele": {
+   "who": "Ato Bekele",
+   "text": "That girl used to laugh loud enough to scare my customers. Everything all right, Sam?",
+   "options": [
+    {
+     "text": "I'm not sure yet. If she ever comes in upset, could she sit in the back?",
+     "to": "bekele_yes",
+     "trust": 0,
+     "safety": 1,
+     "support": 2,
+     "need": [],
+     "flag": "ally_bekele"
+    },
+    {
+     "text": "Her boyfriend is a monster. Tell everyone to watch him.",
+     "to": "bekele_no",
+     "trust": 0,
+     "safety": -3,
+     "support": -1,
+     "need": [],
+     "flag": null
+    },
+    {
+     "text": "All fine. Two coffees, please.",
+     "to": "hub",
+     "trust": 0,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "bekele_yes": {
+   "who": "Ato Bekele",
+   "text": "The back room has a door to the other street. No questions asked.",
+   "options": [
+    {
+     "text": "Thank you.",
+     "to": "hub",
+     "trust": 0,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  },
+  "bekele_no": {
+   "who": "Ato Bekele",
+   "text": "Eh... careful. Talk like that travels fast in this neighbourhood.",
+   "options": [
+    {
+     "text": "You're right.",
+     "to": "hub",
+     "trust": 0,
+     "safety": 0,
+     "support": 0,
+     "need": [],
+     "flag": null
+    }
+   ]
+  }
+ }
+}
