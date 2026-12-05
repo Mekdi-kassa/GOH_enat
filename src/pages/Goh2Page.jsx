@@ -74,6 +74,7 @@ export default function Goh2Page() {
   const [firstTryWrong, setFirstTryWrong] = useState(false);
   const [points, setPoints] = useState(0);
   const [storyDone, setStoryDone] = useState(false);
+  const [voiceLoading, setVoiceLoading] = useState(false);
 
   // Story 2: The Long Walk Home (Whisper)
   const [foundClues, setFoundClues] = useState([]);
@@ -227,8 +228,16 @@ export default function Goh2Page() {
                           {line.who}
                         </span>
                         {isSpeechSupported() && (
-                          <button className="btn-ghost-orange" onClick={() => speakText(text, lang)}>
-                            <Volume2 size={16} /> Listen
+                          <button
+                            className="btn-ghost-orange"
+                            disabled={voiceLoading}
+                            onClick={async () => {
+                              setVoiceLoading(true);
+                              const v = line.who === 'dawit' || line.who === 'elder' ? 'Charon' : 'Kore';
+                              await speakText(text, lang, () => setVoiceLoading(false), v);
+                            }}
+                          >
+                            <Volume2 size={16} /> {voiceLoading ? 'Speaking...' : 'Listen (Gemini Voice)'}
                           </button>
                         )}
                       </div>
