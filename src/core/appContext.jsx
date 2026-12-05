@@ -167,6 +167,11 @@ export function AppProvider({ children }) {
     };
   }, [session, auth?.token, auth?.aesKey]);
 
+  const navigate = useCallback((page, params = {}) => {
+    setRoute({ page, params });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const registerVaultUser = useCallback(async (username, passphrase) => {
     const encSalt = generateSaltHex();
     const authVerifier = await deriveAuthVerifier(passphrase);
@@ -294,11 +299,6 @@ export function AppProvider({ children }) {
   const markIntroSeen = useCallback(() => {
     localStorage.setItem(STORAGE_KEYS.SEEN_INTRO, '1');
     setSeenIntro(true);
-  }, []);
-
-  const navigate = useCallback((page, params = {}) => {
-    setRoute({ page, params });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const tr = useCallback((key) => trKey(key, lang), [lang]);
