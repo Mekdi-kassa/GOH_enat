@@ -1,0 +1,10 @@
+﻿# Installed into ~/global (see scripts/setup_python.sh).
+google-genai>=1.0        # Gemini Live API client (native audio over WebSocket)
+soxr>=0.5                # high quality streaming resampler (8k<->16k, 24k->8k)
+numpy>=1.26              # soxr works on numpy int16 arrays
+httpx>=0.27              # Telegram Bot API calls (also a google-genai dependency)
+python-dotenv>=1.0       # .env configuration
+pytest>=8                # tests
+pytest-asyncio>=0.23     # async tests
+tzdata>=2024.1          # Africa/Addis_Ababa timezone for the report
+

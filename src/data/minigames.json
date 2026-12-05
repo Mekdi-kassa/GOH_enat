@@ -1,0 +1,296 @@
+{
+ "_note": "DRAFT CONTENT. Fictional examples. Must be reviewed by a GBV professional before real use.",
+ "_review_am": "Amharic text is an AI draft and has NOT been reviewed by a native speaker.",
+ "red_flags": [
+  {
+   "id": "messages",
+   "title": {
+    "en": "Messages from a partner",
+    "am": "ከአጋር የሚመጡ መልዕክቶች"
+   },
+   "intro": {
+    "en": "Tap the messages that are red flags (warning signs).",
+    "am": "የማስጠንቀቂያ ምልክት የሆኑትን መልዕክቶች ይጫኑ።"
+   },
+   "items": [
+    {
+     "text": {
+      "en": "Where are you? Send me your location right now.",
+      "am": "የት ነህ? አሁኑኑ አካባቢህን ላክልኝ።"
+     },
+     "flag": true,
+     "why": {
+      "en": "Demanding to know where someone is all the time is monitoring and control.",
+      "am": "አንድ ሰው ሁልጊዜ የት እንዳለ ማወቅ መጠየቅ መከታተልና መቆጣጠር ነው።"
+     }
+    },
+    {
+     "text": {
+      "en": "Have a nice day! Tell me when you get home.",
+      "am": "መልካም ቀን! ቤት ስትደርሺ ንገሪኝ።"
+     },
+     "flag": false,
+     "why": {
+      "en": "A friendly message you are comfortable with is normal. You can answer or not, and nothing bad happens.",
+      "am": "የሚመቹት ወዳጃዊ መልዕክት የተለመደ ነው። መመለስም አለመመለስም ይችላሉ፤ ምንም መጥፎ ነገር አይከተልም።"
+     }
+    },
+    {
+     "text": {
+      "en": "Why did you talk to him? Give me your phone.",
+      "am": "ለምን አናገርሽው? ስልክሽን ስጪኝ።"
+     },
+     "flag": true,
+     "why": {
+      "en": "Checking someone's phone and blaming them for talking to others is control.",
+      "am": "የአንድን ሰው ስልክ መፈተሽና ከሌሎች ጋር በማውራቷ መውቀስ ቁጥጥር ነው።"
+     }
+    },
+    {
+     "text": {
+      "en": "I made lunch. Would you like to share it later?",
+      "am": "ምሳ ሠርቻለሁ። በኋላ አብረን እንብላ?"
+     },
+     "flag": false,
+     "why": {
+      "en": "A caring offer that you can say yes or no to.",
+      "am": "አዎ ወይም አይ ማለት የሚችሉበት የእንክብካቤ ግብዣ ነው።"
+     }
+    },
+    {
+     "text": {
+      "en": "If you leave, I will tell everyone your secrets.",
+      "am": "ብትሄጂ ሚስጥርሽን ለሁሉም እነግራለሁ።"
+     },
+     "flag": true,
+     "why": {
+      "en": "Threatening to share someone's private things is blackmail and abuse.",
+      "am": "የአንድን ሰው የግል ነገሮች ለማጋለጥ ማስፈራራት ማስፈራሪያና በደል ነው።"
+     }
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "title": {
+    "en": "Money talk",
+    "am": "የገንዘብ ወሬ"
+   },
+   "intro": {
+    "en": "Tap the messages that are red flags (warning signs).",
+    "am": "የማስጠንቀቂያ ምልክት የሆኑትን መልዕክቶች ይጫኑ።"
+   },
+   "items": [
+    {
+     "text": {
+      "en": "Let's both save for the wedding. We can look at the numbers together.",
+      "am": "ሁለታችንም ለሠርጉ እንቆጥብ። ቁጥሮቹን አብረን ማየት እንችላለን።"
+     },
+     "flag": false,
+     "why": {
+      "en": "Planning money together, with both people able to see it, is fair.",
+      "am": "ገንዘብን በጋራ ማቀድ፣ ሁለቱም ሰዎች ማየት የሚችሉበት፣ ፍትሐዊ ነው።"
+     }
+    },
+    {
+     "text": {
+      "en": "Give me your salary. I will decide what you can buy.",
+      "am": "ደመወዝሽን ስጪኝ። ምን መግዛት እንደምትችዪ እኔ እወስናለሁ።"
+     },
+     "flag": true,
+     "why": {
+      "en": "Controlling all of someone's money is economic abuse.",
+      "am": "የአንድን ሰው ገንዘብ በሙሉ መቆጣጠር የገንዘብ በደል ነው።"
+     }
+    },
+    {
+     "text": {
+      "en": "You don't need to work. I forbid it.",
+      "am": "መሥራት አያስፈልግሽም። እከለክልሻለሁ።"
+     },
+     "flag": true,
+     "why": {
+      "en": "Forbidding someone to work or study is control.",
+      "am": "አንድን ሰው እንዳይሠራ ወይም እንዳይማር መከልከል ቁጥጥር ነው።"
+     }
+    },
+    {
+     "text": {
+      "en": "Do you want to open a joint account for the rent? We can both see it.",
+      "am": "ለቤት ኪራይ የጋራ ሒሳብ እንክፈት? ሁለታችንም ማየት እንችላለን።"
+     },
+     "flag": false,
+     "why": {
+      "en": "A shared account that both can see, by agreement, is not control.",
+      "am": "ሁለቱም በስምምነት ማየት የሚችሉበት የጋራ ሒሳብ ቁጥጥር አይደለም።"
+     }
+    },
+    {
+     "text": {
+      "en": "I checked your receipts. Why did you buy that?",
+      "am": "ደረሰኞችሽን ፈትሻለሁ። ለምን ገዛሽው?"
+     },
+     "flag": true,
+     "why": {
+      "en": "Checking and questioning every purchase is monitoring.",
+      "am": "እያንዳንዱን ግዢ መፈተሽና መጠየቅ መከታተል ነው።"
+     }
+    }
+   ]
+  },
+  {
+   "id": "friends",
+   "title": {
+    "en": "Friends and family",
+    "am": "ጓደኞችና ቤተሰብ"
+   },
+   "intro": {
+    "en": "Tap the messages that are red flags (warning signs).",
+    "am": "የማስጠንቀቂያ ምልክት የሆኑትን መልዕክቶች ይጫኑ።"
+   },
+   "items": [
+    {
+     "text": {
+      "en": "Your friends are a bad influence. Don't see them.",
+      "am": "ጓደኞችሽ መጥፎ ተጽዕኖ ናቸው። አታግኚያቸው።"
+     },
+     "flag": true,
+     "why": {
+      "en": "Telling someone who they can see is isolating them.",
+      "am": "ማንን ማግኘት እንደሚችሉ መንገር ማግለል ነው።"
+     }
+    },
+    {
+     "text": {
+      "en": "Have fun with your friends tonight!",
+      "am": "ዛሬ ማታ ከጓደኞችሽ ጋር ተደሰቺ!"
+     },
+     "flag": false,
+     "why": {
+      "en": "Supporting your time with friends is healthy.",
+      "am": "ከጓደኞች ጋር ያለዎትን ጊዜ መደገፍ ጤናማ ነው።"
+     }
+    },
+    {
+     "text": {
+      "en": "I can drop you at your mum's house if you want.",
+      "am": "ከፈለግሽ እናትሽ ቤት ላደርስሽ እችላለሁ።"
+     },
+     "flag": false,
+     "why": {
+      "en": "Helping you see your family, when you want to, is caring.",
+      "am": "በፈለጉ ጊዜ ቤተሰብዎን እንዲያዩ መርዳት እንክብካቤ ነው።"
+     }
+    },
+    {
+     "text": {
+      "en": "If you go out, don't expect me to be here when you get back.",
+      "am": "ከወጣሽ ስትመለሺ እዚህ እሆናለሁ ብለሽ አትጠብቂ።"
+     },
+     "flag": true,
+     "why": {
+      "en": "Using threats to stop someone going out is control.",
+      "am": "አንድ ሰው እንዳይወጣ ማስፈራራት ቁጥጥር ነው።"
+     }
+    },
+    {
+     "text": {
+      "en": "I miss you. Can we plan a day together this weekend?",
+      "am": "ናፍቀሽኛል። በዚህ ሳምንት መጨረሻ አንድ ቀን አብረን እናቅድ?"
+     },
+     "flag": false,
+     "why": {
+      "en": "Asking to spend time together, with no pressure, is normal.",
+      "am": "ያለ ጫና አብሮ ጊዜ ለማሳለፍ መጠየቅ የተለመደ ነው።"
+     }
+    }
+   ]
+  }
+ ],
+ "phone_checkup": [
+  {
+   "id": "location",
+   "risky_when_on": true,
+   "label": {
+    "en": "My live location is shared with my partner all the time",
+    "am": "የቀጥታ አካባቢዬ ከአጋሬ ጋር ሁልጊዜ ይጋራል"
+   },
+   "why": {
+    "en": "Constant location sharing can become tracking. Share only by free choice, and be able to switch it off.",
+    "am": "ሁልጊዜ አካባቢን ማጋራት ወደ መከታተል ሊቀየር ይችላል። በነፃ ምርጫ ብቻ ያጋሩ፤ ማጥፋትም መቻል አለበት።"
+   }
+  },
+  {
+   "id": "password",
+   "risky_when_on": true,
+   "label": {
+    "en": "My partner knows my phone password",
+    "am": "አጋሬ የስልኬን የይለፍ ቃል ያውቃል"
+   },
+   "why": {
+    "en": "Passwords are private. Sharing them under pressure can allow monitoring.",
+    "am": "የይለፍ ቃሎች የግል ናቸው። በጫና ማጋራት መከታተልን ሊፈቅድ ይችላል።"
+   }
+  },
+  {
+   "id": "lock",
+   "risky_when_on": false,
+   "label": {
+    "en": "My phone has a screen lock",
+    "am": "ስልኬ የስክሪን መቆለፊያ አለው"
+   },
+   "why": {
+    "en": "A screen lock keeps your phone private.",
+    "am": "የስክሪን መቆለፊያ ስልክዎን የግል ያደርገዋል።"
+   }
+  },
+  {
+   "id": "apps",
+   "risky_when_on": true,
+   "label": {
+    "en": "There is an app on my phone that I did not install and do not recognise",
+    "am": "እኔ ያልጫንኩትና የማላውቀው መተግበሪያ በስልኬ ላይ አለ"
+   },
+   "why": {
+    "en": "Unknown apps may be spying on you. If you think someone checks your phone, do not remove it suddenly. Get advice using a device they cannot access.",
+    "am": "የማይታወቁ መተግበሪያዎች እየሰለሉዎት ሊሆን ይችላል። አንድ ሰው ስልክዎን እየፈተሸ ነው ብለው ካሰቡ በድንገት አያስወግዱት። እሱ በማይደርስበት መሣሪያ ምክር ያግኙ።"
+   }
+  },
+  {
+   "id": "backup",
+   "risky_when_on": true,
+   "label": {
+    "en": "My photos back up to an account that someone else can open",
+    "am": "ፎቶዎቼ ሌላ ሰው ሊከፍተው ወደሚችል ሒሳብ ይቀመጣሉ"
+   },
+   "why": {
+    "en": "Private photos should only go to an account that only you can open.",
+    "am": "የግል ፎቶዎች እርስዎ ብቻ ወደሚከፍቱት ሒሳብ መሄድ አለባቸው።"
+   }
+  },
+  {
+   "id": "twostep",
+   "risky_when_on": false,
+   "label": {
+    "en": "Two-step sign-in is on for my important accounts",
+    "am": "ለአስፈላጊ ሒሳቦቼ ባለ ሁለት ደረጃ መግቢያ በርቷል"
+   },
+   "why": {
+    "en": "Two-step sign-in makes it much harder for someone else to get in.",
+    "am": "ባለ ሁለት ደረጃ መግቢያ ሌላ ሰው እንዳይገባ በጣም ያከብዳል።"
+   }
+  },
+  {
+   "id": "preview",
+   "risky_when_on": true,
+   "label": {
+    "en": "Message previews show on my locked screen",
+    "am": "የመልዕክት ቅድመ ዕይታ በተቆለፈው ስክሪኔ ላይ ይታያል"
+   },
+   "why": {
+    "en": "Anyone near your phone can read private messages. Hide previews on the lock screen.",
+    "am": "ከስልክዎ አጠገብ ያለ ሰው ሁሉ የግል መልዕክቶችን ሊያነብ ይችላል። በመቆለፊያ ስክሪን ላይ ቅድመ ዕይታን ይደብቁ።"
+   }
+  }
+ ]
+}

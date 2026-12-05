@@ -1,0 +1,60 @@
+{
+  "_note": "PLACEHOLDERS. These are generic service categories, not real organisations. Fill each entry with a real, verified organisation (from the Day 1 mentors / UN Women) and set 'verified' to true only after the phone number has been confirmed with that organisation. The app never shows a number unless it is verified and not empty. 'expect' (what happens when you contact them) must come from the organisation itself.",
+  "_review_am": "Amharic text is an AI draft and has NOT been reviewed by a native speaker.",
+  "services": [
+    {
+      "id": "national_helpline",
+      "type": "hotline",
+      "region": "all",
+      "name": {"en": "National GBV helpline (Toll-Free)", "am": "ብሔራዊ የጾታዊ ጥቃት የእርዳታ መስመር (ነፃ)"},
+      "what": {"en": "Confidential listening and referrals.", "am": "ሚስጥራዊ ማዳመጥና ሪፈራል።"},
+      "phone": "7711",
+      "verified": true
+    },
+    {
+      "id": "police",
+      "type": "police",
+      "region": "all",
+      "name": {"en": "Police Emergency (Family & Child Protection)", "am": "ፖሊስ (የቤተሰብና ሕፃናት ጥበቃ ክፍል)"},
+      "what": {"en": "Report violence and request immediate protection.", "am": "ጥቃትን ሪፖርት ያድርጉ እና ጥበቃ ይጠይቁ።"},
+      "phone": "991",
+      "verified": true
+    },
+    {
+      "id": "legal_aid",
+      "type": "legal",
+      "region": "all",
+      "name": {"en": "EWLA Free Legal Aid", "am": "የኢትዮጵያ የሕግ ባለሙያ ሴቶች ማኅበር (EWLA) ነፃ የሕግ ድጋፍ"},
+      "what": {"en": "Information and representation about your legal options.", "am": "ስለ ሕጋዊ አማራጮችዎ መረጃ።"},
+      "phone": "+251 11 550 8394",
+      "verified": true
+    },
+    {
+      "id": "health",
+      "type": "health",
+      "region": "all",
+      "name": {"en": "Health facility / one-stop centre", "am": "የጤና ተቋም / አንድ-ማዕከል አገልግሎት (One-stop centre)"},
+      "what": {"en": "Medical care and support after violence.", "am": "ከጥቃት በኋላ የሕክምና እንክብካቤና ድጋፍ።"},
+      "phone": "",
+      "verified": false
+    },
+    {
+      "id": "counselling",
+      "type": "counselling",
+      "region": "all",
+      "name": {"en": "Counselling and psychosocial support", "am": "የምክርና የሥነ ልቦና ድጋፍ"},
+      "what": {"en": "Someone to talk to about what happened.", "am": "ስለተፈጠረው ነገር የሚያወሩት ሰው።"},
+      "phone": "",
+      "verified": false
+    },
+    {
+      "id": "shelter",
+      "type": "shelter",
+      "region": "all",
+      "name": {"en": "Safe shelter", "am": "አስተማማኝ መጠለያ"},
+      "what": {"en": "A safe place to stay for a while.", "am": "ለተወሰነ ጊዜ የሚቆዩበት አስተማማኝ ቦታ።"},
+      "phone": "",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,1600 @@
+{
+ "_note": "DRAFT CONTENT. Fictional characters and situations. Must be reviewed by a GBV professional before real use. No real people, organisations or legal claims. Choices must never put a real survivor at greater risk. Touch is shown calmly and never violently: 'boundary' scenes show a warning sign, 'consent' scenes show touch that was asked for first.",
+ "_review_am": "Amharic text is an AI draft and has NOT been reviewed by a native speaker.",
+ "cast": {
+  "selam": {
+   "name": {
+    "en": "Selam",
+    "am": "ሰላም"
+   },
+   "skin": "#8D5A3B",
+   "hair": "#1E1410",
+   "outfit": "#FF69B4",
+   "style": "braids"
+  },
+  "dawit": {
+   "name": {
+    "en": "Dawit",
+    "am": "ዳዊት"
+   },
+   "skin": "#7A4B2E",
+   "hair": "#14100D",
+   "outfit": "#4A6FA5",
+   "style": "short"
+  },
+  "meron": {
+   "name": {
+    "en": "Meron",
+    "am": "ሜሮን"
+   },
+   "skin": "#A0694A",
+   "hair": "#241711",
+   "outfit": "#7E57C2",
+   "style": "bun"
+  },
+  "hana": {
+   "name": {
+    "en": "Hana",
+    "am": "ሃና"
+   },
+   "skin": "#9B6A4A",
+   "hair": "#1B1410",
+   "outfit": "#26A69A",
+   "style": "short"
+  },
+  "yonas": {
+   "name": {
+    "en": "Yonas",
+    "am": "ዮናስ"
+   },
+   "skin": "#6F4A33",
+   "hair": "#16110E",
+   "outfit": "#EF6C00",
+   "style": "short"
+  },
+  "lemlem": {
+   "name": {
+    "en": "Lemlem",
+    "am": "ለምለም"
+   },
+   "skin": "#8A5A3E",
+   "hair": "#1A1310",
+   "outfit": "#FFA726",
+   "style": "braids"
+  }
+ },
+ "tracks": [
+  {
+   "id": "digital_shield",
+   "icon": "phone_locked",
+   "title": {
+    "en": "The Digital Shield",
+    "am": "ዲጂታል ጋሻ"
+   },
+   "blurb": {
+    "en": "Phone and online boundaries",
+    "am": "የስልክና የበይነመረብ ድንበሮች"
+   },
+   "episodes": [
+    {
+     "id": "digital_1",
+     "title": {
+      "en": "The password",
+      "am": "የይለፍ ቃሉ"
+     },
+     "start": "n1",
+     "nodes": {
+      "n1": {
+       "scene": "cafe",
+       "speaker": "selam",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "worried",
+         "pose": "hold_phone",
+         "at": 0.64,
+         "face": "left"
+        },
+        {
+         "who": "dawit",
+         "emotion": "neutral",
+         "pose": "stand",
+         "at": 0.34,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "Selam and Dawit have been together for a few months. Lately he checks her phone and asks who she talks to.",
+        "am": "ሰላምና ዳዊት ለጥቂት ወራት አብረው ቆይተዋል። በቅርቡ ስልኳን ይመረምራል፤ ከማን ጋር እንደምታወራም ይጠይቃል።"
+       },
+       "next": "n2",
+       "props": [
+        {
+         "kind": "phone",
+         "holder": "selam"
+        }
+       ]
+      },
+      "n2": {
+       "scene": "cafe",
+       "speaker": "dawit",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "worried",
+         "pose": "lean_away",
+         "at": 0.66,
+         "face": "left"
+        },
+        {
+         "who": "dawit",
+         "emotion": "neutral",
+         "pose": "lean_in",
+         "at": 0.46,
+         "face": "right",
+         "act": {
+          "type": "offer",
+          "target": "selam",
+          "part": "wrist"
+         }
+        }
+       ],
+       "text": {
+        "en": "Give me your password. If you love me, you have nothing to hide.",
+        "am": "የይለፍ ቃልሽን ስጪኝ። የምትወጂኝ ከሆነ የምትደብቂው ነገር የለም።"
+       },
+       "next": "n3",
+       "prop": "warning",
+       "tag": "boundary",
+       "props": [
+        {
+         "kind": "phone",
+         "holder": "selam"
+        }
+       ],
+       "space": {
+        "owner": "selam"
+       }
+      },
+      "n3": {
+       "scene": "cafe",
+       "speaker": "selam",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "thinking",
+         "pose": "hold_phone",
+         "at": 0.66,
+         "face": "left"
+        },
+        {
+         "who": "dawit",
+         "emotion": "neutral",
+         "pose": "lean_in",
+         "at": 0.46,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "What should Selam do?",
+        "am": "ሰላም ምን ማድረግ አለባት?"
+       },
+       "choices": [
+        {
+         "text": {
+          "en": "Give him the password to keep the peace",
+          "am": "ሰላም ለመጠበቅ የይለፍ ቃሉን ትስጠው"
+         },
+         "feedback": {
+          "en": "Many people do this to avoid a fight. But once someone has your passwords, they can read private messages and see who you talk to, and it rarely stops there. Let's try another way.",
+          "am": "ብዙ ሰዎች ጠብን ለማስቀረት ይህን ያደርጋሉ። ነገር ግን አንድ ሰው የይለፍ ቃሎችዎን ካገኘ የግል መልዕክቶችዎን ማንበብና ከማን ጋር እንደሚያወሩ ማየት ይችላል፤ ብዙውን ጊዜም በዚህ አይቆምም። ሌላ መንገድ እንሞክር።"
+         },
+         "delta": -15,
+         "rewind": true
+        },
+        {
+         "text": {
+          "en": "Calmly say: \"My phone is private. Love is trust, not passwords.\"",
+          "am": "በረጋ መንፈስ “ስልኬ የግል ነው። ፍቅር መተማመን እንጂ የይለፍ ቃል አይደለም” ትበለው"
+         },
+         "feedback": {
+          "en": "A clear, calm boundary. In some relationships this is enough. If he gets angry or pushes harder, that is an important warning sign.",
+          "am": "ግልጽና የተረጋጋ ድንበር ነው። በአንዳንድ ግንኙነቶች ይህ በቂ ነው። ከተቆጣ ወይም የበለጠ ከገፋ ግን ይህ አስፈላጊ የማስጠንቀቂያ ምልክት ነው።"
+         },
+         "delta": 15,
+         "next": "n4"
+        },
+        {
+         "text": {
+          "en": "Say she will think about it, and talk to her friend Meron first",
+          "am": "እንደምታስብበት ትንገረውና መጀመሪያ ከጓደኛዋ ከሜሮን ጋር ትወያይ"
+         },
+         "feedback": {
+          "en": "Talking to someone you trust is a strong first step. You don't have to decide alone.",
+          "am": "ከሚያምኑት ሰው ጋር መወያየት ጠንካራ የመጀመሪያ እርምጃ ነው። ብቻዎን መወሰን የለብዎትም።"
+         },
+         "delta": 10,
+         "next": "n4b"
+        }
+       ],
+       "props": [
+        {
+         "kind": "phone",
+         "holder": "selam"
+        }
+       ],
+       "space": {
+        "owner": "selam"
+       }
+      },
+      "n4": {
+       "scene": "cafe",
+       "speaker": "dawit",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "worried",
+         "pose": "palm_out",
+         "at": 0.64,
+         "face": "left"
+        },
+        {
+         "who": "dawit",
+         "emotion": "neutral",
+         "pose": "lean_in",
+         "at": 0.45,
+         "face": "right",
+         "act": {
+          "type": "grab_wrist",
+          "target": "selam",
+          "part": "wrist"
+         }
+        }
+       ],
+       "text": {
+        "en": "So you ARE hiding something. Other girls trust their boyfriends.",
+        "am": "እንግዲያውስ የምትደብቂው ነገር አለ ማለት ነው። ሌሎች ሴቶች ፍቅረኛቸውን ያምናሉ።"
+       },
+       "next": "n4b",
+       "prop": "warning",
+       "tag": "boundary",
+       "props": [
+        {
+         "kind": "phone",
+         "holder": "selam"
+        }
+       ],
+       "space": {
+        "owner": "selam"
+       }
+      },
+      "n4b": {
+       "scene": "campus",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "worried",
+         "pose": "slump",
+         "at": 0.64,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.36,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "Selam, I can see this is hard. May I put my hand on your shoulder?",
+        "am": "ሰላም፣ ይህ እንደከበደሽ አያለሁ። እጄን ትከሻሽ ላይ ላድርግ?"
+       },
+       "next": "n4c"
+      },
+      "n4c": {
+       "scene": "campus",
+       "speaker": "selam",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.62,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "neutral",
+         "pose": "stand",
+         "at": 0.36,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "Yes, thank you for asking.",
+        "am": "አዎ፣ ስለጠየቅሽኝ አመሰግናለሁ።"
+       },
+       "next": "n5"
+      },
+      "n5": {
+       "scene": "campus",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "worried",
+         "pose": "slump",
+         "at": 0.6,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "confident",
+         "pose": "stand",
+         "at": 0.4,
+         "face": "right",
+         "act": {
+          "type": "comfort",
+          "target": "selam",
+          "part": "shoulder"
+         }
+        }
+       ],
+       "text": {
+        "en": "Passwords are not proof of love. That is control. Does he always seem to know where you are?",
+        "am": "የይለፍ ቃል የፍቅር ማረጋገጫ አይደለም። ያ ቁጥጥር ነው። ሁልጊዜ የት እንዳለሽ የሚያውቅ ይመስላል?"
+       },
+       "next": "n5b",
+       "tag": "consent"
+      },
+      "n5b": {
+       "scene": "campus",
+       "speaker": "selam",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "worried",
+         "pose": "slump",
+         "at": 0.6,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "neutral",
+         "pose": "stand",
+         "at": 0.4,
+         "face": "right",
+         "act": {
+          "type": "comfort",
+          "target": "selam",
+          "part": "shoulder"
+         }
+        }
+       ],
+       "text": {
+        "en": "Yes. Last week he turned up outside my class and I never told him where I was.",
+        "am": "አዎ። ባለፈው ሳምንት የት እንዳለሁ ሳልነግረው በክፍሌ ደጃፍ ተገኘ።"
+       },
+       "next": "n6",
+       "prop": "warning",
+       "tag": "consent"
+      },
+      "n6": {
+       "scene": "campus",
+       "speaker": "selam",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "thinking",
+         "pose": "hold_phone",
+         "at": 0.62,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "neutral",
+         "pose": "stand",
+         "at": 0.36,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "Selam thinks her phone might be tracked. What is the safer step?",
+        "am": "ሰላም ስልኳ እየተከታተለ ሊሆን እንደሚችል ታስባለች። ደህንነቱ የተጠበቀው እርምጃ የትኛው ነው?"
+       },
+       "choices": [
+        {
+         "text": {
+          "en": "Delete all the apps and block him right now",
+          "am": "ሁሉንም መተግበሪያዎች ሰርዛ አሁኑኑ ትዝጋው (ብሎክ ታድርገው)"
+         },
+         "feedback": {
+          "en": "Sudden changes can alert someone who is watching, and that can raise the risk. Let's try another way.",
+          "am": "ድንገተኛ ለውጦች የሚከታተለውን ሰው ሊያስጠነቅቁ ይችላሉ፤ ይህም አደጋውን ሊጨምር ይችላል። ሌላ መንገድ እንሞክር።"
+         },
+         "delta": -10,
+         "rewind": true
+        },
+        {
+         "text": {
+          "en": "Ignore it and hope it stops",
+          "am": "ችላ ብላ እንዲቆም ተስፋ ታድርግ"
+         },
+         "feedback": {
+          "en": "Being monitored is a warning sign. It deserves attention and support. You don't have to handle it alone.",
+          "am": "መከታተል የማስጠንቀቂያ ምልክት ነው። ትኩረትና ድጋፍ ይገባዋል። ብቻዎን መወጣት የለብዎትም።"
+         },
+         "delta": -10,
+         "rewind": true
+        },
+        {
+         "text": {
+          "en": "Think about safety first. Look for help on a device he cannot access, such as Meron's phone.",
+          "am": "መጀመሪያ ስለ ደህንነቷ ታስብ። እሱ በማይደርስበት መሣሪያ፣ ለምሳሌ በሜሮን ስልክ፣ እርዳታ ትፈልግ።"
+         },
+         "feedback": {
+          "en": "Yes. A device he cannot access lets you look up help without alerting him.",
+          "am": "አዎ። እሱ በማይደርስበት መሣሪያ እሱን ሳታስጠነቅቁ እርዳታ መፈለግ ይቻላል።"
+         },
+         "delta": 20,
+         "next": "n7"
+        }
+       ],
+       "props": [
+        {
+         "kind": "phone",
+         "holder": "selam"
+        }
+       ]
+      },
+      "n7": {
+       "scene": "campus",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "worried",
+         "pose": "stand",
+         "at": 0.64,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "confident",
+         "pose": "stand",
+         "at": 0.4,
+         "face": "right",
+         "act": {
+          "type": "offer",
+          "target": "selam",
+          "part": "wrist"
+         }
+        }
+       ],
+       "text": {
+        "en": "Use my phone. I'll stay with you. Let's find a support service that can advise us.",
+        "am": "ስልኬን ተጠቀሚ። ከአንቺ ጋር እሆናለሁ። ምክር የሚሰጥ የድጋፍ አገልግሎት እንፈልግ።"
+       },
+       "next": "n8",
+       "prop": "shield",
+       "props": [
+        {
+         "kind": "phone",
+         "holder": "meron"
+        }
+       ]
+      },
+      "n8": {
+       "scene": "campus",
+       "speaker": "selam",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.62,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "confident",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "What is a good next step?",
+        "am": "ቀጣዩ ጥሩ እርምጃ ምንድን ነው?"
+       },
+       "choices": [
+        {
+         "text": {
+          "en": "Write down what has happened (dates, messages) and keep the notes where he cannot see them",
+          "am": "የሆነውን (ቀኖችንና መልዕክቶችን) ጽፋ ማስታወሻውን እሱ በማያየው ቦታ ታስቀምጥ"
+         },
+         "feedback": {
+          "en": "Notes can help later, if she decides to ask for help. Keep them somewhere private and safe.",
+          "am": "ማስታወሻዎች ወደፊት እርዳታ ለመጠየቅ ከወሰነች ሊረዱ ይችላሉ። በግል እና ደህንነቱ በተጠበቀ ቦታ ያስቀምጡ።"
+         },
+         "delta": 10,
+         "next": "end_a"
+        },
+        {
+         "text": {
+          "en": "Ask a trusted support service for advice before changing anything",
+          "am": "ማንኛውንም ነገር ከመቀየሯ በፊት ከታመነ የድጋፍ አገልግሎት ምክር ትጠይቅ"
+         },
+         "feedback": {
+          "en": "Support services can help you plan safely, step by step, at your own pace.",
+          "am": "የድጋፍ አገልግሎቶች በራስዎ ፍጥነት ደረጃ በደረጃ በደህና እንዲያቅዱ ሊረዱዎት ይችላሉ።"
+         },
+         "delta": 15,
+         "next": "end_b"
+        }
+       ]
+      },
+      "end_a": {
+       "scene": "campus",
+       "speaker": "selam",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "happy",
+         "pose": "stand",
+         "at": 0.62,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "happy",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        }
+       ],
+       "prop": "shield",
+       "text": {
+        "en": "Selam feels less alone. She has a plan, a friend, and a safe record. The choice about what to do next is hers.",
+        "am": "ሰላም ብቸኝነት ያነሰ ይሰማታል። እቅድ፣ ጓደኛና በደህና የተያዘ ማስታወሻ አላት። ቀጥሎ ምን እንደምታደርግ መወሰን የእሷ ምርጫ ነው።"
+       },
+       "end": [
+        {
+         "en": "Asking for your passwords is control, not love.",
+         "am": "የይለፍ ቃል መጠየቅ ቁጥጥር እንጂ ፍቅር አይደለም።"
+        },
+        {
+         "en": "If you think someone is tracking you, avoid sudden changes. Look for help on a device they cannot access.",
+         "am": "አንድ ሰው እየተከታተለዎት እንደሆነ ካሰቡ ድንገተኛ ለውጥ ከማድረግ ይቆጠቡ። እሱ በማይደርስበት መሣሪያ እርዳታ ይፈልጉ።"
+        },
+        {
+         "en": "You do not have to handle it alone. Talk to a friend you trust or a support service.",
+         "am": "ብቻዎን መወጣት የለብዎትም። ከሚያምኑት ጓደኛ ወይም ከድጋፍ አገልግሎት ጋር ይነጋገሩ።"
+        }
+       ]
+      },
+      "end_b": {
+       "scene": "campus",
+       "speaker": "selam",
+       "actors": [
+        {
+         "who": "selam",
+         "emotion": "confident",
+         "pose": "wave",
+         "at": 0.62,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "happy",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        }
+       ],
+       "prop": "hearts",
+       "text": {
+        "en": "Selam has found a trusted place to ask for advice. She can go at her own pace, with Meron beside her.",
+        "am": "ሰላም ምክር የምትጠይቅበት የታመነ ቦታ አግኝታለች። ሜሮን ከጎኗ ሆና በራሷ ፍጥነት መሄድ ትችላለች።"
+       },
+       "end": [
+        {
+         "en": "Asking for your passwords is control, not love.",
+         "am": "የይለፍ ቃል መጠየቅ ቁጥጥር እንጂ ፍቅር አይደለም።"
+        },
+        {
+         "en": "If you think someone is tracking you, avoid sudden changes. Look for help on a device they cannot access.",
+         "am": "አንድ ሰው እየተከታተለዎት እንደሆነ ካሰቡ ድንገተኛ ለውጥ ከማድረግ ይቆጠቡ። እሱ በማይደርስበት መሣሪያ እርዳታ ይፈልጉ።"
+        },
+        {
+         "en": "You do not have to handle it alone. Talk to a friend you trust or a support service.",
+         "am": "ብቻዎን መወጣት የለብዎትም። ከሚያምኑት ጓደኛ ወይም ከድጋፍ አገልግሎት ጋር ይነጋገሩ።"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "golden_key",
+   "icon": "key",
+   "title": {
+    "en": "The Golden Key",
+    "am": "ወርቃማው ቁልፍ"
+   },
+   "blurb": {
+    "en": "Money and independence",
+    "am": "ገንዘብና ነፃነት"
+   },
+   "episodes": [
+    {
+     "id": "golden_1",
+     "title": {
+      "en": "The ATM card",
+      "am": "የኤቲኤም ካርዱ"
+     },
+     "start": "g1",
+     "nodes": {
+      "g1": {
+       "scene": "office",
+       "speaker": "hana",
+       "actors": [
+        {
+         "who": "hana",
+         "emotion": "happy",
+         "pose": "stand",
+         "at": 0.62,
+         "face": "left"
+        },
+        {
+         "who": "yonas",
+         "emotion": "happy",
+         "pose": "stand",
+         "at": 0.36,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "Hana loves her job at a small office. She and Yonas are engaged and planning a wedding.",
+        "am": "ሃና በአንድ ትንሽ ቢሮ ውስጥ በምትሠራው ሥራ ትደሰታለች። እሷና ዮናስ ታጭተዋል፤ ሠርግም እያቀዱ ነው።"
+       },
+       "next": "g2",
+       "props": [
+        {
+         "kind": "card",
+         "holder": "hana"
+        }
+       ]
+      },
+      "g2": {
+       "scene": "home",
+       "speaker": "yonas",
+       "actors": [
+        {
+         "who": "hana",
+         "emotion": "worried",
+         "pose": "lean_away",
+         "at": 0.66,
+         "face": "left"
+        },
+        {
+         "who": "yonas",
+         "emotion": "neutral",
+         "pose": "lean_in",
+         "at": 0.46,
+         "face": "right",
+         "act": {
+          "type": "offer",
+          "target": "hana",
+          "part": "wrist"
+         }
+        }
+       ],
+       "text": {
+        "en": "Give me your ATM card. I will look after the money for both of us.",
+        "am": "የኤቲኤም ካርድሽን ስጪኝ። ለሁለታችንም ገንዘቡን እኔ እይዛለሁ።"
+       },
+       "next": "g3",
+       "prop": "warning",
+       "tag": "boundary",
+       "props": [
+        {
+         "kind": "card",
+         "holder": "hana"
+        }
+       ],
+       "space": {
+        "owner": "hana"
+       }
+      },
+      "g3": {
+       "scene": "home",
+       "speaker": "hana",
+       "actors": [
+        {
+         "who": "hana",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.66,
+         "face": "left"
+        },
+        {
+         "who": "yonas",
+         "emotion": "neutral",
+         "pose": "lean_in",
+         "at": 0.46,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "What should Hana do?",
+        "am": "ሃና ምን ማድረግ አለባት?"
+       },
+       "choices": [
+        {
+         "text": {
+          "en": "Hand over the card and her whole salary every month",
+          "am": "ካርዱንና ወርሃዊ ደመወዟን በሙሉ ትስጠው"
+         },
+         "feedback": {
+          "en": "Giving up all control of your money can make it hard to leave a bad situation, or even to buy what you need. Let's try another way.",
+          "am": "ገንዘብዎን በሙሉ መቆጣጠር ማቆም ከመጥፎ ሁኔታ መውጣትን፣ ወይም የሚያስፈልግዎትን መግዛትን እንኳ ሊያከብድ ይችላል። ሌላ መንገድ እንሞክር።"
+         },
+         "delta": -15,
+         "rewind": true
+        },
+        {
+         "text": {
+          "en": "Say calmly: \"My salary is mine. Let's plan our money together, and both of us can see everything.\"",
+          "am": "በረጋ መንፈስ “ደመወዜ የእኔ ነው። ገንዘባችንን በጋራ እንያዝ፤ ሁለታችንም ሁሉንም ማየት እንችላለን” ትበለው"
+         },
+         "feedback": {
+          "en": "A calm money boundary that is fair to both. A partner who respects you will work with it. If he refuses or gets angry, notice that.",
+          "am": "ለሁለቱም ፍትሐዊ የሆነ የተረጋጋ የገንዘብ ድንበር ነው። የሚያከብርዎት አጋር ይተባበራል። እምቢ ካለ ወይም ከተቆጣ ያንን ልብ ይበሉ።"
+         },
+         "delta": 15,
+         "next": "g4"
+        },
+        {
+         "text": {
+          "en": "Keep the card for now and talk to her friend Meron first",
+          "am": "ለአሁኑ ካርዱን ትያዝና መጀመሪያ ከጓደኛዋ ከሜሮን ጋር ትወያይ"
+         },
+         "feedback": {
+          "en": "Getting advice before deciding is a strong step. You don't have to decide alone.",
+          "am": "ከመወሰን በፊት ምክር መጠየቅ ጠንካራ እርምጃ ነው። ብቻዎን መወሰን የለብዎትም።"
+         },
+         "delta": 10,
+         "next": "g5"
+        }
+       ],
+       "props": [
+        {
+         "kind": "card",
+         "holder": "hana"
+        }
+       ],
+       "space": {
+        "owner": "hana"
+       }
+      },
+      "g4": {
+       "scene": "home",
+       "speaker": "yonas",
+       "actors": [
+        {
+         "who": "hana",
+         "emotion": "worried",
+         "pose": "palm_out",
+         "at": 0.64,
+         "face": "left"
+        },
+        {
+         "who": "yonas",
+         "emotion": "neutral",
+         "pose": "lean_in",
+         "at": 0.45,
+         "face": "right",
+         "act": {
+          "type": "take_item",
+          "target": "hana",
+          "part": "wrist"
+         }
+        }
+       ],
+       "text": {
+        "en": "If you trusted me, you would not need your own money.",
+        "am": "ብታምኚኝ ኖሮ የራስሽ ገንዘብ አያስፈልግሽም ነበር።"
+       },
+       "next": "g5",
+       "prop": "warning",
+       "tag": "boundary",
+       "props": [
+        {
+         "kind": "card",
+         "holder": "yonas"
+        }
+       ],
+       "space": {
+        "owner": "hana"
+       }
+      },
+      "g5": {
+       "scene": "office",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "hana",
+         "emotion": "worried",
+         "pose": "slump",
+         "at": 0.64,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.36,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "Hana, you look worried. Would you like to talk about it?",
+        "am": "ሃና፣ የተጨነቅሽ ትመስያለሽ። ስለሱ ማውራት ትፈልጊያለሽ?"
+       },
+       "next": "g5b"
+      },
+      "g5b": {
+       "scene": "office",
+       "speaker": "hana",
+       "actors": [
+        {
+         "who": "hana",
+         "emotion": "worried",
+         "pose": "slump",
+         "at": 0.64,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "neutral",
+         "pose": "stand",
+         "at": 0.36,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "Yonas wants my ATM card, and he says I should stop working after the wedding.",
+        "am": "ዮናስ የኤቲኤም ካርዴን ይፈልጋል፤ ከሠርጉ በኋላም ሥራ እንዳቆም ይላል።"
+       },
+       "next": "g5c"
+      },
+      "g5c": {
+       "scene": "office",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "hana",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.64,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "confident",
+         "pose": "stand",
+         "at": 0.36,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "Having your own work and your own money gives you choices. That is not selfish.",
+        "am": "የራስሽ ሥራና የራስሽ ገንዘብ መኖር ምርጫ ይሰጥሻል። ይህ ራስ ወዳድነት አይደለም።"
+       },
+       "next": "g6"
+      },
+      "g6": {
+       "scene": "office",
+       "speaker": "hana",
+       "actors": [
+        {
+         "who": "hana",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.64,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "neutral",
+         "pose": "stand",
+         "at": 0.36,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "What is a safer next step?",
+        "am": "ደህንነቱ የተጠበቀው ቀጣይ እርምጃ የትኛው ነው?"
+       },
+       "choices": [
+        {
+         "text": {
+          "en": "Quit her job to keep Yonas happy",
+          "am": "ዮናስን ለማስደሰት ሥራዋን ታቁም"
+         },
+         "feedback": {
+          "en": "Leaving work can make you depend on one person for everything, and that makes it harder to ask for help later. Let's try another way.",
+          "am": "ሥራን መተው በሁሉም ነገር በአንድ ሰው ላይ እንዲመኩ ሊያደርግ ይችላል፤ ይህም በኋላ እርዳታ መጠየቅን ያከብዳል። ሌላ መንገድ እንሞክር።"
+         },
+         "delta": -10,
+         "rewind": true
+        },
+        {
+         "text": {
+          "en": "Hide money in secret and tell no one",
+          "am": "ገንዘብ በሚስጥር ደብቃ ለማንም አትንገር"
+         },
+         "feedback": {
+          "en": "Wanting a little safety is understandable, but carrying it alone and in secret is stressful, and it is risky if it is found. Support helps you plan. Let's try another way.",
+          "am": "ትንሽ ደህንነት መፈለግ ተፈጥሯዊ ነው፤ ነገር ግን ብቻ እና በሚስጥር መያዝ ያስጨንቃል፤ ከተገኘም አደጋ አለው። ድጋፍ ለማቀድ ይረዳል። ሌላ መንገድ እንሞክር።"
+         },
+         "delta": -10,
+         "rewind": true
+        },
+        {
+         "text": {
+          "en": "Keep her job and her own bank account, and tell someone she trusts",
+          "am": "ሥራዋንና የራሷን የባንክ ሒሳብ ትያዝ፤ ለምታምነው ሰው ትንገር"
+         },
+         "feedback": {
+          "en": "Yes. Your own work and account keep your choices open, and telling someone you trust means you are not alone.",
+          "am": "አዎ። የራስ ሥራና ሒሳብ ምርጫዎን ክፍት ያደርጋሉ፤ ለሚያምኑት ሰው መንገር ብቻዎን እንዳልሆኑ ያሳያል።"
+         },
+         "delta": 20,
+         "next": "g7"
+        }
+       ]
+      },
+      "g7": {
+       "scene": "office",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "hana",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.64,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "confident",
+         "pose": "stand",
+         "at": 0.36,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "I'm with you. Let's find a support service that can advise about money and relationships.",
+        "am": "ከአንቺ ጋር ነኝ። ስለ ገንዘብና ግንኙነት ምክር የሚሰጥ የድጋፍ አገልግሎት እንፈልግ።"
+       },
+       "next": "g8",
+       "prop": "shield"
+      },
+      "g8": {
+       "scene": "office",
+       "speaker": "hana",
+       "actors": [
+        {
+         "who": "hana",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.62,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "confident",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        }
+       ],
+       "text": {
+        "en": "What is a good next step?",
+        "am": "ቀጣዩ ጥሩ እርምጃ ምንድን ነው?"
+       },
+       "choices": [
+        {
+         "text": {
+          "en": "Write down the money she earns and where it goes, and keep a copy somewhere safe",
+          "am": "የምታገኘውን ገንዘብና የሚውልበትን ጽፋ ቅጂውን ደህንነቱ በተጠበቀ ቦታ ታስቀምጥ"
+         },
+         "feedback": {
+          "en": "Clear records help you see the full picture, and can help later if you ask for support.",
+          "am": "ግልጽ መዝገብ ሙሉ ምስሉን ለማየት ይረዳል፤ ድጋፍ ከጠየቁም በኋላ ሊጠቅም ይችላል።"
+         },
+         "delta": 10,
+         "next": "end_a"
+        },
+        {
+         "text": {
+          "en": "Ask a trusted support service for advice before making big decisions",
+          "am": "ትልልቅ ውሳኔዎችን ከመወሰኗ በፊት ከታመነ የድጋፍ አገልግሎት ምክር ትጠይቅ"
+         },
+         "feedback": {
+          "en": "Support services can help you plan safely, step by step, at your own pace.",
+          "am": "የድጋፍ አገልግሎቶች በራስዎ ፍጥነት ደረጃ በደረጃ በደህና እንዲያቅዱ ሊረዱዎት ይችላሉ።"
+         },
+         "delta": 15,
+         "next": "end_b"
+        }
+       ]
+      },
+      "end_a": {
+       "scene": "office",
+       "speaker": "hana",
+       "actors": [
+        {
+         "who": "hana",
+         "emotion": "happy",
+         "pose": "stand",
+         "at": 0.62,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "happy",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        }
+       ],
+       "prop": "shield",
+       "text": {
+        "en": "Hana has a clear picture of her money, a friend beside her, and her own job. What happens next is her choice.",
+        "am": "ሃና ስለ ገንዘቧ ግልጽ ምስል፣ ከጎኗ ጓደኛና የራሷ ሥራ አላት። ቀጥሎ የሚሆነው የእሷ ምርጫ ነው።"
+       },
+       "end": [
+        {
+         "en": "Controlling someone's money is a form of abuse.",
+         "am": "የአንድን ሰው ገንዘብ መቆጣጠር የበደል አይነት ነው።"
+        },
+        {
+         "en": "You can keep your own work and your own money.",
+         "am": "የራስዎን ሥራና የራስዎን ገንዘብ መያዝ ይችላሉ።"
+        },
+        {
+         "en": "Planning money together means both people can see and decide. If it is one-sided, talk to someone you trust.",
+         "am": "ገንዘብን በጋራ ማቀድ ማለት ሁለቱም ማየትና መወሰን መቻል ነው። አንድ ወገን ብቻ ከሆነ ከሚያምኑት ሰው ጋር ይነጋገሩ።"
+        }
+       ]
+      },
+      "end_b": {
+       "scene": "office",
+       "speaker": "hana",
+       "actors": [
+        {
+         "who": "hana",
+         "emotion": "confident",
+         "pose": "wave",
+         "at": 0.62,
+         "face": "left"
+        },
+        {
+         "who": "meron",
+         "emotion": "happy",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        }
+       ],
+       "prop": "hearts",
+       "text": {
+        "en": "Hana has found a trusted place to ask about money and relationships. She can go at her own pace.",
+        "am": "ሃና ስለ ገንዘብና ግንኙነት የምትጠይቅበት የታመነ ቦታ አግኝታለች። በራሷ ፍጥነት መሄድ ትችላለች።"
+       },
+       "end": [
+        {
+         "en": "Controlling someone's money is a form of abuse.",
+         "am": "የአንድን ሰው ገንዘብ መቆጣጠር የበደል አይነት ነው።"
+        },
+        {
+         "en": "You can keep your own work and your own money.",
+         "am": "የራስዎን ሥራና የራስዎን ገንዘብ መያዝ ይችላሉ።"
+        },
+        {
+         "en": "Planning money together means both people can see and decide. If it is one-sided, talk to someone you trust.",
+         "am": "ገንዘብን በጋራ ማቀድ ማለት ሁለቱም ማየትና መወሰን መቻል ነው። አንድ ወገን ብቻ ከሆነ ከሚያምኑት ሰው ጋር ይነጋገሩ።"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "trusted_sister",
+   "icon": "diversity_3",
+   "title": {
+    "en": "The Trusted Sister",
+    "am": "የታመነችው እህት"
+   },
+   "blurb": {
+    "en": "Helping a friend safely",
+    "am": "ጓደኛን በደህና መርዳት"
+   },
+   "episodes": [
+    {
+     "id": "sister_1",
+     "title": {
+      "en": "A friend goes quiet",
+      "am": "ጓደኛ ዝም ስትል"
+     },
+     "start": "t1",
+     "nodes": {
+      "t1": {
+       "scene": "campus",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "meron",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        },
+        {
+         "who": "lemlem",
+         "emotion": "worried",
+         "pose": "holdphone",
+         "at": 0.64,
+         "face": "left"
+        }
+       ],
+       "text": {
+        "en": "Meron notices that her friend Lemlem has stopped joining the group. She is always on her phone and looks tired.",
+        "am": "ሜሮን ጓደኛዋ ለምለም ከቡድኑ ጋር መቀላቀል እንዳቆመች አስተዋለች። ሁልጊዜ ስልኳ ላይ ናት፤ የደከመችም ትመስላለች።"
+       },
+       "next": "t2"
+      },
+      "t2": {
+       "scene": "campus",
+       "speaker": "lemlem",
+       "actors": [
+        {
+         "who": "meron",
+         "emotion": "neutral",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        },
+        {
+         "who": "lemlem",
+         "emotion": "worried",
+         "pose": "slump",
+         "at": 0.64,
+         "face": "left"
+        }
+       ],
+       "text": {
+        "en": "Abel gets upset when I see friends. It is easier if I just stay home.",
+        "am": "ጓደኞቼን ሳገኝ አቤል ይናደዳል። ቤት ብቀመጥ ይቀልላል።"
+       },
+       "next": "t3",
+       "prop": "warning"
+      },
+      "t3": {
+       "scene": "campus",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "meron",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        },
+        {
+         "who": "lemlem",
+         "emotion": "worried",
+         "pose": "slump",
+         "at": 0.64,
+         "face": "left"
+        }
+       ],
+       "text": {
+        "en": "How should Meron start the conversation?",
+        "am": "ሜሮን ውይይቱን እንዴት መጀመር አለባት?"
+       },
+       "choices": [
+        {
+         "text": {
+          "en": "Tell her directly that Abel is abusive and she must leave him",
+          "am": "አቤል አጥቂ እንደሆነና እሱን መተው እንዳለባት በቀጥታ ትንገራት"
+         },
+         "feedback": {
+          "en": "Pushing or giving orders can make her defensive, and it can put her at greater risk if Abel finds out. Listen first. Let's try another way.",
+          "am": "መግፋት ወይም ማዘዝ እንድትከላከል ሊያደርጋትና አቤል ቢያውቅ ለበለጠ አደጋ ሊያጋልጣት ይችላል። መጀመሪያ ያዳምጡ። ሌላ መንገድ እንሞክር።"
+         },
+         "delta": -10,
+         "rewind": true
+        },
+        {
+         "text": {
+          "en": "Say: \"I've missed you. I'm here if you want to talk, no pressure.\"",
+          "am": "“ናፍቀሽኛል። ማውራት ከፈለግሽ እኔ አለሁ፤ ምንም ጫና የለም” ትበላት"
+         },
+         "feedback": {
+          "en": "Calm, kind and with no pressure. This keeps the door open.",
+          "am": "የተረጋጋ፣ ደግና ያለ ጫና ነው። ይህ በሩን ክፍት ያደርገዋል።"
+         },
+         "delta": 15,
+         "next": "t4"
+        },
+        {
+         "text": {
+          "en": "Say nothing, so she doesn't feel judged",
+          "am": "እንዳትፈረድባት ምንም አትበል"
+         },
+         "feedback": {
+          "en": "Staying silent can leave her feeling more alone. A gentle check-in shows that someone cares. Let's try another way.",
+          "am": "ዝም ማለት የበለጠ ብቸኝነት እንዲሰማት ሊያደርግ ይችላል። ረጋ ያለ መጠየቅ ሰው እንደሚያስብላት ያሳያል። ሌላ መንገድ እንሞክር።"
+         },
+         "delta": -10,
+         "rewind": true
+        }
+       ]
+      },
+      "t4": {
+       "scene": "campus",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "meron",
+         "emotion": "confident",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        },
+        {
+         "who": "lemlem",
+         "emotion": "worried",
+         "pose": "slump",
+         "at": 0.64,
+         "face": "left"
+        }
+       ],
+       "text": {
+        "en": "May I give you a hug, or would you rather not?",
+        "am": "ላቅፍሽ? ካልፈለግሽ ግን ችግር የለም።"
+       },
+       "next": "t4b"
+      },
+      "t4b": {
+       "scene": "campus",
+       "speaker": "lemlem",
+       "actors": [
+        {
+         "who": "meron",
+         "emotion": "neutral",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        },
+        {
+         "who": "lemlem",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.62,
+         "face": "left"
+        }
+       ],
+       "text": {
+        "en": "A hug would be nice. Thank you for asking.",
+        "am": "ማቀፍ ደስ ይላል። ስለጠየቅሽኝ አመሰግናለሁ።"
+       },
+       "next": "t5"
+      },
+      "t5": {
+       "scene": "campus",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "meron",
+         "emotion": "happy",
+         "pose": "stand",
+         "at": 0.47,
+         "face": "right",
+         "act": {
+          "type": "hug",
+          "target": "lemlem",
+          "part": "back"
+         }
+        },
+        {
+         "who": "lemlem",
+         "emotion": "happy",
+         "pose": "stand",
+         "at": 0.53,
+         "face": "left",
+         "act": {
+          "type": "hug",
+          "target": "meron",
+          "part": "back"
+         }
+        }
+       ],
+       "text": {
+        "en": "I'm glad you told me. None of this is your fault.",
+        "am": "ስለነገርሽኝ ደስ ብሎኛል። ከዚህ ሁሉ ውስጥ የአንቺ ጥፋት የለም።"
+       },
+       "next": "t6",
+       "tag": "consent"
+      },
+      "t6": {
+       "scene": "campus",
+       "speaker": "lemlem",
+       "actors": [
+        {
+         "who": "meron",
+         "emotion": "neutral",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        },
+        {
+         "who": "lemlem",
+         "emotion": "worried",
+         "pose": "holdphone",
+         "at": 0.64,
+         "face": "left"
+        }
+       ],
+       "text": {
+        "en": "He checks my phone and my money. Sometimes I'm scared to say no.",
+        "am": "ስልኬንና ገንዘቤን ይመረምራል። አንዳንድ ጊዜ “አይሆንም” ለማለት እፈራለሁ።"
+       },
+       "next": "t7",
+       "prop": "warning"
+      },
+      "t7": {
+       "scene": "campus",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "meron",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        },
+        {
+         "who": "lemlem",
+         "emotion": "worried",
+         "pose": "holdphone",
+         "at": 0.64,
+         "face": "left"
+        }
+       ],
+       "text": {
+        "en": "What helps most right now?",
+        "am": "አሁን ከሁሉ የሚረዳው ምንድን ነው?"
+       },
+       "choices": [
+        {
+         "text": {
+          "en": "Tell her to confront Abel tonight",
+          "am": "ዛሬ ማታ አቤልን እንድትጋፈጠው ትንገራት"
+         },
+         "feedback": {
+          "en": "Confronting someone who controls and scares you can be dangerous. A plan made with support is safer. Let's try another way.",
+          "am": "የሚቆጣጠርዎትንና የሚያስፈራዎትን ሰው መጋፈጥ አደገኛ ሊሆን ይችላል። በድጋፍ የተሠራ እቅድ ይበልጥ ደህንነቱ የተጠበቀ ነው። ሌላ መንገድ እንሞክር።"
+         },
+         "delta": -10,
+         "rewind": true
+        },
+        {
+         "text": {
+          "en": "Believe her, listen, and let her decide the pace. Offer to look at support options together.",
+          "am": "እመኛት፣ አዳምጣት፣ ፍጥነቱንም እሷ ትወስን። የድጋፍ አማራጮችን አብራት ለማየት አቅርብ።"
+         },
+         "feedback": {
+          "en": "Believing and listening without judging is the most helpful thing a friend can do. She decides what happens next.",
+          "am": "ያለ ፍርድ ማመንና ማዳመጥ ጓደኛ ሊያደርገው የሚችል በጣም ጠቃሚ ነገር ነው። ቀጥሎ የሚሆነውን እሷ ትወስናለች።"
+         },
+         "delta": 20,
+         "next": "t8"
+        },
+        {
+         "text": {
+          "en": "Promise to keep her secret no matter what",
+          "am": "ምንም ቢሆን ሚስጥሯን እንደምትጠብቅ ቃል ትግባላት"
+         },
+         "feedback": {
+          "en": "Your care matters. But if she is in immediate danger you may need emergency help, so be honest about what you can and cannot promise. Let's try another way.",
+          "am": "እንክብካቤዎ አስፈላጊ ነው። ነገር ግን አፋጣኝ አደጋ ላይ ከሆነች የአደጋ ጊዜ እርዳታ ሊያስፈልግ ይችላል፤ ስለዚህ ምን ቃል መግባት እንደምትችሉና እንደማትችሉ በታማኝነት ይናገሩ። ሌላ መንገድ እንሞክር።"
+         },
+         "delta": -10,
+         "rewind": true
+        }
+       ]
+      },
+      "t8": {
+       "scene": "campus",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "meron",
+         "emotion": "confident",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        },
+        {
+         "who": "lemlem",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.62,
+         "face": "left"
+        }
+       ],
+       "text": {
+        "en": "I'll stay with you. Let's look at ways to get support. You decide what we do.",
+        "am": "ከአንቺ ጋር እሆናለሁ። ድጋፍ የምናገኝባቸውን መንገዶች እንመልከት። ምን እንደምናደርግ አንቺ ትወስኛለሽ።"
+       },
+       "next": "t9",
+       "prop": "shield"
+      },
+      "t9": {
+       "scene": "campus",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "meron",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        },
+        {
+         "who": "lemlem",
+         "emotion": "thinking",
+         "pose": "stand",
+         "at": 0.62,
+         "face": "left"
+        }
+       ],
+       "text": {
+        "en": "What is a good next step?",
+        "am": "ቀጣዩ ጥሩ እርምጃ ምንድን ነው?"
+       },
+       "choices": [
+        {
+         "text": {
+          "en": "Help her think about a safety plan, and a safe way to stay in touch",
+          "am": "ስለ ደህንነት እቅድና ግንኙነት የምትቀጥልበት ደህንነቱ የተጠበቀ መንገድ እንድታስብ ትርዳት"
+         },
+         "feedback": {
+          "en": "A plan made with her, at her pace, helps her stay safer. Safe contact means a way to reach each other that he cannot see.",
+          "am": "ከእሷ ጋር በእሷ ፍጥነት የሚሠራ እቅድ የበለጠ ደህንነቷን እንድትጠብቅ ይረዳታል። ደህንነቱ የተጠበቀ ግንኙነት ማለት እሱ በማያየው መንገድ እርስ በርስ መገናኘት ነው።"
+         },
+         "delta": 10,
+         "next": "end_a"
+        },
+        {
+         "text": {
+          "en": "Look together at support services, like a hotline or a counsellor",
+          "am": "እንደ የእርዳታ መስመር ወይም አማካሪ ያሉ የድጋፍ አገልግሎቶችን አብራችሁ ተመልከቱ"
+         },
+         "feedback": {
+          "en": "Support services can help her plan safely, step by step, at her own pace.",
+          "am": "የድጋፍ አገልግሎቶች በራሷ ፍጥነት ደረጃ በደረጃ በደህና እንድታቅድ ሊረዷት ይችላሉ።"
+         },
+         "delta": 15,
+         "next": "end_b"
+        }
+       ]
+      },
+      "end_a": {
+       "scene": "campus",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "meron",
+         "emotion": "happy",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        },
+        {
+         "who": "lemlem",
+         "emotion": "confident",
+         "pose": "stand",
+         "at": 0.62,
+         "face": "left"
+        }
+       ],
+       "prop": "shield",
+       "text": {
+        "en": "Lemlem knows she is not alone. She and Meron have a plan, at her pace, and she decides what comes next.",
+        "am": "ለምለም ብቻዋን እንዳልሆነች ታውቃለች። እሷና ሜሮን በእሷ ፍጥነት እቅድ አላቸው፤ ቀጥሎ የሚሆነውንም እሷ ትወስናለች።"
+       },
+       "end": [
+        {
+         "en": "Listen without judging. Believe her.",
+         "am": "ያለ ፍርድ ያዳምጡ። ያምኗት።"
+        },
+        {
+         "en": "Ask before you touch. She can say no.",
+         "am": "ከመንካትዎ በፊት ይጠይቁ። እሷ “አይ” ማለት ትችላለች።"
+        },
+        {
+         "en": "Let her decide the pace. Support her with a plan and trusted help, not by confronting the person hurting her.",
+         "am": "ፍጥነቱን እሷ ትወስን። የሚጎዳትን ሰው በመጋፈጥ ሳይሆን በእቅድና በታመነ እርዳታ ደግፏት።"
+        }
+       ]
+      },
+      "end_b": {
+       "scene": "campus",
+       "speaker": "meron",
+       "actors": [
+        {
+         "who": "meron",
+         "emotion": "happy",
+         "pose": "stand",
+         "at": 0.38,
+         "face": "right"
+        },
+        {
+         "who": "lemlem",
+         "emotion": "happy",
+         "pose": "wave",
+         "at": 0.62,
+         "face": "left"
+        }
+       ],
+       "prop": "hearts",
+       "text": {
+        "en": "Lemlem and Meron are looking at support together. A good friend listens, asks first, and lets her lead.",
+        "am": "ለምለምና ሜሮን አብረው ድጋፍ እየፈለጉ ነው። ጥሩ ጓደኛ ያዳምጣል፣ መጀመሪያ ይጠይቃል፣ እሷም እንድትመራ ይፈቅዳል።"
+       },
+       "end": [
+        {
+         "en": "Listen without judging. Believe her.",
+         "am": "ያለ ፍርድ ያዳምጡ። ያምኗት።"
+        },
+        {
+         "en": "Ask before you touch. She can say no.",
+         "am": "ከመንካትዎ በፊት ይጠይቁ። እሷ “አይ” ማለት ትችላለች።"
+        },
+        {
+         "en": "Let her decide the pace. Support her with a plan and trusted help, not by confronting the person hurting her.",
+         "am": "ፍጥነቱን እሷ ትወስን። የሚጎዳትን ሰው በመጋፈጥ ሳይሆን በእቅድና በታመነ እርዳታ ደግፏት።"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pillar_of_rights",
+   "icon": "balance",
+   "locked": true,
+   "title": {
+    "en": "The Pillar of Rights",
+    "am": "የመብቶች ምሰሶ"
+   },
+   "blurb": {
+    "en": "Your rights and where to find help",
+    "am": "መብቶችዎና እርዳታ የሚያገኙበት"
+   },
+   "episodes": []
+  }
+ ]
+}

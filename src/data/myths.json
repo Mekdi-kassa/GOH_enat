@@ -1,0 +1,116 @@
+{
+  "_note": "DRAFT CONTENT. Must be reviewed by a GBV professional and translated by native speakers (am, om, ti) before real use. Cards intentionally carry no app name or branding.",
+  "myths": [
+    {
+      "id": "poor_families",
+      "myth": {
+        "en": "Violence against women only happens in poor or uneducated families.",
+        "am": "በሴቶች ላይ የሚደርስ ጥቃት የሚከሰተው በድሃ ወይም ያልተማሩ ቤተሰቦች ውስጥ ብቻ ነው።"
+      },
+      "fact": {
+        "en": "It happens in every community, at every income and education level. Abuse is about power and control, not poverty.",
+        "am": "በእያንዳንዱ ማኅበረሰብ፣ በማንኛውም የገቢና የትምህርት ደረጃ ይከሰታል። በደል ስለ ሥልጣንና ቁጥጥር ነው እንጂ ስለ ድህነት አይደለም።"
+      }
+    },
+    {
+      "id": "why_not_leave",
+      "myth": {
+        "en": "If it were really that bad, she would just leave.",
+        "am": "በእርግጥ ያን ያህል መጥፎ ቢሆን ኖሮ ትተወው ነበር።"
+      },
+      "fact": {
+        "en": "Leaving can be the most dangerous time. Fear, money, children, shame and lack of support make it hard. Believe her and support her.",
+        "am": "መተው በጣም አደገኛ ጊዜ ሊሆን ይችላል። ፍርሃት፣ ገንዘብ፣ ልጆች፣ እፍረት እና ድጋፍ ማጣት ያስቸግራሉ። እመኗት፤ ደግፏትም።"
+      }
+    },
+    {
+      "id": "only_physical",
+      "myth": {
+        "en": "It is only abuse if there are bruises.",
+        "am": "ቁስል ካለ ብቻ ነው በደል የሚሆነው።"
+      },
+      "fact": {
+        "en": "Insults, isolation, controlling money, monitoring phones and forcing sex are all abuse, even when they leave no marks.",
+        "am": "ስድብ፣ ማግለል፣ ገንዘብ መቆጣጠር፣ ስልክ መከታተልና በግድ ወሲብ መፈጸም ምንም ምልክት ባይተዉም ሁሉም በደል ናቸው።"
+      }
+    },
+    {
+      "id": "jealousy_love",
+      "myth": {
+        "en": "Jealousy and control are signs of love.",
+        "am": "ቅናትና ቁጥጥር የፍቅር ምልክቶች ናቸው።"
+      },
+      "fact": {
+        "en": "Love respects choices. Checking your phone, deciding who you see and demanding passwords are control, not love.",
+        "am": "ፍቅር ምርጫን ያከብራል። ስልክዎን መፈተሽ፣ ማንን እንደሚያገኙ መወሰንና የይለፍ ቃል መጠየቅ ቁጥጥር ነው እንጂ ፍቅር አይደለም።"
+      }
+    },
+    {
+      "id": "private_matter",
+      "myth": {
+        "en": "What happens at home is a private family matter.",
+        "am": "በቤት ውስጥ የሚሆነው የግል የቤተሰብ ጉዳይ ነው።"
+      },
+      "fact": {
+        "en": "Everyone has the right to be safe at home. Violence is never a private matter, and speaking up can save a life.",
+        "am": "ሁሉም ሰው በቤቱ ውስጥ ደህንነቱ የመጠበቅ መብት አለው። ጥቃት ፈጽሞ የግል ጉዳይ አይደለም፤ መናገርም ሕይወት ሊያድን ይችላል።"
+      }
+    },
+    {
+      "id": "provoked",
+      "myth": {
+        "en": "She provoked it by what she wore or said.",
+        "am": "በለበሰችው ወይም በተናገረችው ነገር አነሳሳችው።"
+      },
+      "fact": {
+        "en": "Nothing a person wears or says makes violence acceptable. The person who chooses to be violent is always responsible.",
+        "am": "አንድ ሰው የሚለብሰው ወይም የሚናገረው ነገር ጥቃትን ተቀባይነት አያደርገውም። ጥቃት ለመፈጸም የሚመርጠው ሰው ሁልጊዜ ተጠያቂ ነው።"
+      }
+    },
+    {
+      "id": "alcohol_anger",
+      "myth": {
+        "en": "Alcohol or anger makes men abusive.",
+        "am": "አልኮልና ቁጣ ወንዶችን ጨካኝ ያደርጋቸዋል።"
+      },
+      "fact": {
+        "en": "Alcohol and anger can make things worse, but abuse is a choice about power and control. It does not happen only when someone loses control.",
+        "am": "አልኮልና ቁጣ ነገሮችን ሊያባብሱ ይችላሉ፤ ነገር ግን በደል ስለ ሥልጣንና ቁጥጥር የሚደረግ ምርጫ ነው። አንድ ሰው ራሱን ሲስት ብቻ የሚሆን አይደለም።"
+      }
+    },
+    {
+      "id": "strangers",
+      "myth": {
+        "en": "Sexual violence is mostly committed by strangers.",
+        "am": "ጾታዊ ጥቃት አብዛኛውን ጊዜ የሚፈጸመው በማያውቋቸው ሰዎች ነው።"
+      },
+      "fact": {
+        "en": "It is often committed by someone the person knows, including a partner or a relative.",
+        "am": "ብዙ ጊዜ የሚፈጸመው ሰውየው በሚያውቀው ሰው ነው፤ የትዳር አጋርንና ዘመድንም ጨምሮ።"
+      }
+    },
+    {
+      "id": "consent_marriage",
+      "myth": {
+        "en": "In a relationship or marriage, consent does not matter.",
+        "am": "በግንኙነት ወይም በትዳር ውስጥ ፈቃድ አስፈላጊ አይደለም።"
+      },
+      "fact": {
+        "en": "Consent matters in every relationship. Sex without consent is violence, whoever it is with.",
+        "am": "ፈቃድ በእያንዳንዱ ግንኙነት ውስጥ አስፈላጊ ነው። ያለ ፈቃድ የሚደረግ ወሲብ ከማንም ጋር ቢሆን ጥቃት ነው።"
+      }
+    },
+    {
+      "id": "nothing_to_do",
+      "myth": {
+        "en": "Talking about violence makes things worse. Nothing can be done.",
+        "am": "ስለ ጥቃት መናገር ነገሮችን ያባብሳል። ምንም ማድረግ አይቻልም።"
+      },
+      "fact": {
+        "en": "Silence protects the abuser. Listening, believing and sharing information about support can make a real difference.",
+        "am": "ዝምታ ጥቃት አድራሹን ይጠብቃል። ማዳመጥ፣ ማመንና ስለ ድጋፍ መረጃ ማካፈል እውነተኛ ለውጥ ሊያመጣ ይችላል።"
+      }
+    }
+  ],
+  "_review_am": "Amharic text is an AI draft and has NOT been reviewed by a native speaker."
+}

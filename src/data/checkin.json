@@ -1,0 +1,200 @@
+{
+  "_note": "DRAFT CONTENT. Question wording and advice must be reviewed by a GBV professional and translated by native speakers before real use. This is an awareness tool, not a diagnosis.",
+  "answers": [
+    {
+      "en": "Never",
+      "am": "በጭራሽ"
+    },
+    {
+      "en": "Sometimes",
+      "am": "አንዳንድ ጊዜ"
+    },
+    {
+      "en": "Often",
+      "am": "ብዙ ጊዜ"
+    }
+  ],
+  "questions": [
+    {
+      "en": "Does your partner, or someone close to you, put you down, insult you or humiliate you?",
+      "am": "የትዳር አጋርዎ ወይም ከእርስዎ ጋር የቀረበ ሰው ያቃልልዎታል፣ ይሰድብዎታል ወይስ ያዋርድዎታል?"
+    },
+    {
+      "en": "Do they control who you see, where you go or who you talk to?",
+      "am": "ማንን እንደሚያገኙ፣ የት እንደሚሄዱ ወይም ከማን ጋር እንደሚያወሩ ይቆጣጠራሉ?"
+    },
+    {
+      "en": "Do they control or take your money, or stop you from working or studying?",
+      "am": "ገንዘብዎን ይቆጣጠራሉ ወይም ይወስዳሉ፣ ወይስ ከመሥራት ወይም ከመማር ያግዱዎታል?"
+    },
+    {
+      "en": "Do they check your phone, messages or social media, or track where you are?",
+      "am": "ስልክዎን፣ መልዕክቶችዎን ወይም ማህበራዊ ሚዲያዎን ይፈትሻሉ፣ ወይስ የት እንዳሉ ይከታተላሉ?"
+    },
+    {
+      "en": "Do you feel afraid of how they might react?",
+      "am": "እንዴት ምላሽ ይሰጣሉ ብለው ይፈራሉ?"
+    },
+    {
+      "en": "Do they threaten to hurt you, themselves, your children or people you love?",
+      "am": "እርስዎን፣ ራሳቸውን፣ ልጆችዎን ወይም የሚወዷቸውን ሰዎች ለመጉዳት ያስፈራራሉ?"
+    },
+    {
+      "en": "Do they push, hit, grab or physically hurt you?",
+      "am": "ይገፉዎታል፣ ይመቱዎታል፣ ይይዙዎታል ወይስ በአካል ይጎዱዎታል?"
+    },
+    {
+      "en": "Do they pressure or force you into sex or sexual acts you do not want?",
+      "am": "የማይፈልጉትን ወሲብ ወይም ወሲባዊ ድርጊት እንዲፈጽሙ ያስገድዱዎታል ወይም ጫና ያደርጉብዎታል?"
+    }
+  ],
+  "results": {
+    "green": {
+      "title": {
+        "en": "No strong warning signs right now",
+        "am": "አሁን ጠንካራ የማስጠንቀቂያ ምልክቶች የሉም"
+      },
+      "body": {
+        "en": "Your answers do not show a clear pattern of controlling or harmful behaviour. Healthy relationships feel safe, respectful and equal. You can still learn the signs, for yourself or to support a friend.",
+        "am": "መልሶችዎ የመቆጣጠር ወይም ጎጂ ባህሪ ግልጽ ንድፍ አያሳዩም። ጤናማ ግንኙነቶች ደህንነት የሚሰማባቸው፣ አክብሮት ያላቸውና እኩል ናቸው። አሁንም ለራስዎ ወይም ጓደኛን ለመደገፍ ምልክቶቹን መማር ይችላሉ።"
+      }
+    },
+    "amber": {
+      "title": {
+        "en": "Some warning signs",
+        "am": "አንዳንድ የማስጠንቀቂያ ምልክቶች"
+      },
+      "body": {
+        "en": "Some of your answers describe behaviour that can be part of a pattern of control or abuse. This is not your fault. It may help to talk to someone you trust, learn more about the signs, and keep an eye on whether things get worse.",
+        "am": "አንዳንድ መልሶችዎ የቁጥጥር ወይም የበደል ንድፍ አካል ሊሆኑ የሚችሉ ባህሪያትን ይገልጻሉ። ይህ የእርስዎ ጥፋት አይደለም። ከሚያምኑት ሰው ጋር ማውራት፣ ስለ ምልክቶቹ ተጨማሪ መማርና ነገሮች እየባሱ እንደሆነ መከታተል ሊረዳ ይችላል።"
+      },
+      "steps": [
+        {
+          "en": "Talk to a friend, relative or counsellor you trust.",
+          "am": "ከሚያምኑት ጓደኛ፣ ዘመድ ወይም አማካሪ ጋር ያውሩ።"
+        },
+        {
+          "en": "Read the lessons on emotional abuse and financial control.",
+          "am": "ስለ ስሜታዊ በደልና የገንዘብ ቁጥጥር የሚያስተምሩ ትምህርቶችን ያንብቡ።"
+        },
+        {
+          "en": "Keep a private note of what happens, only if it is safe to do so.",
+          "am": "ደህንነቱ የተጠበቀ ከሆነ ብቻ የሚሆነውን በግል ይመዝግቡ።"
+        }
+      ]
+    },
+    "red": {
+      "title": {
+        "en": "Your safety may be at risk",
+        "am": "ደህንነትዎ አደጋ ላይ ሊሆን ይችላል"
+      },
+      "body": {
+        "en": "Your answers describe behaviour that can be dangerous. You deserve to be safe, and what is happening is not your fault. Please consider contacting a helpline or someone you trust. If you are in immediate danger, contact emergency services or go to a safe place.",
+        "am": "መልሶችዎ አደገኛ ሊሆኑ የሚችሉ ባህሪያትን ይገልጻሉ። ደህንነት የመጠበቅ መብት አለዎት፤ እየሆነ ያለውም የእርስዎ ጥፋት አይደለም። እባክዎ የእርዳታ መስመር ወይም የሚያምኑትን ሰው ለማግኘት ያስቡ። አፋጣኝ አደጋ ላይ ከሆኑ የአደጋ ጊዜ አገልግሎቶችን ያግኙ ወይም ወደ አስተማማኝ ቦታ ይሂዱ።"
+      },
+      "steps": [
+        {
+          "en": "Reach out to a helpline or a trusted person. You do not have to decide everything today.",
+          "am": "የእርዳታ መስመርን ወይም የሚያምኑትን ሰው ያግኙ። ዛሬ ሁሉንም ነገር መወሰን የለብዎትም።"
+        },
+        {
+          "en": "Think about a safe place you could go, and a person you could contact quickly.",
+          "am": "ሊሄዱበት የሚችሉትን አስተማማኝ ቦታና በፍጥነት ሊያገኙት የሚችሉትን ሰው ያስቡ።"
+        },
+        {
+          "en": "If it is safe, keep important documents and some money where you can reach them.",
+          "am": "አስተማማኝ ከሆነ አስፈላጊ ሰነዶችንና ጥቂት ገንዘብ በቀላሉ ሊደርሱበት በሚችሉበት ቦታ ያስቀምጡ።"
+        },
+        {
+          "en": "Be careful with your phone: if someone may be monitoring it, sudden changes can alert them.",
+          "am": "በስልክዎ ጥንቃቄ ያድርጉ፤ አንድ ሰው እየተከታተለው ከሆነ ድንገተኛ ለውጦች ሊያስጠነቅቁት ይችላሉ።"
+        }
+      ]
+    }
+  },
+  "friend_guide": [
+    {
+      "title": {
+        "en": "Signs a friend may be at risk",
+        "am": "ጓደኛ አደጋ ላይ መሆኗን የሚያሳዩ ምልክቶች"
+      },
+      "body": {
+        "en": "She pulls away from friends and family. She seems afraid or anxious around her partner. Her partner controls her money, phone or movements. She often has unexplained injuries, or makes excuses for her partner's behaviour. Any one sign alone may mean nothing, but a pattern deserves attention.",
+        "am": "ከጓደኞቿና ከቤተሰቧ ትርቃለች። በአጋሯ አካባቢ የምትፈራ ወይም የምትጨነቅ ትመስላለች። አጋሯ ገንዘቧን፣ ስልኳን ወይም እንቅስቃሴዋን ይቆጣጠራል። ብዙ ጊዜ ያልተገለጸ ጉዳት አላት ወይም ለአጋሯ ባህሪ ምክንያት ትሰጣለች። አንድ ምልክት ብቻውን ምንም ላይሆን ይችላል፤ ንድፍ ግን ትኩረት ይገባዋል።"
+      }
+    },
+    {
+      "title": {
+        "en": "How to start the conversation",
+        "am": "ውይይቱን እንዴት መጀመር"
+      },
+      "body": {
+        "en": "Choose a private, safe moment. You can say: \"I care about you and I have noticed you seem different lately. I am here if you want to talk.\" Do not push for answers. Let her decide how much to share.",
+        "am": "የግል እና አስተማማኝ ጊዜ ይምረጡ። “እጨነቅልሻለሁ፤ ሰሞኑን የተለየሽ መስለሽኛል። ማውራት ከፈለግሽ እኔ አለሁ” ማለት ይችላሉ። መልስ እንድትሰጥ አይግፉ። ምን ያህል ማካፈል እንዳለባት እሷ ትወስን።"
+      }
+    },
+    {
+      "title": {
+        "en": "What helps",
+        "am": "የሚረዳው ነገር"
+      },
+      "body": {
+        "en": "Listen without judging. Believe her. Tell her it is not her fault. Ask what she needs, and respect her choices and pace. Offer information about support services. Keep her confidence unless she is in immediate danger.",
+        "am": "ሳይፈርዱ ያዳምጡ። እመኗት። ጥፋቷ እንዳልሆነ ይንገሯት። ምን እንደሚያስፈልጋት ይጠይቁ፤ ምርጫዋንና ፍጥነቷን ያክብሩ። ስለ ድጋፍ አገልግሎቶች መረጃ ይስጡ። አፋጣኝ አደጋ ላይ እስካልሆነች ድረስ ምስጢሯን ይጠብቁ።"
+      }
+    },
+    {
+      "title": {
+        "en": "What to avoid",
+        "am": "መራቅ ያለብዎት ነገር"
+      },
+      "body": {
+        "en": "Do not blame her or ask why she does not just leave. Leaving can be the most dangerous time. Do not confront the abuser, and do not pressure her to act. Do not share what she tells you with others.",
+        "am": "አይውቀሷት፤ ለምን እንዳትሄድ አይጠይቋት። መሄድ በጣም አደገኛ ጊዜ ሊሆን ይችላል። ጥቃት አድራሹን አይጋፈጡ፤ እርምጃ እንድትወስድም ጫና አያድርጉ። የነገረችዎትን ለሌሎች አያጋሩ።"
+      }
+    },
+    {
+      "title": {
+        "en": "If she is in immediate danger",
+        "am": "አፋጣኝ አደጋ ላይ ከሆነች"
+      },
+      "body": {
+        "en": "Contact emergency services or the police, or help her get to a safe place. Your own safety matters too: do not put yourself in physical danger.",
+        "am": "የአደጋ ጊዜ አገልግሎቶችን ወይም ፖሊስን ያግኙ፣ ወይም ወደ አስተማማኝ ቦታ እንድትደርስ ይርዷት። የእርስዎ ደህንነትም አስፈላጊ ነው፤ እራስዎን በአካል አደጋ ላይ አይጣሉ።"
+      }
+    }
+  ],
+  "tracker_cards": {
+    "pregnancy": {
+      "title": {
+        "en": "Safe at home?",
+        "am": "በቤት ደህንነት ይሰማዎታል?"
+      },
+      "body": {
+        "en": "Pregnancy can be a time when abuse begins or gets worse. If someone you live with controls you, frightens you or hurts you, it is not your fault and you deserve support. The private check-in takes about a minute and nothing is saved.",
+        "am": "እርግዝና በደል የሚጀምርበት ወይም የሚባባስበት ጊዜ ሊሆን ይችላል። አብረውት የሚኖሩት ሰው የሚቆጣጠርዎት፣ የሚያስፈራራዎት ወይም የሚጎዳዎት ከሆነ የእርስዎ ጥፋት አይደለም፤ ድጋፍም ይገባዎታል። የግል ምርመራው አንድ ደቂቃ ያህል ይወስዳል፤ ምንም አይቀመጥም።"
+      }
+    },
+    "postpartum": {
+      "title": {
+        "en": "Safe at home?",
+        "am": "በቤት ደህንነት ይሰማዎታል?"
+      },
+      "body": {
+        "en": "Life with a new baby is hard, but it should not include fear. If someone controls you, frightens you or hurts you, you are not to blame and help is available. The private check-in takes about a minute and nothing is saved.",
+        "am": "አዲስ ሕፃን ይዞ መኖር ከባድ ነው፤ ፍርሃት ግን ሊኖርበት አይገባም። አንድ ሰው የሚቆጣጠርዎት፣ የሚያስፈራራዎት ወይም የሚጎዳዎት ከሆነ እርስዎ ተጠያቂ አይደሉም፤ እርዳታም አለ። የግል ምርመራው አንድ ደቂቃ ያህል ይወስዳል፤ ምንም አይቀመጥም።"
+      }
+    },
+    "period": {
+      "title": {
+        "en": "Your body, your decisions",
+        "am": "አካልዎ፣ ውሳኔዎ"
+      },
+      "body": {
+        "en": "Reproductive coercion is when someone pressures or forces you about pregnancy, contraception or your health care, for example by hiding contraception or controlling your access to clinics. It is a form of abuse. This app does not store or share your cycle data.",
+        "am": "የመራቢያ ጤና ማስገደድ ማለት አንድ ሰው ስለ እርግዝና፣ የእርግዝና መከላከያ ወይም የጤና እንክብካቤዎ ጫና ሲያደርግ ወይም ሲያስገድድ ነው፤ ለምሳሌ የእርግዝና መከላከያን በመደበቅ ወይም ወደ ጤና ተቋማት መድረስዎን በመቆጣጠር። ይህ የበደል ዓይነት ነው። ይህ መተግበሪያ የወር አበባ መረጃዎን አያከማችም ወይም አያጋራም።"
+      }
+    }
+  },
+  "_review_am": "Amharic text is an AI draft and has NOT been reviewed by a native speaker."
+}

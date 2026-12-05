@@ -1,0 +1,633 @@
+{
+  "lessons": [
+    {
+      "id": "emotional_abuse",
+      "minutes": 3,
+      "title": {
+        "en": "Spotting emotional abuse",
+        "am": "ስሜታዊ በደልን መለየት"
+      },
+      "scenes": [
+        {
+          "character": "Selam",
+          "text": {
+            "en": "Selam's partner Dawit jokes in front of friends that she is \"useless\". When she looks hurt, he says she is too sensitive and cannot take a joke.",
+            "am": "የሰላም የትዳር አጋር ዳዊት በጓደኞቻቸው ፊት “ዋጋ ቢስ ናት” እያለ ይቀልድባታል። ስትጎዳ ሲያያት ደግሞ በጣም ስሜታዊ እንደሆነች እና ቀልድ መቀበል እንደማትችል ይነግራታል።"
+          }
+        },
+        {
+          "character": "Selam",
+          "text": {
+            "en": "Dawit starts deciding who she can see. \"Your friends are a bad influence,\" he says. Little by little, Selam sees fewer people and feels more alone.",
+            "am": "ዳዊት ማንን ማግኘት እንደምትችል መወሰን ይጀምራል። “ጓደኞችሽ መጥፎ ተጽዕኖ ናቸው” ይላል። ቀስ በቀስ ሰላም የምታገኛቸው ሰዎች እየቀነሱ ይሄዳሉ፤ ብቸኝነትም እየተሰማት ይመጣል።"
+          }
+        },
+        {
+          "character": "Selam",
+          "text": {
+            "en": "After arguments Dawit stops speaking to her for days, even when he started the fight, until she apologises.",
+            "am": "ከክርክር በኋላ ጠቡን የጀመረው እሱ ቢሆንም እንኳ እሷ ይቅርታ እስክትጠይቅ ድረስ ዳዊት ለቀናት አያናግራትም።"
+          }
+        },
+        {
+          "character": "Key idea",
+          "text": {
+            "en": "Emotional abuse is a pattern of belittling, controlling and isolating someone. It leaves no bruises, but it is still gender-based violence. It is never the victim's fault, and help exists.",
+            "am": "ስሜታዊ በደል አንድን ሰው የማቃለል፣ የመቆጣጠርና የማግለል ተደጋጋሚ ባህሪ ነው። ምንም ስብራት ወይም ቁስል አያስከትልም፤ ነገር ግን አሁንም ጾታን መሰረት ያደረገ ጥቃት ነው። የተጎጂዋ ጥፋት ፈጽሞ አይደለም፤ ድጋፍም አለ።"
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "q": {
+            "en": "Which of these is a sign of emotional abuse?",
+            "am": "ከሚከተሉት ውስጥ የስሜታዊ በደል ምልክት የሆነው የትኛው ነው?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "A partner sometimes disagrees with her opinion",
+                "am": "የትዳር አጋር አንዳንድ ጊዜ በእሷ አስተያየት አለመስማማት"
+              },
+              "why": {
+                "en": "Disagreement is normal in healthy relationships. Abuse is a repeated pattern of belittling or controlling.",
+                "am": "አለመስማማት በጤናማ ግንኙነት ውስጥ የተለመደ ነው። በደል ግን የማቃለል ወይም የመቆጣጠር ተደጋጋሚ ባህሪ ነው።"
+              }
+            },
+            {
+              "text": {
+                "en": "A partner repeatedly puts her down and says she is \"too sensitive\"",
+                "am": "የትዳር አጋር ደጋግሞ ያቃልላታል እና “በጣም ስሜታዊ ነሽ” ይላታል"
+              },
+              "why": {
+                "en": "Correct. Repeated belittling, then blaming her for being hurt, is a common pattern of emotional abuse.",
+                "am": "ትክክል። ደጋግሞ ማቃለል እና ከዚያም በመጎዳቷ መውቀስ የስሜታዊ በደል የተለመደ ባህሪ ነው።"
+              }
+            },
+            {
+              "text": {
+                "en": "A partner has a busy work schedule",
+                "am": "የትዳር አጋር የሥራ ጫና ያለበት መሆኑ"
+              },
+              "why": {
+                "en": "Being busy is not abuse by itself. Look for patterns of control, fear and put-downs.",
+                "am": "ሥራ መብዛት በራሱ በደል አይደለም። የቁጥጥር፣ የፍርሃትና የማቃለል ተደጋጋሚ ባህሪን ይፈልጉ።"
+              }
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "Selam's friend notices she has pulled away from everyone. What is the best first response?",
+            "am": "የሰላም ጓደኛ ከሁሉም ሰው እየራቀች መሆኑን አስተዋለች። የመጀመሪያው ምርጥ ምላሽ ምንድን ነው?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Tell her she is overreacting",
+                "am": "ከልክ በላይ እየተጨነቀች እንደሆነ መንገር"
+              },
+              "why": {
+                "en": "This dismisses her feelings and may make her stop talking to anyone.",
+                "am": "ይህ ስሜቷን ያጣጥላል፤ ለማንም ማውራቷን እንድታቆም ሊያደርጋት ይችላል።"
+              }
+            },
+            {
+              "text": {
+                "en": "Listen without judging, tell her it is not her fault, and ask what she needs",
+                "am": "ሳይፈርዱ ማዳመጥ፣ ጥፋቷ እንዳልሆነ መንገር እና ምን እንደሚያስፈልጋት መጠየቅ"
+              },
+              "why": {
+                "en": "Correct. Being believed and supported, at her own pace, is what helps most.",
+                "am": "ትክክል። በራሷ ፍጥነት መታመንና መደገፍ በጣም የሚረዳ ነገር ነው።"
+              }
+            },
+            {
+              "text": {
+                "en": "Confront Dawit angrily right away",
+                "am": "ወዲያውኑ ዳዊትን በቁጣ መጋፈጥ"
+              },
+              "why": {
+                "en": "This can put Selam at greater risk and takes the decision away from her.",
+                "am": "ይህ ሰላምን ለከፍተኛ አደጋ ሊያጋልጣት ይችላል፤ ውሳኔውንም ከእሷ ይወስድባታል።"
+              }
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "Is it still abuse if there is no physical violence?",
+            "am": "አካላዊ ጥቃት ከሌለ አሁንም በደል ነው?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Yes. Emotional abuse is a form of gender-based violence",
+                "am": "አዎ። ስሜታዊ በደል ጾታን መሰረት ያደረገ ጥቃት ነው"
+              },
+              "why": {
+                "en": "Correct. Controlling, isolating and humiliating someone causes serious harm even without physical injury.",
+                "am": "ትክክል። አንድን ሰው መቆጣጠር፣ ማግለልና ማዋረድ አካላዊ ጉዳት ባይኖርም ከባድ ጉዳት ያስከትላል።"
+              }
+            },
+            {
+              "text": {
+                "en": "No. Only physical harm counts",
+                "am": "አይ። አካላዊ ጉዳት ብቻ ነው የሚቆጠረው"
+              },
+              "why": {
+                "en": "Abuse takes many forms: emotional, financial, sexual, digital and physical.",
+                "am": "በደል ብዙ ዓይነት አለው፦ ስሜታዊ፣ የገንዘብ፣ ጾታዊ፣ ዲጂታል እና አካላዊ።"
+              }
+            },
+            {
+              "text": {
+                "en": "Only if it happens in public",
+                "am": "በሕዝብ ፊት ከሆነ ብቻ"
+              },
+              "why": {
+                "en": "Abuse often happens in private. Where it happens does not decide whether it is abuse.",
+                "am": "በደል ብዙ ጊዜ በግል ይፈጸማል። የት እንደሚፈጸም በደል መሆኑን አይወስንም።"
+              }
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "financial_control",
+      "minutes": 3,
+      "title": {
+        "en": "Financial control",
+        "am": "የገንዘብ ቁጥጥር"
+      },
+      "scenes": [
+        {
+          "character": "Hanna",
+          "text": {
+            "en": "Hanna has a job. Her husband Bekele collects her whole salary and gives her a small allowance each week.",
+            "am": "ሐና ሥራ አላት። ባለቤቷ በቀለ ሙሉ ደመወዟን ወስዶ በየሳምንቱ ትንሽ ገንዘብ ብቻ ይሰጣታል።"
+          }
+        },
+        {
+          "character": "Hanna",
+          "text": {
+            "en": "He asks for receipts for everything she buys and gets angry if she spends on herself or on helping her family.",
+            "am": "ለምትገዛው ነገር ሁሉ ደረሰኝ ይጠይቃል፤ ለራሷ ወይም ቤተሰቧን ለመርዳት ገንዘብ ስታወጣ ይቆጣል።"
+          }
+        },
+        {
+          "character": "Hanna",
+          "text": {
+            "en": "When Hanna mentions a bank account in her own name, Bekele says, \"Why do you need one? Don't you trust me?\"",
+            "am": "ሐና በራሷ ስም የባንክ ሂሳብ ለመክፈት ስትናገር በቀለ “ለምን ያስፈልግሻል? አታምኚኝም?” ይላል።"
+          }
+        },
+        {
+          "character": "Key idea",
+          "text": {
+            "en": "Financial control means taking away someone's access to money and decisions about it. It makes leaving an abusive situation harder. Money decisions in a healthy relationship are shared and open for both partners.",
+            "am": "የገንዘብ ቁጥጥር ማለት የአንድን ሰው የገንዘብ አጠቃቀምና ስለ ገንዘብ የመወሰን መብት መንጠቅ ማለት ነው። ከበደል ሁኔታ መውጣትን ያከብዳል። በጤናማ ግንኙነት ውስጥ የገንዘብ ውሳኔዎች ለሁለቱም አጋሮች ክፍት እና የጋራ ናቸው።"
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "q": {
+            "en": "Which of these is financial control?",
+            "am": "ከሚከተሉት ውስጥ የገንዘብ ቁጥጥር የሆነው የትኛው ነው?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Partners agree together on a monthly budget",
+                "am": "አጋሮች በወርሃዊ በጀት በጋራ መስማማት"
+              },
+              "why": {
+                "en": "Shared, agreed decisions are healthy. Both partners have a voice.",
+                "am": "በጋራ የተስማሙባቸው ውሳኔዎች ጤናማ ናቸው። ሁለቱም አጋሮች ድምጽ አላቸው።"
+              }
+            },
+            {
+              "text": {
+                "en": "A partner takes her salary and demands receipts for everything she buys",
+                "am": "አጋር ደመወዟን ወስዶ ለምትገዛው ነገር ሁሉ ደረሰኝ መጠየቅ"
+              },
+              "why": {
+                "en": "Correct. Taking away her access to money and monitoring every purchase is financial control.",
+                "am": "ትክክል። ገንዘብ የመጠቀም መብቷን መንጠቅና እያንዳንዱን ግዢ መቆጣጠር የገንዘብ ቁጥጥር ነው።"
+              }
+            },
+            {
+              "text": {
+                "en": "A couple saves for a house",
+                "am": "ባልና ሚስት ለቤት መቆጠብ"
+              },
+              "why": {
+                "en": "Saving together by choice is not abuse.",
+                "am": "በፈቃድ በጋራ መቆጠብ በደል አይደለም።"
+              }
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "Why does financial control matter for safety?",
+            "am": "የገንዘብ ቁጥጥር ለደህንነት ለምን አስፈላጊ ነው?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "It makes it harder for a person to leave or seek help",
+                "am": "አንድ ሰው ከሁኔታው ለመውጣት ወይም እርዳታ ለመፈለግ ያስቸግረዋል"
+              },
+              "why": {
+                "en": "Correct. Without money or access to it, a person has fewer options, which is why abusers use it.",
+                "am": "ትክክል። ገንዘብ ወይም ገንዘብ የማግኘት መብት ከሌለ አማራጮች ይቀንሳሉ፤ ጥቃት አድራሾች የሚጠቀሙበትም በዚህ ምክንያት ነው።"
+              }
+            },
+            {
+              "text": {
+                "en": "It does not matter if the family is doing well",
+                "am": "ቤተሰቡ ጥሩ ሁኔታ ላይ ከሆነ ምንም ችግር የለውም"
+              },
+              "why": {
+                "en": "Control can happen in any income group.",
+                "am": "ቁጥጥር በማንኛውም የገቢ ደረጃ ሊኖር ይችላል።"
+              }
+            },
+            {
+              "text": {
+                "en": "It only affects people with no job",
+                "am": "ሥራ የሌላቸውን ሰዎች ብቻ ይነካል"
+              },
+              "why": {
+                "en": "Many women with their own income are still controlled, as in Hanna's case.",
+                "am": "የራሳቸው ገቢ ያላቸው ብዙ ሴቶችም እንደ ሐና ይቆጣጠራሉ።"
+              }
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "en": "A friend tells you her husband controls all the money. What is a good response?",
+            "am": "አንዲት ጓደኛዎ ባሏ ገንዘቡን ሁሉ እንደሚቆጣጠር ነገረችዎት። ጥሩ ምላሽ ምንድን ነው?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Tell her exactly what to do and when",
+                "am": "ምን እና መቼ ማድረግ እንዳለባት በትክክል መንገር"
+              },
+              "why": {
+                "en": "Pressure takes control away from her again. Let her set the pace.",
+                "am": "ጫና ማድረግ ቁጥጥሩን እንደገና ከእሷ ይወስዳል። በራሷ ፍጥነት ትሂድ።"
+              }
+            },
+            {
+              "text": {
+                "en": "Listen, believe her, and share information about support services so she can decide what to do",
+                "am": "ማዳመጥ፣ ማመን እና ምን እንደምታደርግ እንድትወስን ስለ ድጋፍ አገልግሎቶች መረጃ መስጠት"
+              },
+              "why": {
+                "en": "Correct. Support that respects her choices is safest and most useful.",
+                "am": "ትክክል። ምርጫዋን የሚያከብር ድጋፍ በጣም አስተማማኝና ጠቃሚ ነው።"
+              }
+            },
+            {
+              "text": {
+                "en": "Say it is a private family matter",
+                "am": "የግል የቤተሰብ ጉዳይ ነው ማለት"
+              },
+              "why": {
+                "en": "Silence leaves her isolated. Gentle support makes a difference.",
+                "am": "ዝምታ ብቻዋን ያስቀራታል። ለስላሳ ድጋፍ ልዩነት ያመጣል።"
+              }
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "digital_stalking",
+      "minutes": 3,
+      "title": {
+        "en": "Digital stalking",
+        "am": "የዲጂታል ክትትል"
+      },
+      "scenes": [
+        {
+          "character": "Meron",
+          "text": {
+            "en": "Meron's ex-partner keeps messaging from new numbers after she asked him to stop.",
+            "am": "የሜሮን የቀድሞ አጋር እንዲያቆም ከጠየቀችው በኋላም ከአዳዲስ ቁጥሮች መልዕክት መላኩን ቀጥሏል።"
+          }
+        },
+        {
+          "character": "Meron",
+          "text": {
+            "en": "He seems to always know where she is. He once gave her a gift phone and, before that, asked for all her passwords \"to prove she has nothing to hide\".",
+            "am": "ሁልጊዜ የት እንዳለች የሚያውቅ ይመስላል። አንድ ጊዜ የስጦታ ስልክ ሰጥቷት ነበር፤ ከዚያ በፊትም “ምንም የምትደብቀው እንደሌለ ለማረጋገጥ” የይለፍ ቃሎቿን ሁሉ ጠይቆ ነበር።"
+          }
+        },
+        {
+          "character": "Meron",
+          "text": {
+            "en": "A friend says to just delete everything and block him immediately.",
+            "am": "አንዲት ጓደኛ ሁሉንም ነገር ሰርዛ ወዲያውኑ እንድትዘጋው (ብሎክ እንድታደርገው) ትነግራታለች።"
+          }
+        },
+        {
+          "character": "Key idea",
+          "text": {
+            "en": "Digital stalking is using phones, apps, social media or tracking to monitor, control or frighten someone. Demanding passwords is control, not love. If someone may be monitoring a device, sudden changes can alert them, so think about safety before acting and ask a trusted support service for advice.",
+            "am": "የዲጂታል ክትትል ማለት ስልኮችን፣ መተግበሪያዎችን፣ ማህበራዊ ሚዲያን ወይም መከታተያን በመጠቀም አንድን ሰው መቆጣጠር፣ መከታተል ወይም ማስፈራራት ነው። የይለፍ ቃል መጠየቅ ቁጥጥር ነው እንጂ ፍቅር አይደለም። አንድ ሰው መሣሪያን እየተከታተለ ከሆነ ድንገተኛ ለውጦች ሊያስጠነቅቁት ይችላሉ፤ ስለዚህ ከመሥራትዎ በፊት ስለ ደህንነትዎ ያስቡ፣ ከታመነ የድጋፍ አገልግሎትም ምክር ይጠይቁ።"
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "q": {
+            "en": "Which of these is a sign of digital stalking?",
+            "am": "ከሚከተሉት ውስጥ የዲጂታል ክትትል ምልክት የሆነው የትኛው ነው?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Demanding passwords and checking someone's phone to \"prove love\"",
+                "am": "ፍቅርን “ለማረጋገጥ” የይለፍ ቃል መጠየቅና የሰውን ስልክ መፈተሽ"
+              },
+              "why": {
+                "en": "Correct. Demanding access to private accounts is a way of controlling and monitoring.",
+                "am": "ትክክል። የግል አካውንቶችን እንዲያዩ መጠየቅ የመቆጣጠርና የመከታተል መንገድ ነው።"
+              }
+            },
+            {
+              "text": {
+                "en": "A friend texting to ask how you are",
+                "am": "አንድ ጓደኛ እንዴት እንደሆኑ ለመጠየቅ መልዕክት መላክ"
+              },
+              "why": {
+                "en": "Normal contact that you are comfortable with is not stalking.",
+                "am": "የሚመችዎት መደበኛ ግንኙነት ክትትል አይደለም።"
+              }
+            },
+            {
+              "text": {
+                "en": "Sharing your own location with a friend by choice",
+                "am": "በፈቃድ የራስን ቦታ ለጓደኛ ማጋራት"
+              },
+              "why": {
+                "en": "Sharing by free choice, and that you can switch off, is different from being tracked.",
+                "am": "በነጻ ፈቃድ የሚደረግና ማጥፋት የሚቻል ማጋራት ከመከታተል የተለየ ነው።"
+              }
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "en": "You suspect someone is tracking your phone. What is a safer approach?",
+            "am": "አንድ ሰው ስልክዎን እየተከታተለ እንደሆነ ይጠራጠራሉ። የበለጠ አስተማማኝ አቀራረብ ምንድን ነው?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Confront them and delete everything immediately",
+                "am": "መጋፈጥና ወዲያውኑ ሁሉንም ነገር መሰረዝ"
+              },
+              "why": {
+                "en": "Sudden changes can alert the person and may increase risk.",
+                "am": "ድንገተኛ ለውጦች ሰውየውን ሊያስጠነቅቁ እና አደጋን ሊጨምሩ ይችላሉ።"
+              }
+            },
+            {
+              "text": {
+                "en": "Think about safety first, use a device they cannot access if possible, and ask a trusted support service for advice",
+                "am": "መጀመሪያ ስለ ደህንነት ማሰብ፣ ከተቻለ እሱ የማይደርስበትን መሣሪያ መጠቀም እና ከታመነ የድጋፍ አገልግሎት ምክር መጠየቅ"
+              },
+              "why": {
+                "en": "Correct. Plan carefully before changing settings, and get expert help.",
+                "am": "ትክክል። ቅንብሮችን ከመለወጥዎ በፊት በጥንቃቄ ያቅዱ፤ የባለሙያ እርዳታም ያግኙ።"
+              }
+            },
+            {
+              "text": {
+                "en": "Ignore it",
+                "am": "ችላ ማለት"
+              },
+              "why": {
+                "en": "Monitoring is a warning sign. It deserves attention and support.",
+                "am": "ክትትል የማስጠንቀቂያ ምልክት ነው። ትኩረትና ድጋፍ ይገባዋል።"
+              }
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "Is it acceptable to share someone's private photos without their consent?",
+            "am": "የአንድን ሰው የግል ፎቶዎች ያለ ፈቃዱ ማጋራት ተቀባይነት አለው?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Yes, if you are in a relationship",
+                "am": "አዎ፣ በግንኙነት ውስጥ ከሆናችሁ"
+              },
+              "why": {
+                "en": "A relationship does not give consent to share private images.",
+                "am": "ግንኙነት የግል ምስሎችን ለማጋራት ፈቃድ አይሰጥም።"
+              }
+            },
+            {
+              "text": {
+                "en": "No. Sharing private images without consent is a serious form of abuse",
+                "am": "አይ። የግል ምስሎችን ያለ ፈቃድ ማጋራት ከባድ የበደል ዓይነት ነው"
+              },
+              "why": {
+                "en": "Correct. It violates privacy and trust and can cause severe harm.",
+                "am": "ትክክል። ግላዊነትንና እምነትን ይጥሳል፤ ከባድ ጉዳትም ሊያስከትል ይችላል።"
+              }
+            },
+            {
+              "text": {
+                "en": "Yes, if it is only a few people",
+                "am": "አዎ፣ ለጥቂት ሰዎች ብቻ ከሆነ"
+              },
+              "why": {
+                "en": "The number of people does not matter. Consent does.",
+                "am": "የሰዎቹ ቁጥር ምንም አይደለም። ፈቃድ ነው ዋናው።"
+              }
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "bystander",
+      "minutes": 3,
+      "title": {
+        "en": "Being an active bystander",
+        "am": "ንቁ ተመልካች መሆን"
+      },
+      "scenes": [
+        {
+          "character": "You",
+          "text": {
+            "en": "You see a man at a bus stop pestering a young woman who looks uncomfortable. Many people are watching and nobody moves.",
+            "am": "በአውቶቡስ ማቆሚያ አንድ ወንድ የማይመቻት የምትመስል ወጣት ሴትን ሲያስቸግር ያያሉ። ብዙ ሰዎች እየተመለከቱ ናቸው፤ ማንም ግን አይንቀሳቀስም።"
+          }
+        },
+        {
+          "character": "The 4 Ds",
+          "text": {
+            "en": "You can Distract (ask her for the time, or start an ordinary conversation), Delegate (get help from someone else or an authority), Direct (calmly say it is not okay, only if it is safe) and Delay (check on her afterwards).",
+            "am": "ትኩረት ማስቀየር (Distract) ይችላሉ፤ ለምሳሌ ሰዓት መጠየቅ ወይም ተራ ወሬ መጀመር። ሌላ ሰው ወይም ባለሥልጣን እንዲረዳ ማድረግ (Delegate)፤ አስተማማኝ ከሆነ ብቻ በረጋ መንፈስ ትክክል አለመሆኑን መናገር (Direct)፤ እና በኋላ እንዴት እንደሆነች መጠየቅ (Delay)።"
+          }
+        },
+        {
+          "character": "Safety first",
+          "text": {
+            "en": "Your safety matters too. If a situation looks violent, do not step in physically. Call for help instead.",
+            "am": "የእርስዎ ደህንነትም አስፈላጊ ነው። ሁኔታው ኃይለኛ የሚመስል ከሆነ በአካል ጣልቃ አይግቡ። በምትኩ እርዳታ ይጥሩ።"
+          }
+        },
+        {
+          "character": "Key idea",
+          "text": {
+            "en": "Small actions by ordinary people can stop harm and show that the community does not accept violence against women.",
+            "am": "ተራ ሰዎች የሚወስዷቸው ትንንሽ እርምጃዎች ጉዳትን ሊያስቆሙና ማኅበረሰቡ በሴቶች ላይ የሚደርስ ጥቃትን እንደማይቀበል ሊያሳዩ ይችላሉ።"
+          }
+        }
+      ],
+      "quiz": [
+        {
+          "q": {
+            "en": "At the bus stop you ask the woman, \"Excuse me, do you know what time the next bus is?\" Which \"D\" is this?",
+            "am": "በአውቶቡስ ማቆሚያ ሴቲቱን “ይቅርታ፣ የሚቀጥለው አውቶቡስ መቼ እንደሚመጣ ያውቃሉ?” ብለው ጠየቋት። ይህ የትኛው “D” ነው?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Distract",
+                "am": "ትኩረት ማስቀየር (Distract)"
+              },
+              "why": {
+                "en": "Correct. An ordinary question interrupts the situation and gives her a way out without confrontation.",
+                "am": "ትክክል። ተራ ጥያቄ ሁኔታውን ያቋርጣል፤ ያለ ግጭት የምትወጣበትንም መንገድ ይሰጣታል።"
+              }
+            },
+            {
+              "text": {
+                "en": "Direct",
+                "am": "ቀጥታ መናገር (Direct)"
+              },
+              "why": {
+                "en": "Direct means calmly naming the behaviour. Here you are changing the focus instead.",
+                "am": "Direct ማለት ባህሪውን በረጋ መንፈስ መጥቀስ ነው። እዚህ ግን ትኩረቱን እየቀየሩ ነው።"
+              }
+            },
+            {
+              "text": {
+                "en": "Delay",
+                "am": "በኋላ መጠየቅ (Delay)"
+              },
+              "why": {
+                "en": "Delay means checking on someone afterwards.",
+                "am": "Delay ማለት በኋላ ሰውየውን መጠየቅ ነው።"
+              }
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "q": {
+            "en": "You see a violent argument in the street. What is the safest option?",
+            "am": "በመንገድ ላይ ኃይለኛ ጭቅጭቅ ያያሉ። በጣም አስተማማኙ አማራጭ ምንድን ነው?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Run in and fight the aggressor",
+                "am": "ሮጦ ገብቶ አጥቂውን መጋፈጥ"
+              },
+              "why": {
+                "en": "This could get you or others seriously hurt.",
+                "am": "ይህ እርስዎን ወይም ሌሎችን ከባድ ጉዳት ላይ ሊጥል ይችላል።"
+              }
+            },
+            {
+              "text": {
+                "en": "Call for help from people nearby or the authorities",
+                "am": "በአቅራቢያ ካሉ ሰዎች ወይም ከባለሥልጣናት እርዳታ መጥራት"
+              },
+              "why": {
+                "en": "Correct. Delegating to others who can help keeps everyone safer.",
+                "am": "ትክክል። መርዳት ለሚችሉ ሰዎች መተው (Delegate) ሁሉንም ያስጠብቃል።"
+              }
+            },
+            {
+              "text": {
+                "en": "Walk away and say nothing",
+                "am": "ዝም ብሎ መሄድ"
+              },
+              "why": {
+                "en": "You can help safely without putting yourself at risk, for example by calling for help.",
+                "am": "ለምሳሌ እርዳታ በመጥራት እራስዎን ሳያጋልጡ በደህና መርዳት ይችላሉ።"
+              }
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "q": {
+            "en": "The situation is over and the woman leaves upset. What can you do?",
+            "am": "ሁኔታው አልቋል፤ ሴቲቱም ተበሳጭታ ሄደች። ምን ማድረግ ይችላሉ?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Nothing, it is finished",
+                "am": "ምንም፤ አልቋል"
+              },
+              "why": {
+                "en": "Checking in afterwards can matter a lot to the person.",
+                "am": "በኋላ መጠየቅ ለሰውየው ብዙ ትርጉም ሊኖረው ይችላል።"
+              }
+            },
+            {
+              "text": {
+                "en": "Check on her kindly, ask if she is okay, and offer support without pressuring her",
+                "am": "በደግነት መጠየቅ፣ ደህና መሆኗን መጠየቅ እና ሳያስገድዷት ድጋፍ ማቅረብ"
+              },
+              "why": {
+                "en": "Correct. This is Delay: showing she is not alone, while respecting her choices.",
+                "am": "ትክክል። ይህ Delay ነው፤ ምርጫዋን እያከበሩ ብቻዋን እንዳልሆነች ማሳየት ነው።"
+              }
+            },
+            {
+              "text": {
+                "en": "Post about it online",
+                "am": "በኢንተርኔት ላይ መለጠፍ"
+              },
+              "why": {
+                "en": "This can expose her without her consent and put her at risk.",
+                "am": "ይህ ያለ ፈቃዷ ሊያጋልጣትና አደጋ ላይ ሊጥላት ይችላል።"
+              }
+            }
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ],
+  "_review_am": "Amharic text is an AI draft and has NOT been reviewed by a native speaker."
+}

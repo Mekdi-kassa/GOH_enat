@@ -1,0 +1,46 @@
+{
+  "_note": "DRAFT. General safety-planning ideas. Must be reviewed by a GBV professional before real use. The plan is a thinking tool, not advice for a specific situation.",
+  "_review_am": "Amharic text is an AI draft and has NOT been reviewed by a native speaker.",
+  "sections": [
+    {
+      "id": "safe_place",
+      "title": {"en": "A safe place to go", "am": "የሚሄዱበት አስተማማኝ ቦታ"},
+      "items": [
+        {"id": "sp1", "text": {"en": "I have thought of a place I could go quickly, such as the home of a trusted friend or relative.", "am": "በፍጥነት ልሄድበት የምችለውን ቦታ አስቤያለሁ፤ ለምሳሌ የሚያምኑት ጓደኛ ወይም ዘመድ ቤት።"}},
+        {"id": "sp2", "text": {"en": "I know how I would get there, and how I would pay for the journey.", "am": "እንዴት እንደምደርስና ለጉዞው እንዴት እንደምከፍል አውቃለሁ።"}}
+      ]
+    },
+    {
+      "id": "trusted",
+      "title": {"en": "People I trust", "am": "የማምናቸው ሰዎች"},
+      "items": [
+        {"id": "tr1", "text": {"en": "I have chosen one or two people I trust who could help in an emergency.", "am": "በአደጋ ጊዜ ሊረዱኝ የሚችሉ አንድ ወይም ሁለት የማምናቸው ሰዎችን መርጫለሁ።"}},
+        {"id": "tr2", "text": {"en": "We have agreed a code word that means I need help.", "am": "እርዳታ እንደምፈልግ የሚያሳይ የሚስጥር ቃል ተስማምተናል።"}}
+      ]
+    },
+    {
+      "id": "documents",
+      "title": {"en": "Documents and money", "am": "ሰነዶችና ገንዘብ"},
+      "items": [
+        {"id": "dm1", "text": {"en": "If it is safe, copies of important papers (ID, birth certificates, medical papers) are kept with someone I trust.", "am": "ደህንነቱ የተጠበቀ ከሆነ፣ የአስፈላጊ ሰነዶች ቅጂዎች (መታወቂያ፣ የልደት ሰርተፊኬት፣ የሕክምና ወረቀቶች) ከማምነው ሰው ጋር ይቀመጣሉ።"}},
+        {"id": "dm2", "text": {"en": "If it is safe, I keep a little money where I can reach it.", "am": "ደህንነቱ የተጠበቀ ከሆነ፣ በቀላሉ ልደርስበት በሚችልበት ቦታ ጥቂት ገንዘብ አስቀምጣለሁ።"}}
+      ]
+    },
+    {
+      "id": "children",
+      "title": {"en": "Children and people who depend on me", "am": "ልጆችና በእኔ የሚደገፉ ሰዎች"},
+      "items": [
+        {"id": "ch1", "text": {"en": "I have thought about what my children or dependants would need if we had to leave quickly.", "am": "በፍጥነት ለመውጣት ብንገደድ ልጆቼ ወይም በእኔ የሚደገፉ ሰዎች ምን እንደሚያስፈልጋቸው አስቤያለሁ።"}}
+      ]
+    },
+    {
+      "id": "phone",
+      "title": {"en": "My phone and accounts", "am": "ስልኬና አካውንቶቼ"},
+      "items": [
+        {"id": "ph1", "text": {"en": "When I look for help, I use a device the other person cannot access, if I can.", "am": "እርዳታ ስፈልግ ከተቻለ ሌላው ሰው የማይደርስበትን መሣሪያ እጠቀማለሁ።"}},
+        {"id": "ph2", "text": {"en": "I know that sudden changes to my phone or accounts may alert someone who is monitoring them, so I think first.", "am": "በስልኬ ወይም በአካውንቶቼ ላይ የሚደረግ ድንገተኛ ለውጥ እየተከታተላቸው ያለን ሰው ሊያስጠነቅቅ እንደሚችል አውቃለሁ፤ ስለዚህ መጀመሪያ አስባለሁ።"}},
+        {"id": "ph3", "text": {"en": "I keep the numbers of services I could contact somewhere safe, not only on a shared phone.", "am": "ልደውልላቸው የምችላቸውን አገልግሎቶች ቁጥሮች በጋራ ስልክ ላይ ብቻ ሳይሆን በአስተማማኝ ቦታ አስቀምጣለሁ።"}}
+      ]
+    }
+  ]
+}
