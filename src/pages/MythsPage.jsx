@@ -23,7 +23,7 @@ export default function MythsPage() {
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(text);
       setCopiedId(m.id);
-      showToast('Copied myth & fact card (unbranded for safety)');
+      showToast(tr('my_toast_copied'));
       setTimeout(() => setCopiedId(null), 1800);
     }
   };
@@ -94,7 +94,7 @@ export default function MythsPage() {
                 {isSpeechSupported() ? (
                   <button className="btn-ghost-orange" onClick={() => speakText(`${mythText}. ${factText}`, lang)}>
                     <Volume2 size={16} />
-                    Listen
+                    {tr('listen_btn')}
                   </button>
                 ) : (
                   <div />

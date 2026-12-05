@@ -1,3 +1,5 @@
+import { callGemini, getKeys } from './_lib/gemini.js';
+
 // Vercel Serverless Function: Real Amharic & English Speech via Gemini TTS
 // Wraps 24 kHz 16-bit mono PCM in a 44-byte WAV header for instant browser playback.
 
@@ -32,8 +34,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
+  if (!getKeys().length) {
     return res.status(503).json({ error: 'GEMINI_API_KEY not configured' });
   }
 
@@ -47,40 +48,58 @@ export default async function handler(req, res) {
     const allowedVoices = ['Kore', 'Aoede', 'Charon', 'Fenrir', 'Puck'];
     const safeVoice = allowedVoices.includes(voice) ? voice : 'Kore';
 
-    const apiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: clean }] }],
-          generationConfig: {
-            responseModalities: ['AUDIO'],
-            speechConfig: {
-              voiceConfig: {
-                prebuiltVoiceConfig: { voiceName: safeVoice },
-              },
-            },
-          },
-        }),
+    const isAmharic = /[ሀ-፿]/.test(clean);
+    const prompt = isAmharic
+      ? `Read the following Amharic (አማርኛ) text aloud, slowly and warmly, exactly as written: ${clean}`
+      : `Read the following text aloud, slowly and warmly, exactly as written: ${clean}`;
+    const model = process.env.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts';
+
+    const body = (text) => ({
+      contents: [{ parts: [{ text }] }],
+      generationConfig: {
+        responseModalities: ['AUDIO'],
+        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: safeVoice } } },
+      },
+    });
+
+    // The TTS model sometimes returns no audio (finishReason OTHER), especially for
+    // very short or instruction-style text. Retry with simpler prompts before giving up.
+    const attempts = isAmharic
+      ? [prompt, `Say warmly in Amharic: ${clean}`, clean.length < 12 ? `${clean} ${clean}`.trim() : clean]
+      : [prompt, clean];
+
+    let data = null;
+    let audioPart = null;
+    let lastFail = null;
+    for (const text of attempts) {
+      const result = await callGemini(model, body(text));
+      if (!result.ok) {
+        lastFail = result;
+        break; // key/quota/request problem: callGemini already tried every key
       }
-    );
-
-    if (!apiRes.ok) {
-      const errText = await apiRes.text();
-      return res.status(502).json({ error: 'Gemini TTS error', detail: errText.slice(0, 200) });
+      const parts = result.data?.candidates?.[0]?.content?.parts || [];
+      const part = parts.find((p) => p?.inlineData?.data);
+      if (part) {
+        data = result.data;
+        audioPart = part;
+        break;
+      }
+      lastFail = { ok: false, status: 502, detail: JSON.stringify(result.data).slice(0, 300) };
     }
 
-    const data = await apiRes.json();
-    const b64 = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-    if (!b64) {
-      return res.status(502).json({ error: 'No audio returned from Gemini TTS' });
+    if (!audioPart) {
+      const st = lastFail?.status === 429 ? 429 : 502;
+      return res.status(st).json({ error: 'Gemini TTS error', status: lastFail?.status, detail: lastFail?.detail });
     }
 
+    const b64 = audioPart.inlineData.data;
+
+    const rateMatch = /rate=(\d+)/i.exec(audioPart.inlineData.mimeType || '');
+    const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
     const pcm = Buffer.from(b64, 'base64');
-    const wav = buildWav(pcm, 24000);
+    const wav = buildWav(pcm, sampleRate);
     res.setHeader('Content-Type', 'audio/wav');
-    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.setHeader('Cache-Control', 'no-store');
     return res.status(200).send(wav);
   } catch (err) {
     return res.status(500).json({ error: err.message || 'Server error' });

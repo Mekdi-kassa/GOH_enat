@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../core/appContext';
 import { LANGUAGES } from '../core/i18n';
+import VoiceFab from './VoiceFab';
 
 const TOP_NAV = [
   { id: 'home', labelKey: 'home_nav' },
@@ -539,6 +540,8 @@ export default function AppShell({ children }) {
           {toast}
         </div>
       )}
+
+      <VoiceFab />
     </div>
   );
 }

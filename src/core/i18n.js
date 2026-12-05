@@ -1,3 +1,5 @@
+import { EXTRA_STRINGS, TERMS } from './i18nExtra.js';
+
 export const LANGUAGES = [
   { code: 'en', name: 'English', menuName: 'English' },
   { code: 'am', name: 'አማርኛ', menuName: 'አማርኛ' },
@@ -371,14 +373,25 @@ export const STRINGS = {
   back_lessons: { en: 'Back to Lessons', am: 'ወደ ትምህርቶች ተመለስ' },
 };
 
-export function trKey(key, lang = 'en') {
+Object.assign(STRINGS, EXTRA_STRINGS);
+
+export function trKey(key, lang = 'en', vars) {
   const entry = STRINGS[key];
   if (!entry) return key;
-  return entry[lang] || entry.en || key;
+  let out = entry[lang] || entry.en || key;
+  if (vars) {
+    out = out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  }
+  return out;
 }
 
 export function resolveLText(ltext, lang = 'en') {
   if (!ltext) return '';
   if (typeof ltext === 'string') return ltext;
   return ltext[lang] || ltext.en || Object.values(ltext)[0] || '';
+}
+
+// Translate a stored English term (symptom, mood, checklist item...) for display only.
+export function trTerm(en, lang = 'en') {
+  return (lang !== 'en' && TERMS[en]?.[lang]) || en;
 }

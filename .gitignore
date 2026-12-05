@@ -29,3 +29,6 @@ hotline/.env
 hotline/.venv
 server/vault_store.json
 .vercel
+
+# Local env
+.env

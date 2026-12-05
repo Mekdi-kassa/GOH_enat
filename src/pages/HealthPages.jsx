@@ -14,6 +14,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useApp } from '../core/appContext';
+import { trTerm } from '../core/i18n';
 
 function HealthTabs({ active }) {
   const { tr, navigate } = useApp();
@@ -49,19 +50,19 @@ export function HealthHomePage() {
     {
       id: 'period',
       title: tr('period'),
-      desc: 'Interactive cycle calendar, fertile window, phase insights, symptom & note logger.',
+      desc: tr('hp_desc_period'),
       icon: Calendar,
     },
     {
       id: 'pregnancy',
       title: tr('pregnancy'),
-      desc: 'Week 1–40 tracker, baby size guide, fetal kick counter, checklist & appointments.',
+      desc: tr('hp_desc_preg'),
       icon: HeartPulse,
     },
     {
       id: 'postpartum',
       title: tr('postpartum'),
-      desc: 'Live sleep timer, feeding log (L/R/bottle), diaper tracker & recovery mood check-in.',
+      desc: tr('hp_desc_pp'),
       icon: Baby,
     },
   ];
@@ -71,7 +72,7 @@ export function HealthHomePage() {
       <div className="orange-card shape-wave-card" style={{ padding: 24, background: 'var(--grad-warm)' }}>
         <h2 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>{tr('health_title')}</h2>
         <p style={{ margin: '6px 0 0', fontSize: 14.5, color: 'var(--muted)' }}>
-          Private reproductive &amp; maternal health tools for young women 18–34. All logs stay in session memory only.
+          {tr('hp_intro')}
         </p>
       </div>
 
@@ -126,7 +127,7 @@ function toIsoDate(d) {
 }
 
 export function PeriodTrackerPage() {
-  const { tr, session, setSession, showToast } = useApp();
+  const { tr, lang, session, setSession, showToast } = useApp();
   const p = session.period;
   const todayIso = toIsoDate(new Date());
   const [selectedDay, setSelectedDay] = useState(todayIso);
@@ -149,12 +150,12 @@ export function PeriodTrackerPage() {
 
   const phaseInfo =
     cycleDay <= periodLen
-      ? { name: 'Menstrual Phase', tip: 'Rest, stay hydrated, and use warmth for cramps.' }
+      ? { name: tr('hp_ph_mens'), tip: tr('hp_tip_mens') }
       : cycleDay <= cycleLen - 16
-        ? { name: 'Follicular Phase', tip: 'Energy often rises—great time for focus and movement.' }
+        ? { name: tr('hp_ph_foll'), tip: tr('hp_tip_foll') }
         : cycleDay <= cycleLen - 12
-          ? { name: 'Ovulation Window', tip: 'Peak fertile window; track any mild pelvic sensations.' }
-          : { name: 'Luteal Phase', tip: 'Prioritize sleep, balanced meals, and gentle stress relief.' };
+          ? { name: tr('hp_ph_ovul'), tip: tr('hp_tip_ovul') }
+          : { name: tr('hp_ph_lute'), tip: tr('hp_tip_lute') };
 
   const logPeriodStart = (isoDate) => {
     setSession((s) => ({
@@ -168,7 +169,7 @@ export function PeriodTrackerPage() {
         ].slice(0, 8),
       },
     }));
-    showToast(`Period start logged for ${isoDate}`);
+    showToast(tr('hp_toast_logged', { d: isoDate }));
   };
 
   const toggleSymptom = (sym) => {
@@ -230,11 +231,11 @@ export function PeriodTrackerPage() {
       >
         <div>
           <div style={{ fontSize: 12, fontWeight: 800, opacity: 0.9, letterSpacing: '0.05em' }}>
-            DAY {cycleDay} OF CYCLE • {phaseInfo.name.toUpperCase()}
+            {tr('hp_day_of_cycle', { n: cycleDay })} • {phaseInfo.name.toUpperCase()}
           </div>
           <h2 style={{ margin: '4px 0', fontSize: 25, fontWeight: 800 }}>{tr('period')}</h2>
           <p style={{ margin: '0 0 12px', opacity: 0.94, fontSize: 14 }}>
-            Next expected period: <strong>{toIsoDate(nextExpected)}</strong> • {phaseInfo.tip}
+            {tr('hp_next_period')} <strong>{toIsoDate(nextExpected)}</strong> • {phaseInfo.tip}
           </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button
@@ -251,7 +252,7 @@ export function PeriodTrackerPage() {
               }}
             >
               <Droplets size={14} style={{ verticalAlign: 'middle', marginRight: 5 }} />
-              Log Period Started Today
+              {tr('hp_log_today')}
             </button>
             {selectedDay !== todayIso && (
               <button
@@ -267,7 +268,7 @@ export function PeriodTrackerPage() {
                   cursor: 'pointer',
                 }}
               >
-                Set {selectedDay} as Start
+                {tr('hp_set_start', { d: selectedDay })}
               </button>
             )}
           </div>
@@ -287,7 +288,7 @@ export function PeriodTrackerPage() {
           }}
         >
           <span style={{ fontSize: 28, fontWeight: 800, lineHeight: 1 }}>{daysLeft}</span>
-          <span style={{ fontSize: 11, fontWeight: 700 }}>days left</span>
+          <span style={{ fontSize: 11, fontWeight: 700 }}>{tr('hp_days_left')}</span>
         </div>
       </div>
 
@@ -299,24 +300,24 @@ export function PeriodTrackerPage() {
             <button
               className="btn-ghost-orange"
               onClick={() => setViewDate(new Date(year, month - 1, 1))}
-              aria-label="Previous month"
+              aria-label={tr('hp_prev_month')}
             >
               <ChevronLeft size={18} />
             </button>
             <strong style={{ fontSize: 16 }}>
-              {viewDate.toLocaleString('default', { month: 'long', year: 'numeric' })}
+              {viewDate.toLocaleString(lang === 'am' ? 'am-ET' : 'default', { month: 'long', year: 'numeric' })}
             </strong>
             <button
               className="btn-ghost-orange"
               onClick={() => setViewDate(new Date(year, month + 1, 1))}
-              aria-label="Next month"
+              aria-label={tr('hp_next_month')}
             >
               <ChevronRight size={18} />
             </button>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4, textAlign: 'center', fontSize: 11.5, fontWeight: 700, color: 'var(--muted)', marginBottom: 6 }}>
-            {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((d) => (
+            {tr('hp_weekdays').split('|').map((d) => (
               <div key={d}>{d}</div>
             ))}
           </div>
@@ -370,9 +371,9 @@ export function PeriodTrackerPage() {
           </div>
 
           <div style={{ display: 'flex', gap: 14, marginTop: 12, fontSize: 11.5, color: 'var(--muted)', flexWrap: 'wrap' }}>
-            <span>🟧 Period</span>
-            <span>🟨 Fertile Window</span>
-            <span>● Logged Day</span>
+            <span>🟧 {tr('hp_legend_period')}</span>
+            <span>🟨 {tr('hp_legend_fertile')}</span>
+            <span>● {tr('hp_legend_logged')}</span>
           </div>
         </div>
 
@@ -380,7 +381,7 @@ export function PeriodTrackerPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div className="orange-card" style={{ padding: 18, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>Cycle Length</label>
+              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>{tr('hp_cycle_len')}</label>
               <input
                 type="number"
                 min={20}
@@ -391,7 +392,7 @@ export function PeriodTrackerPage() {
               />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>Period Length</label>
+              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4 }}>{tr('hp_period_len')}</label>
               <input
                 type="number"
                 min={2}
@@ -405,7 +406,7 @@ export function PeriodTrackerPage() {
 
           <div className="orange-card" style={{ padding: 18 }}>
             <h3 style={{ margin: '0 0 10px', fontSize: 16, fontWeight: 800 }}>
-              Logs for {selectedDay}
+              {tr('hp_logs_for', { d: selectedDay })}
             </h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: 12 }}>
               {SYMPTOMS.map((sym) => {
@@ -417,7 +418,7 @@ export function PeriodTrackerPage() {
                     style={{ padding: '6px 12px', fontSize: 12.5 }}
                     onClick={() => toggleSymptom(sym)}
                   >
-                    {sym}
+                    {trTerm(sym, lang)}
                   </button>
                 );
               })}
@@ -425,7 +426,7 @@ export function PeriodTrackerPage() {
             <textarea
               className="input-orange"
               rows={2}
-              placeholder="Private note for this day..."
+              placeholder={tr('hp_note_ph')}
               value={p.notes[selectedDay] || ''}
               onChange={(e) =>
                 setSession((s) => ({
@@ -440,11 +441,11 @@ export function PeriodTrackerPage() {
 
       {p.history && p.history.length > 0 && (
         <div className="orange-card" style={{ padding: 18 }}>
-          <h3 style={{ margin: '0 0 10px', fontSize: 16, fontWeight: 800 }}>Logged Cycle History</h3>
+          <h3 style={{ margin: '0 0 10px', fontSize: 16, fontWeight: 800 }}>{tr('hp_history')}</h3>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {p.history.map((h) => (
               <span key={h.id} className="shape-pill" style={{ background: 'var(--orange-50)', border: '1px solid var(--border)', padding: '6px 12px', fontSize: 13, fontWeight: 600 }}>
-                Started: {h.start} ({h.cycleLength}d cycle)
+                {tr('hp_started', { d: h.start, n: h.cycleLength })}
               </span>
             ))}
           </div>
@@ -467,7 +468,7 @@ function babySizeForWeek(week) {
 }
 
 export function PregnancyPage() {
-  const { tr, session, setSession } = useApp();
+  const { tr, lang, session, setSession } = useApp();
   const pg = session.pregnancy;
   const [apptName, setApptName] = useState('');
   const [apptDate, setApptDate] = useState('');
@@ -477,7 +478,7 @@ export function PregnancyPage() {
   const today = new Date(`${toIsoDate(new Date())}T00:00:00`);
   const daysToDue = Math.max(0, Math.ceil((due - today) / 86400000));
   const currentWeek = Math.max(1, Math.min(40, Math.floor((280 - daysToDue) / 7) + 1));
-  const trimester = currentWeek <= 13 ? '1st Trimester' : currentWeek <= 27 ? '2nd Trimester' : '3rd Trimester';
+  const trimester = tr(currentWeek <= 13 ? 'hp_tri1' : currentWeek <= 27 ? 'hp_tri2' : 'hp_tri3');
   const conception = new Date(due);
   conception.setDate(conception.getDate() - 266);
 
@@ -543,16 +544,16 @@ export function PregnancyPage() {
       <div className="orange-card shape-wave-card" style={{ padding: 24, background: 'var(--grad-orange)', color: '#fff' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <div style={{ fontSize: 12, fontWeight: 800, opacity: 0.9 }}>{trimester.toUpperCase()} • {daysToDue} DAYS TO GO</div>
+            <div style={{ fontSize: 12, fontWeight: 800, opacity: 0.9 }}>{trimester.toUpperCase()} • {tr('hp_days_to_go', { n: daysToDue })}</div>
             <h2 style={{ margin: '4px 0', fontSize: 25, fontWeight: 800 }}>
-              {tr('pregnancy')} — Week {currentWeek} of 40
+              {tr('pregnancy')} — {tr('hp_week_of', { n: currentWeek })}
             </h2>
             <p style={{ margin: 0, opacity: 0.94, fontSize: 14 }}>
-              Baby size: <strong>{babySizeForWeek(currentWeek)}</strong> • Est. conception: <strong>{toIsoDate(conception)}</strong>
+              {tr('hp_baby_size')} <strong>{trTerm(babySizeForWeek(currentWeek), lang)}</strong> • {tr('hp_conception')} <strong>{toIsoDate(conception)}</strong>
             </p>
           </div>
           <div>
-            <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, marginBottom: 4 }}>Expected Due Date</label>
+            <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, marginBottom: 4 }}>{tr('hp_due')}</label>
             <input
               type="date"
               value={pg.dueDate}
@@ -568,32 +569,32 @@ export function PregnancyPage() {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
         <div className="orange-card" style={{ padding: 20 }}>
-          <h3 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 800 }}>Fetal Kick Counter</h3>
+          <h3 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 800 }}>{tr('hp_kick_title')}</h3>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
             <span style={{ fontSize: 38, fontWeight: 800, color: 'var(--orange-600)' }}>{pg.kicks}</span>
-            <span style={{ fontSize: 13, color: 'var(--muted)', fontWeight: 700 }}>/ 10 daily goal</span>
+            <span style={{ fontSize: 13, color: 'var(--muted)', fontWeight: 700 }}>{tr('hp_daily_goal')}</span>
           </div>
           <div style={{ height: 8, background: 'var(--orange-100)', borderRadius: 999, overflow: 'hidden', margin: '8px 0' }}>
             <div style={{ width: `${Math.min(100, (pg.kicks / 10) * 100)}%`, height: '100%', background: 'var(--grad-orange)' }} />
           </div>
           <div style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 14 }}>
-            {pg.lastKick ? `Last movement: ${pg.lastKick}` : 'No kicks counted yet'}
+            {pg.lastKick ? tr('hp_last_move', { t: pg.lastKick }) : tr('hp_no_kicks')}
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
             <button className="btn-orange" onClick={addKick}>
-              <Plus size={16} /> Count Kick
+              <Plus size={16} /> {tr('hp_count_kick')}
             </button>
             <button
               className="btn-outline-orange"
               onClick={() => setSession((s) => ({ ...s, pregnancy: { ...s.pregnancy, kicks: 0, lastKick: null } }))}
             >
-              Reset
+              {tr('g2_reset')}
             </button>
           </div>
         </div>
 
         <div className="orange-card" style={{ padding: 20 }}>
-          <h3 style={{ margin: '0 0 10px', fontSize: 18, fontWeight: 800 }}>Daily Prenatal Checklist</h3>
+          <h3 style={{ margin: '0 0 10px', fontSize: 18, fontWeight: 800 }}>{tr('hp_checklist')}</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 10 }}>
             {Object.entries(pg.checklist).map(([item, done]) => (
               <button
@@ -612,7 +613,7 @@ export function PregnancyPage() {
                 }}
               >
                 {done ? <CheckSquare size={18} color="var(--orange-600)" /> : <Square size={18} color="var(--muted)" />}
-                <span style={{ fontSize: 14, fontWeight: 600 }}>{item}</span>
+                <span style={{ fontSize: 14, fontWeight: 600 }}>{trTerm(item, lang)}</span>
               </button>
             ))}
           </div>
@@ -620,24 +621,24 @@ export function PregnancyPage() {
             <input
               className="input-orange"
               style={{ padding: '7px 10px', fontSize: 13 }}
-              placeholder="Add task..."
+              placeholder={tr('hp_add_task')}
               value={newCheckItem}
               onChange={(e) => setNewCheckItem(e.target.value)}
             />
             <button type="submit" className="btn-outline-orange" style={{ padding: '7px 12px', fontSize: 13 }}>
-              Add
+              {tr('hp_add')}
             </button>
           </form>
         </div>
       </div>
 
       <div className="orange-card" style={{ padding: 20 }}>
-        <h3 style={{ margin: '0 0 12px', fontSize: 18, fontWeight: 800 }}>Prenatal Appointments</h3>
+        <h3 style={{ margin: '0 0 12px', fontSize: 18, fontWeight: 800 }}>{tr('hp_appts')}</h3>
         <form onSubmit={addAppt} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
           <input
             className="input-orange"
             style={{ flex: '2 1 180px' }}
-            placeholder="Clinic or checkup name"
+            placeholder={tr('hp_appt_ph')}
             value={apptName}
             onChange={(e) => setApptName(e.target.value)}
           />
@@ -649,13 +650,13 @@ export function PregnancyPage() {
             onChange={(e) => setApptDate(e.target.value)}
           />
           <button type="submit" className="btn-orange">
-            Add
+            {tr('hp_add')}
           </button>
         </form>
         {pg.appointments.map((a) => (
           <div key={a.id} style={{ padding: '8px 12px', background: 'var(--orange-50)', borderRadius: 12, marginBottom: 6, fontSize: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span><strong>{a.date}</strong> — {a.name}</span>
-            <button onClick={() => removeAppt(a.id)} style={{ background: 'none', border: 'none', color: '#b91c1c', cursor: 'pointer' }} aria-label="Remove">
+            <button onClick={() => removeAppt(a.id)} style={{ background: 'none', border: 'none', color: '#b91c1c', cursor: 'pointer' }} aria-label={tr('hp_remove')}>
               <Trash2 size={15} />
             </button>
           </div>
@@ -666,7 +667,7 @@ export function PregnancyPage() {
 }
 
 export function PostpartumPage() {
-  const { tr, session, setSession, navigate } = useApp();
+  const { tr, lang, session, setSession, navigate } = useApp();
   const pp = session.postpartum;
   const [feedMethod, setFeedMethod] = useState('Breastfeeding (Left)');
   const [feedMins, setFeedMins] = useState('15');
@@ -747,11 +748,11 @@ export function PostpartumPage() {
         <div>
           <h2 style={{ margin: 0, fontSize: 25, fontWeight: 800 }}>{tr('postpartum')}</h2>
           <p style={{ margin: '4px 0 0', opacity: 0.94 }}>
-            Day <strong>{daysPostpartum}</strong> ({weeksPostpartum}w {daysPostpartum % 7}d postpartum)
+            {tr('hp_pp_day')} <strong>{daysPostpartum}</strong> {tr('hp_pp_weeks', { w: weeksPostpartum, d: daysPostpartum % 7 })}
           </p>
         </div>
         <div>
-          <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, marginBottom: 4 }}>Delivery Date</label>
+          <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, marginBottom: 4 }}>{tr('hp_delivery')}</label>
           <input
             type="date"
             value={pp.birthDate}
@@ -763,10 +764,10 @@ export function PostpartumPage() {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
         <div className="orange-card" style={{ padding: 18 }}>
-          <h3 style={{ margin: '0 0 6px', fontSize: 17, fontWeight: 800 }}>Diaper Counter</h3>
+          <h3 style={{ margin: '0 0 6px', fontSize: 17, fontWeight: 800 }}>{tr('hp_diaper_title')}</h3>
           <div style={{ fontSize: 34, fontWeight: 800, color: 'var(--orange-600)' }}>{pp.diapers}</div>
           <div style={{ fontSize: 12.5, color: 'var(--muted)', marginBottom: 10 }}>
-            {pp.lastDiaper ? `Last logged: ${pp.lastDiaper}` : 'No diapers logged yet'}
+            {pp.lastDiaper ? tr('hp_last_logged', { t: pp.lastDiaper }) : tr('hp_no_diapers')}
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
             <button
@@ -778,46 +779,45 @@ export function PostpartumPage() {
                 }))
               }
             >
-              <Plus size={16} /> Log Diaper
+              <Plus size={16} /> {tr('hp_log_diaper')}
             </button>
             <button
               className="btn-outline-orange"
               onClick={() => setSession((s) => ({ ...s, postpartum: { ...s.postpartum, diapers: 0, lastDiaper: null } }))}
             >
-              Reset
+              {tr('g2_reset')}
             </button>
           </div>
         </div>
 
         <div className="orange-card" style={{ padding: 18 }}>
-          <h3 style={{ margin: '0 0 6px', fontSize: 17, fontWeight: 800 }}>Live Sleep Timer</h3>
+          <h3 style={{ margin: '0 0 6px', fontSize: 17, fontWeight: 800 }}>{tr('hp_sleep_title')}</h3>
           <div style={{ fontSize: 28, fontWeight: 800, color: 'var(--orange-700)', marginBottom: 10 }}>
             {pp.sleepStart
               ? liveClock
               : pp.lastSleepMinutes != null
-                ? `${pp.lastSleepMinutes} min`
+                ? `${pp.lastSleepMinutes} ${tr('hp_min')}`
                 : '00:00'}
           </div>
           <button className="btn-orange" onClick={toggleSleep}>
             {pp.sleepStart ? <Sun size={16} /> : <Moon size={16} />}
-            {pp.sleepStart ? 'Stop & Save Sleep' : 'Start Sleep Timer'}
+            {pp.sleepStart ? tr('hp_sleep_stop') : tr('hp_sleep_start')}
           </button>
         </div>
       </div>
 
       <div className="orange-card" style={{ padding: 20 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-          <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>Feeding Log</h3>
+          <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>{tr('hp_feeding')}</h3>
           <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--orange-700)' }}>
-            {pp.feedings.length} logged today
+            {tr('hp_logged_today', { n: pp.feedings.length })}
           </span>
         </div>
         <form onSubmit={addFeeding} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
           <select className="input-orange" style={{ flex: '1 1 180px' }} value={feedMethod} onChange={(e) => setFeedMethod(e.target.value)}>
-            <option>Breastfeeding (Left)</option>
-            <option>Breastfeeding (Right)</option>
-            <option>Bottle</option>
-            <option>Pumped</option>
+            {['Breastfeeding (Left)', 'Breastfeeding (Right)', 'Bottle', 'Pumped'].map((m) => (
+              <option key={m} value={m}>{trTerm(m, lang)}</option>
+            ))}
           </select>
           <input
             type="number"
@@ -826,14 +826,14 @@ export function PostpartumPage() {
             style={{ width: 110 }}
             value={feedMins}
             onChange={(e) => setFeedMins(e.target.value)}
-            placeholder="min"
+            placeholder={tr('hp_min')}
           />
-          <button type="submit" className="btn-orange">Log Feeding</button>
+          <button type="submit" className="btn-orange">{tr('hp_log_feeding')}</button>
         </form>
         {pp.feedings.map((f) => (
           <div key={f.id} style={{ padding: '8px 12px', background: 'var(--orange-50)', borderRadius: 12, marginBottom: 6, fontSize: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span><strong>{f.time}</strong> — {f.method} ({f.minutes} min)</span>
-            <button onClick={() => removeFeeding(f.id)} style={{ background: 'none', border: 'none', color: '#b91c1c', cursor: 'pointer' }} aria-label="Remove">
+            <span><strong>{f.time}</strong> — {trTerm(f.method, lang)} ({f.minutes} {tr('hp_min')})</span>
+            <button onClick={() => removeFeeding(f.id)} style={{ background: 'none', border: 'none', color: '#b91c1c', cursor: 'pointer' }} aria-label={tr('hp_remove')}>
               <Trash2 size={15} />
             </button>
           </div>
@@ -841,7 +841,7 @@ export function PostpartumPage() {
       </div>
 
       <div className="orange-card" style={{ padding: 20 }}>
-        <h3 style={{ margin: '0 0 10px', fontSize: 18, fontWeight: 800 }}>How are you feeling today?</h3>
+        <h3 style={{ margin: '0 0 10px', fontSize: 18, fontWeight: 800 }}>{tr('hp_feeling')}</h3>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {moods.map((m) => (
             <button
@@ -849,15 +849,15 @@ export function PostpartumPage() {
               className={pp.mood === m ? 'btn-orange' : 'btn-outline-orange'}
               onClick={() => setSession((s) => ({ ...s, postpartum: { ...s.postpartum, mood: m } }))}
             >
-              {m}
+              {trTerm(m, lang)}
             </button>
           ))}
         </div>
         {pp.mood === 'Overwhelmed' && (
           <div style={{ marginTop: 12, padding: 12, borderRadius: 14, background: 'var(--orange-50)', fontSize: 14 }}>
-            Postpartum feelings can be heavy, and you don&apos;t have to carry them alone.{' '}
+            {tr('hp_heavy')}{' '}
             <button className="btn-ghost-orange" onClick={() => navigate('helplines')}>
-              View Support Services
+              {tr('hp_support')}
             </button>
           </div>
         )}

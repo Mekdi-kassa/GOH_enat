@@ -102,13 +102,21 @@ class GeminiLiveSession:
     async def __aenter__(self) -> "GeminiLiveSession":
         from google import genai
 
-        client = genai.Client(api_key=self._cfg.gemini_api_key)
-        cm = client.aio.live.connect(
-            model=self._cfg.gemini_model,
-            config=build_live_config(self._cfg, self._prompt),
-        )
-        self._session = await self._stack.enter_async_context(cm)
-        return self
+        keys = [k for k in (self._cfg.gemini_api_key, self._cfg.gemini_api_key_fallback) if k]
+        last_exc: Exception | None = None
+        for key in keys:
+            try:
+                client = genai.Client(api_key=key)
+                cm = client.aio.live.connect(
+                    model=self._cfg.gemini_model,
+                    config=build_live_config(self._cfg, self._prompt),
+                )
+                self._session = await self._stack.enter_async_context(cm)
+                return self
+            except Exception as exc:  # expired/invalid/quota key -> try the next one
+                last_exc = exc
+        assert last_exc is not None
+        raise last_exc
 
     async def __aexit__(self, *exc: Any) -> None:
         await self._stack.aclose()

@@ -7,15 +7,15 @@ export default function RevenuePage() {
   const [annual, setAnnual] = useState(true);
   const [orgName, setOrgName] = useState('');
   const [orgEmail, setOrgEmail] = useState('');
-  const [orgType, setOrgType] = useState('University / Campus');
+  const [orgType, setOrgType] = useState('uni');
 
   const handleInquiry = (e) => {
     e.preventDefault();
     if (!orgName.trim() || !orgEmail.trim()) {
-      showToast('Please enter organization name and email');
+      showToast(tr('rv_toast_missing'));
       return;
     }
-    showToast(`Institutional license inquiry received for ${orgName}!`);
+    showToast(tr('rv_toast_ok', { name: orgName }));
     setOrgName('');
     setOrgEmail('');
   };
@@ -41,15 +41,13 @@ export default function RevenuePage() {
               }}
             >
               <TrendingUp size={14} />
-              DO NO HARM • SUSTAINABLE B2B &amp; IMPACT MODEL
+              {tr('rv_badge')}
             </span>
             <h1 style={{ margin: 0, fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 800 }}>
               {tr('b2b_title')}
             </h1>
             <p style={{ margin: '8px 0 0', fontSize: 15, color: 'var(--muted)', lineHeight: 1.55 }}>
-              We never charge individual women for safety, health, or awareness tools. Goh sustains itself through{' '}
-              <strong>B2B Institutional Licensing</strong> of our GBV prevention &amp; workplace/campus training curriculum,
-              CSR/bank sponsorships, and vetted clinic &amp; legal partner referrals.
+              {tr('rv_intro')}
             </p>
           </div>
 
@@ -68,14 +66,14 @@ export default function RevenuePage() {
               style={{ padding: '7px 14px', fontSize: 13 }}
               onClick={() => setAnnual(false)}
             >
-              Monthly
+              {tr('rv_monthly')}
             </button>
             <button
               className={annual ? 'btn-orange' : 'btn-ghost-orange'}
               style={{ padding: '7px 14px', fontSize: 13 }}
               onClick={() => setAnnual(true)}
             >
-              Annual (Save 20%)
+              {tr('rv_annual')}
             </button>
           </div>
         </div>
@@ -88,21 +86,21 @@ export default function RevenuePage() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--orange-700)', fontWeight: 800, marginBottom: 8 }}>
               <ShieldCheck size={20} />
-              <span>FOR WOMEN (18–34)</span>
+              <span>{tr('rv_for_women')}</span>
             </div>
-            <div style={{ fontSize: 32, fontWeight: 800 }}>$0 <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--muted)' }}>/ forever</span></div>
+            <div style={{ fontSize: 32, fontWeight: 800 }}>$0 <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--muted)' }}>{tr('rv_forever')}</span></div>
             <p style={{ fontSize: 13.5, color: 'var(--muted)', margin: '8px 0 16px' }}>
-              Every single feature for young women is free—aligned with Do No Harm &amp; Inclusion.
+              {tr('rv_free_desc')}
             </p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 9, fontSize: 14 }}>
-              <PlanItem text="Quick Exit & Calculator Disguise" />
-              <PlanItem text="AI Tutor, Lessons & Story Map" />
-              <PlanItem text="Check-in, Safety Plan & Helplines (7711 / 991)" />
-              <PlanItem text="Period, Pregnancy & Postpartum Trackers" />
+              <PlanItem text={tr('rv_f1')} />
+              <PlanItem text={tr('rv_f2')} />
+              <PlanItem text={tr('rv_f3')} />
+              <PlanItem text={tr('rv_f4')} />
             </ul>
           </div>
           <span className="shape-pill" style={{ background: '#f0fdf4', color: '#166534', padding: '9px 14px', fontWeight: 800, fontSize: 13, textAlign: 'center' }}>
-            Always 100% Free
+            {tr('rv_always_free')}
           </span>
         </div>
 
@@ -123,28 +121,28 @@ export default function RevenuePage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--orange-700)', fontWeight: 800 }}>
                 <Building2 size={20} />
-                <span>ALLY INSTITUTIONAL</span>
+                <span>{tr('rv_ally')}</span>
               </div>
               <span className="shape-pill" style={{ background: 'var(--grad-orange)', color: '#fff', padding: '3px 10px', fontSize: 11, fontWeight: 800 }}>
-                PRIMARY REVENUE
+                {tr('rv_primary')}
               </span>
             </div>
             <div style={{ fontSize: 32, fontWeight: 800 }}>
               {annual ? '$399' : '$499'}{' '}
-              <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--muted)' }}>/ mo</span>
+              <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--muted)' }}>{tr('rv_per_month')}</span>
             </div>
             <p style={{ fontSize: 13.5, color: 'var(--muted)', margin: '8px 0 16px' }}>
-              For universities, employers &amp; NGOs running GBV prevention and healthy-relationship workshops.
+              {tr('rv_ally_desc')}
             </p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 9, fontSize: 14 }}>
-              <PlanItem text="Unlimited seats for interactive prevention modules" />
-              <PlanItem text="Campus & workplace onboarding toolkits" />
-              <PlanItem text="Anonymized cohort completion metrics" />
-              <PlanItem text="Custom local helpline & USSD integration" />
+              <PlanItem text={tr('rv_a1')} />
+              <PlanItem text={tr('rv_a2')} />
+              <PlanItem text={tr('rv_a3')} />
+              <PlanItem text={tr('rv_a4')} />
             </ul>
           </div>
           <a href="#b2b-form" className="btn-orange" style={{ textDecoration: 'none' }}>
-            Request Institutional License
+            {tr('rv_request_license')}
           </a>
         </div>
 
@@ -153,20 +151,20 @@ export default function RevenuePage() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--orange-700)', fontWeight: 800, marginBottom: 8 }}>
               <Landmark size={20} />
-              <span>CSR &amp; IMPACT PARTNERS</span>
+              <span>{tr('rv_csr')}</span>
             </div>
-            <div style={{ fontSize: 28, fontWeight: 800 }}>Custom Grants &amp; Referrals</div>
+            <div style={{ fontSize: 28, fontWeight: 800 }}>{tr('rv_grants')}</div>
             <p style={{ fontSize: 13.5, color: 'var(--muted)', margin: '8px 0 16px' }}>
-              Co-funded by banks, development partners, and verified service providers—zero user data sold.
+              {tr('rv_csr_desc')}
             </p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 9, fontSize: 14 }}>
-              <PlanItem text="Financial-literacy modules sponsored by partner banks" />
-              <PlanItem text="Verified OB/GYN & tele-counselling referrals" />
-              <PlanItem text="Donor & NGO impact reporting (aggregated only)" />
+              <PlanItem text={tr('rv_c1')} />
+              <PlanItem text={tr('rv_c2')} />
+              <PlanItem text={tr('rv_c3')} />
             </ul>
           </div>
           <a href="#b2b-form" className="btn-outline-orange" style={{ textDecoration: 'none' }}>
-            Partner With Goh
+            {tr('rv_partner')}
           </a>
         </div>
       </div>
@@ -176,38 +174,36 @@ export default function RevenuePage() {
         <div className="orange-card shape-chamfer" style={{ padding: 24 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
             <HeartHandshake size={22} color="var(--orange-600)" />
-            <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800 }}>Why B2B + CSR Works</h3>
+            <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800 }}>{tr('rv_why_title')}</h3>
           </div>
           <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>
-            By licensing our gamified prevention tools to universities, employers, and NGOs, we keep every safety,
-            health, and AI support feature 100% free for young women across Ethiopia—including over offline channels and
-            USSD <code>*123#</code>.
+            {tr('rv_why_body')}
           </p>
         </div>
 
         <form id="b2b-form" onSubmit={handleInquiry} className="orange-card shape-squircle" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800 }}>License Goh for Your Organization</h3>
+          <h3 style={{ margin: 0, fontSize: 19, fontWeight: 800 }}>{tr('rv_form_title')}</h3>
           <input
             className="input-orange"
-            placeholder="University, NGO, Bank, or Company Name"
+            placeholder={tr('rv_ph_org')}
             value={orgName}
             onChange={(e) => setOrgName(e.target.value)}
           />
           <input
             type="email"
             className="input-orange"
-            placeholder="Work Email"
+            placeholder={tr('rv_ph_email')}
             value={orgEmail}
             onChange={(e) => setOrgEmail(e.target.value)}
           />
           <select className="input-orange" value={orgType} onChange={(e) => setOrgType(e.target.value)}>
-            <option>University / Campus</option>
-            <option>NGO / Community Program</option>
-            <option>Corporate Employer</option>
-            <option>Bank / CSR Sponsor</option>
+            <option value="uni">{tr('rv_t_uni')}</option>
+            <option value="ngo">{tr('rv_t_ngo')}</option>
+            <option value="corp">{tr('rv_t_corp')}</option>
+            <option value="bank">{tr('rv_t_bank')}</option>
           </select>
           <button type="submit" className="btn-orange">
-            Request License Quote
+            {tr('rv_quote')}
           </button>
         </form>
       </div>

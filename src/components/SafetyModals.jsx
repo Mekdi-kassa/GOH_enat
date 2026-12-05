@@ -3,7 +3,7 @@ import { PhoneCall, ShieldAlert, ShieldCheck, X } from 'lucide-react';
 import { useApp } from '../core/appContext';
 
 export function DistressModal() {
-  const { distressOpen, setDistressOpen, navigate } = useApp();
+  const { distressOpen, setDistressOpen, navigate, tr } = useApp();
   if (!distressOpen) return null;
 
   return (
@@ -33,29 +33,28 @@ export function DistressModal() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#b91c1c' }}>
             <ShieldAlert size={26} />
-            <h2 style={{ margin: 0, fontSize: 20 }}>Are you safe right now?</h2>
+            <h2 style={{ margin: 0, fontSize: 20 }}>{tr('sm_safe_title')}</h2>
           </div>
           <button
             onClick={() => setDistressOpen(false)}
             style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6e4e3a' }}
-            aria-label="Close"
+            aria-label={tr('sm_close')}
           >
             <X size={20} />
           </button>
         </div>
         <p style={{ color: '#432818', lineHeight: 1.55, marginTop: 0 }}>
-          It sounds like you might be in immediate danger. Your safety comes first. If you can, move to a safe place and
-          reach out immediately:
+          {tr('sm_danger_text')}
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14, fontSize: 13.5, fontWeight: 700 }}>
           <a href="tel:7711" className="shape-pill" style={{ background: '#fee2e2', color: '#991b1b', padding: '6px 12px', textDecoration: 'none' }}>
-            National GBV Helpline: 7711
+            {tr('sm_helpline')}
           </a>
           <a href="tel:991" className="shape-pill" style={{ background: '#fee2e2', color: '#991b1b', padding: '6px 12px', textDecoration: 'none' }}>
-            Police: 991
+            {tr('sm_police')}
           </a>
           <a href="tel:+251115508394" className="shape-pill" style={{ background: '#ffedd5', color: '#9a3412', padding: '6px 12px', textDecoration: 'none' }}>
-            EWLA Legal: +251 11 550 8394
+            {tr('sm_ewla')}
           </a>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
@@ -68,7 +67,7 @@ export function DistressModal() {
             }}
           >
             <PhoneCall size={18} />
-            View Helplines & Support
+            {tr('sm_view_helplines')}
           </button>
           <button
             className="btn-outline-orange"
@@ -77,10 +76,10 @@ export function DistressModal() {
               navigate('plan');
             }}
           >
-            Open Safety Plan
+            {tr('sm_open_plan')}
           </button>
           <button className="btn-ghost-orange" onClick={() => setDistressOpen(false)}>
-            I am safe right now
+            {tr('sm_i_am_safe')}
           </button>
         </div>
       </div>
@@ -89,7 +88,7 @@ export function DistressModal() {
 }
 
 export function PrivacyIntroModal() {
-  const { seenIntro, markIntroSeen, navigate } = useApp();
+  const { seenIntro, markIntroSeen, navigate, tr } = useApp();
   if (seenIntro) return null;
 
   return (
@@ -124,23 +123,20 @@ export function PrivacyIntroModal() {
             <ShieldCheck size={24} />
           </div>
           <div>
-            <h2 style={{ margin: 0, fontSize: 20, color: 'var(--espresso)' }}>Welcome to Goh — Your Privacy First</h2>
-            <div style={{ fontSize: 13, color: 'var(--muted)' }}>Built for safety, offline access & discretion</div>
+            <h2 style={{ margin: 0, fontSize: 20, color: 'var(--espresso)' }}>{tr('sm_welcome_title')}</h2>
+            <div style={{ fontSize: 13, color: 'var(--muted)' }}>{tr('sm_welcome_sub')}</div>
           </div>
         </div>
 
         <ul style={{ paddingLeft: 18, color: '#432818', lineHeight: 1.6, margin: '10px 0 18px' }}>
           <li>
-            <strong>Session-only data:</strong> Posts, check-ins, safety plans, and health logs stay in memory only and
-            wipe immediately on Quick Exit.
+            <strong>{tr('sm_b1_h')}</strong> {tr('sm_b1')}
           </li>
           <li>
-            <strong>Quick Exit & Calculator Disguise:</strong> Tap the red <em>Quick Exit</em> button (or press{' '}
-            <code>Esc</code> twice) to switch instantly to a working calculator.
+            <strong>{tr('sm_b2_h')}</strong> {tr('sm_b2')}
           </li>
           <li>
-            <strong>Unlock Code:</strong> Type <code>1357=</code> on the calculator to return. You can set your own
-            custom code in Privacy settings.
+            <strong>{tr('sm_b3_h')}</strong> {tr('sm_b3')}
           </li>
         </ul>
 
@@ -152,10 +148,10 @@ export function PrivacyIntroModal() {
               navigate('privacy');
             }}
           >
-            Privacy Settings
+            {tr('sm_privacy_settings')}
           </button>
           <button className="btn-orange" onClick={markIntroSeen}>
-            Got it, Continue
+            {tr('sm_got_it')}
           </button>
         </div>
       </div>

@@ -52,12 +52,7 @@ function searchCorpus(query) {
   return scored.slice(0, 2).map((s) => s.passage);
 }
 
-const SUGGESTIONS = [
-  'What is emotional abuse?',
-  'How do I spot digital stalking?',
-  'What is financial control?',
-  'How can I be an active bystander?',
-];
+const SUGGESTION_KEYS = ['tu_sug1', 'tu_sug2', 'tu_sug3', 'tu_sug4'];
 
 export default function TutorPage() {
   const { lang, tr, session, setSession, setDistressOpen, navigate, isOnline } = useApp();
@@ -168,7 +163,7 @@ export default function TutorPage() {
               isUser: false,
               grounded: false,
               scrubbed: wasScrubbed,
-              text: 'I could not find a verified passage matching that exact question. You can try asking about emotional abuse, financial control, digital stalking, myths, or talk to a human support service.',
+              text: tr('tu_no_match'),
               sources: [],
             };
       }
@@ -238,14 +233,14 @@ export default function TutorPage() {
           {/* Suggested Questions */}
           {turns.length === 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {SUGGESTIONS.map((s) => (
+              {SUGGESTION_KEYS.map((k) => (
                 <button
-                  key={s}
+                  key={k}
                   className="btn-outline-orange"
                   style={{ fontSize: 13, padding: '8px 14px' }}
-                  onClick={() => askQuestion(s)}
+                  onClick={() => askQuestion(tr(k))}
                 >
-                  {s}
+                  {tr(k)}
                 </button>
               ))}
             </div>
@@ -268,7 +263,7 @@ export default function TutorPage() {
               >
                 {!t.isUser && t.scrubbed && (
                   <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--orange-700)', marginBottom: 6 }}>
-                    Personal contact details were removed from your question for safety.
+                    {tr('tu_scrubbed')}
                   </div>
                 )}
                 <div style={{ whiteSpace: 'pre-line', lineHeight: 1.55, fontSize: 14.5 }}>{t.text}</div>

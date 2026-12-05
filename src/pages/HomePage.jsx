@@ -128,11 +128,11 @@ function formatPostAge(ts, tr) {
 }
 
 const IG_STORIES = [
-  { id: 's1', handle: 'selam.21', labelKey: 'story_boundaries', text: 'Saying "no" without guilt is a superpower every 18–34 woman deserves to practice.' },
-  { id: 's2', handle: 'meron.25', labelKey: 'story_digital', text: 'Your phone passwords and live location belong to YOU—privacy is not secrecy.' },
-  { id: 's3', handle: 'hana.29', labelKey: 'story_finance', text: 'Keep your own bank account & emergency fund. Financial freedom is safety.' },
-  { id: 's4', handle: 'goh.safety', labelKey: 'story_safety', text: 'Keep a trusted friend, a code word, and emergency numbers (7711 / 991) ready.' },
-  { id: 's5', handle: 'goh.health', labelKey: 'story_health', text: 'Track your cycle, pregnancy, or postpartum mood privately—zero server storage.' },
+  { id: 's1', handle: 'selam.21', labelKey: 'story_boundaries', textKey: 'hm_s1' },
+  { id: 's2', handle: 'meron.25', labelKey: 'story_digital', textKey: 'hm_s2' },
+  { id: 's3', handle: 'hana.29', labelKey: 'story_finance', textKey: 'hm_s3' },
+  { id: 's4', handle: 'goh.safety', labelKey: 'story_safety', textKey: 'hm_s4' },
+  { id: 's5', handle: 'goh.health', labelKey: 'story_health', textKey: 'hm_s5' },
 ];
 
 export default function HomePage() {
@@ -193,7 +193,7 @@ export default function HomePage() {
     }
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(post.text);
-      showToast('Copied to clipboard (no app name included)');
+      showToast(tr('hm_toast_copied'));
     }
   };
 
@@ -738,21 +738,21 @@ export default function HomePage() {
                     <button
                       onClick={() => toggleLike(post.id)}
                       style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, display: 'inline-flex', alignItems: 'center', gap: 5 }}
-                      aria-label="Like"
+                      aria-label={tr('hm_like')}
                     >
                       <Heart size={22} fill={liked ? '#ea580c' : 'none'} color={liked ? '#ea580c' : 'var(--espresso)'} />
                     </button>
                     <button
                       onClick={() => setOpenComments((o) => ({ ...o, [post.id]: !o[post.id] }))}
                       style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, display: 'inline-flex', alignItems: 'center' }}
-                      aria-label="Comment"
+                      aria-label={tr('hm_comment')}
                     >
                       <MessageCircle size={22} color="var(--espresso)" />
                     </button>
                     <button
                       onClick={() => handleShare(post)}
                       style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, display: 'inline-flex', alignItems: 'center' }}
-                      aria-label="Share"
+                      aria-label={tr('hm_share')}
                     >
                       <Send size={21} color="var(--espresso)" />
                     </button>
@@ -760,7 +760,7 @@ export default function HomePage() {
                   <button
                     onClick={() => setSavedPosts((s) => ({ ...s, [post.id]: !s[post.id] }))}
                     style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4 }}
-                    aria-label="Save"
+                    aria-label={tr('hm_save')}
                   >
                     <Bookmark size={21} fill={saved ? 'var(--orange-600)' : 'none'} color={saved ? 'var(--orange-600)' : 'var(--espresso)'} />
                   </button>
@@ -795,13 +795,13 @@ export default function HomePage() {
                         <input
                           className="input-orange"
                           style={{ padding: '7px 12px', fontSize: 13 }}
-                          placeholder="Add a comment..."
+                          placeholder={tr('ig_add_comment')}
                           value={commentInputs[post.id] || ''}
                           onChange={(e) => setCommentInputs((c) => ({ ...c, [post.id]: e.target.value }))}
                           onKeyDown={(e) => e.key === 'Enter' && addComment(post.id)}
                         />
                         <button className="btn-orange" style={{ padding: '7px 12px' }} onClick={() => addComment(post.id)}>
-                          Post
+                          {tr('ig_post_btn')}
                         </button>
                       </div>
                     </div>
@@ -853,14 +853,14 @@ export default function HomePage() {
                   <button
                     onClick={() => setActiveStory(null)}
                     style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}
-                    aria-label="Close story"
+                    aria-label={tr('hm_close_story')}
                   >
                     <X size={22} />
                   </button>
                 </div>
               </div>
-              <p style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.4 }}>{activeStory.text}</p>
-              <div style={{ fontSize: 12.5, opacity: 0.9 }}>Tap outside or close to return to feed</div>
+              <p style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.4 }}>{tr(activeStory.textKey)}</p>
+              <div style={{ fontSize: 12.5, opacity: 0.9 }}>{tr('hm_tap_close')}</div>
             </div>
           </div>
         )}

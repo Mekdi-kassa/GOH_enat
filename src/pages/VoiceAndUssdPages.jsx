@@ -45,6 +45,11 @@ export function VoicePage() {
   const playCtxRef = useRef(null);
   const nextPlayTimeRef = useRef(0);
   const mutedRef = useRef(false);
+  const callIdRef = useRef(0);
+  const readyRef = useRef(false);
+  const connectTimerRef = useRef(null);
+  const recRef = useRef(null);
+  const activeSourcesRef = useRef([]);
 
   useEffect(() => {
     mutedRef.current = muted;
@@ -56,16 +61,59 @@ export function VoicePage() {
     return () => clearInterval(id);
   }, [inCall]);
 
-  useEffect(() => () => cleanupLiveAudio(), []);
+  useEffect(
+    () => () => {
+      cleanupLiveAudio();
+      stopSpeech();
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
+  const stopLiveSources = () => {
+    activeSourcesRef.current.forEach((s) => {
+      try {
+        s.stop();
+      } catch {
+        // already stopped
+      }
+    });
+    activeSourcesRef.current = [];
+    nextPlayTimeRef.current = playCtxRef.current?.currentTime || 0;
+  };
 
   const cleanupLiveAudio = () => {
-    if (wsRef.current) {
+    callIdRef.current += 1; // invalidates pending fallbacks / timers of the old call
+    if (connectTimerRef.current) {
+      clearTimeout(connectTimerRef.current);
+      connectTimerRef.current = null;
+    }
+    if (recRef.current) {
+      const r = recRef.current;
+      recRef.current = null;
+      r.onresult = null;
+      r.onerror = null;
+      r.onend = null;
       try {
-        wsRef.current.close();
+        r.abort();
       } catch {
         // ignore
       }
+    }
+    stopLiveSources();
+    if (wsRef.current) {
+      const ws = wsRef.current;
       wsRef.current = null;
+      // Detach handlers first so closing never triggers the cloud fallback.
+      ws.onopen = null;
+      ws.onmessage = null;
+      ws.onerror = null;
+      ws.onclose = null;
+      try {
+        ws.close();
+      } catch {
+        // ignore
+      }
     }
     if (micStreamRef.current) {
       micStreamRef.current.getTracks().forEach((t) => t.stop());
@@ -90,6 +138,7 @@ export function VoicePage() {
       nextPlayTimeRef.current = playCtxRef.current.currentTime;
     }
     const ctx = playCtxRef.current;
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     const int16 = new Int16Array(arrayBuffer);
     const float32 = new Float32Array(int16.length);
     for (let i = 0; i < int16.length; i++) {
@@ -100,6 +149,10 @@ export function VoicePage() {
     const src = ctx.createBufferSource();
     src.buffer = buf;
     src.connect(ctx.destination);
+    activeSourcesRef.current.push(src);
+    src.onended = () => {
+      activeSourcesRef.current = activeSourcesRef.current.filter((s) => s !== src);
+    };
     const startAt = Math.max(ctx.currentTime, nextPlayTimeRef.current);
     src.start(startAt);
     nextPlayTimeRef.current = startAt + buf.duration;
@@ -108,6 +161,11 @@ export function VoicePage() {
   const startMicStream = async (ws) => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (wsRef.current !== ws) {
+        // call ended while waiting for mic permission
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
       micStreamRef.current = stream;
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       const ctx = new AudioCtx({ sampleRate: 16000 });
@@ -143,13 +201,17 @@ export function VoicePage() {
   };
 
   const startCall = () => {
+    stopSpeech();
     cleanupLiveAudio();
+    readyRef.current = false;
     setInCall(true);
     setCallSeconds(0);
     setMuted(false);
     setTranscript([]);
 
     const wsUrl = import.meta.env.VITE_HOTLINE_WS_URL || 'ws://127.0.0.1:8765';
+    const myCall = callIdRef.current;
+    const stale = () => myCall !== callIdRef.current;
     let fellBack = false;
     const callCloudGemini = async (msg, hist = []) => {
       const res = await fetch('/api/gemini-chat', {
@@ -162,11 +224,12 @@ export function VoicePage() {
     };
 
     const fallbackToCloudOrDemo = async () => {
-      if (fellBack) return;
+      if (fellBack || stale()) return;
       fellBack = true;
       setLiveConnected(false);
       try {
         const data = await callCloudGemini('The call just connected. Greet the caller warmly in Amharic (2 short sentences) and ask if she is safe and free to talk.');
+        if (stale()) return;
         if (data?.reply) {
           setCloudLive(true);
           setTranscript((t) => [...t, { from: 'ai', text: data.reply }]);
@@ -176,6 +239,7 @@ export function VoicePage() {
       } catch {
         // Offline fallback
       }
+      if (stale()) return;
       setCloudLive(false);
       addAiTurn(
         GREETING_AM,
@@ -189,11 +253,14 @@ export function VoicePage() {
       wsRef.current = ws;
 
       const connectTimer = setTimeout(() => {
-        if (ws.readyState !== WebSocket.OPEN) {
+        if (ws.readyState !== WebSocket.OPEN && !stale()) {
+          ws.onclose = null;
+          ws.onerror = null;
           ws.close();
           fallbackToCloudOrDemo();
         }
       }, 1000);
+      connectTimerRef.current = connectTimer;
 
       ws.onopen = () => {
         clearTimeout(connectTimer);
@@ -207,16 +274,17 @@ export function VoicePage() {
         try {
           const msg = JSON.parse(ev.data);
           if (msg.type === 'ready') {
+            readyRef.current = true;
             setLiveConnected(true);
             setTranscript((t) => [
               ...t,
-              { from: 'ai', text: 'Connected to Gemini Live (Amharic Audio). Speak into your microphone.' },
+              { from: 'ai', text: tr('vh_connected') },
             ]);
             startMicStream(ws);
           } else if (msg.type === 'interrupted') {
-            nextPlayTimeRef.current = playCtxRef.current?.currentTime || 0;
+            stopLiveSources();
           } else if (msg.type === 'tool_sent') {
-            setTranscript((t) => [...t, { from: 'ai', text: 'Anonymous alert sent to responder.' }]);
+            setTranscript((t) => [...t, { from: 'ai', text: tr('vh_alert_sent') }]);
           }
         } catch {
           // ignore
@@ -230,7 +298,9 @@ export function VoicePage() {
 
       ws.onclose = () => {
         clearTimeout(connectTimer);
-        if (!liveConnected) fallbackToCloudOrDemo();
+        // Only fall back if this call never became live (handlers are detached on hang-up).
+        if (!stale() && !readyRef.current) fallbackToCloudOrDemo();
+        else if (!stale()) setLiveConnected(false);
       };
     } catch {
       fallbackToCloudOrDemo();
@@ -261,18 +331,20 @@ export function VoicePage() {
       setDistressOpen(true);
     }
 
-    if (cloudLive) {
+    // Always ask the AI first (it may have failed at call start but work now); scripted rules are only the offline fallback.
+    if (navigator.onLine) {
       try {
         const res = await fetch('/api/gemini-chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: clean, history: transcript }),
+          body: JSON.stringify({ message: clean, history: transcript.slice(-8) }),
         });
         if (res.ok) {
           const data = await res.json();
           if (data?.reply) {
+            setCloudLive(true);
             setTranscript((t) => [...t, { from: 'ai', text: data.reply }]);
-            if (isSpeechSupported()) speakText(data.reply, 'am');
+            if (isSpeechSupported()) speakText(data.reply, /[ሀ-፿]/.test(data.reply) ? 'am' : 'en');
             return;
           }
         }
@@ -308,34 +380,41 @@ export function VoicePage() {
   const startVoiceMic = () => {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec || muted) return;
+    if (recRef.current) return; // already listening
+    stopSpeech(); // don't let the mic hear the AI voice
     const rec = new SpeechRec();
     rec.lang = lang === 'am' ? 'am-ET' : 'en-US';
     rec.interimResults = false;
+    recRef.current = rec;
     setListening(true);
     rec.onresult = (e) => {
       const said = e.results?.[0]?.[0]?.transcript || '';
       setListening(false);
       if (said) handleCallerReply(said);
     };
-    rec.onerror = () => setListening(false);
-    rec.onend = () => setListening(false);
-    rec.start();
+    rec.onerror = (e) => {
+      recRef.current = null;
+      setListening(false);
+      const code = e?.error;
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        setTranscript((t) => [...t, { from: 'ai', text: tr('mic_denied') }]);
+      } else if (code === 'language-not-supported') {
+        setTranscript((t) => [...t, { from: 'ai', text: tr('mic_lang_unsupported') }]);
+      }
+    };
+    rec.onend = () => {
+      recRef.current = null;
+      setListening(false);
+    };
+    try {
+      rec.start();
+    } catch {
+      recRef.current = null;
+      setListening(false);
+    }
   };
 
-  const guideSteps =
-    lang === 'am'
-      ? [
-          'በአማርኛ በGemini Live የሚሰራ፦ በተፈጥሮ ይናገሩ፤ ቀጥተኛ የድምፅ መመሪያ ያግኙ።',
-          'ማንም የማይሰማዎትን ጸጥ ያለ የግል ቦታ ይምረጡ።',
-          'እውነተኛ ስምዎን መናገር አይጠበቅብዎትም።',
-          'አንድ ሰው ወደ ክፍሉ ከገባ ወዲያውኑ ጥሪውን ዝግተው + ወይም በፍጥነት መውጫ ይጫኑ።',
-        ]
-      : [
-          'Powered by Gemini Live in Amharic (አማርኛ): speak naturally and get calm, real-time voice guidance.',
-          'Find a quiet, private space where nobody can overhear your call.',
-          'You never have to give your real name. You can just say what you are feeling or ask for options.',
-          'If someone walks into the room, hang up immediately and press + or Quick Exit in the app.',
-        ];
+  const guideSteps = [tr('vh_step1'), tr('vh_step2'), tr('vh_step3'), tr('vh_step4')];
 
   return (
     <div style={{ maxWidth: 740, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -377,17 +456,15 @@ export function VoicePage() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
             <div>
               <h3 style={{ margin: '0 0 6px', fontSize: 19, fontWeight: 800 }}>
-                {lang === 'am' ? 'የGemini Live የአማርኛ የድምፅ ጥሪ' : 'Gemini Live Amharic Voice Session'}
+                {tr('vh_session_title')}
               </h3>
               <p style={{ margin: 0, fontSize: 14, color: 'var(--muted)' }}>
-                {lang === 'am'
-                  ? 'ሚስጥራዊ የድምፅ ውይይት ይጀምሩ ወይም የአደጋ ጊዜ ቁጥሮችን (7711 / 991) ይደውሉ።'
-                  : 'Start an interactive Amharic voice guidance session or dial verified crisis lines (7711 / 991).'}
+                {tr('vh_session_desc')}
               </p>
             </div>
             <button className="btn-orange" onClick={startCall}>
               <PhoneCall size={17} />
-              {lang === 'am' ? 'ጥሪ ጀምር (በአማርኛ)' : 'Start Gemini Live Call'}
+              {tr('vh_start_call')}
             </button>
           </div>
         ) : (
@@ -395,7 +472,7 @@ export function VoicePage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <div style={{ fontSize: 12, fontWeight: 800, color: liveConnected || cloudLive ? '#86efac' : '#fdba74', letterSpacing: '0.06em' }}>
-                  {liveConnected || cloudLive ? 'LIVE GEMINI AI • AMHARIC (ONLINE)' : 'GEMINI LIVE • AMHARIC (OFFLINE FALLBACK)'}
+                  {liveConnected || cloudLive ? tr('vh_live_online') : tr('vh_live_offline')}
                 </div>
                 <div style={{ fontSize: 22, fontWeight: 800 }}>{formatTimer(callSeconds)}</div>
               </div>
@@ -416,7 +493,7 @@ export function VoicePage() {
                   }}
                 >
                   {muted ? <MicOff size={16} /> : <Mic size={16} />}
-                  {muted ? 'Muted' : 'Mic On'}
+                  {muted ? tr('vh_muted') : tr('vh_mic_on')}
                 </button>
                 <button
                   onClick={endCall}
@@ -434,7 +511,7 @@ export function VoicePage() {
                   }}
                 >
                   <PhoneOff size={16} />
-                  {lang === 'am' ? 'ጥሪ ዝጋ' : 'End Call'}
+                  {tr('vh_end_call')}
                 </button>
               </div>
             </div>
@@ -478,21 +555,21 @@ export function VoicePage() {
                 onClick={() => handleCallerReply('አዎ ደህና ነኝ፣ ለማውራት ነፃ ነኝ')}
                 style={{ background: 'rgba(255,255,255,0.16)', color: '#fff', border: '1px solid rgba(255,255,255,0.3)', padding: '6px 12px', fontSize: 12.5, cursor: 'pointer' }}
               >
-                አዎ ደህና ነኝ (Safe to talk)
+                {tr('vh_chip_safe')}
               </button>
               <button
                 className="shape-pill"
                 onClick={() => handleCallerReply('ደህና አይደለሁም')}
                 style={{ background: 'rgba(255,255,255,0.16)', color: '#fff', border: '1px solid rgba(255,255,255,0.3)', padding: '6px 12px', fontSize: 12.5, cursor: 'pointer' }}
               >
-                ደህና አይደለሁም (Not safe)
+                {tr('vh_chip_notsafe')}
               </button>
               <button
                 className="shape-pill"
                 onClick={() => handleCallerReply('አደጋ ላይ ነኝ')}
                 style={{ background: '#991b1b', color: '#fff', border: 'none', padding: '6px 12px', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
               >
-                አደጋ ላይ ነኝ (In danger!)
+                {tr('vh_chip_danger')}
               </button>
             </div>
 
@@ -507,13 +584,13 @@ export function VoicePage() {
                   style={{ padding: '8px 14px' }}
                 >
                   <Mic size={16} />
-                  {listening ? 'Listening...' : 'Speak'}
+                  {listening ? tr('vh_listening') : tr('vh_speak')}
                 </button>
               )}
               <input
                 className="input-orange"
                 style={{ background: 'rgba(255,255,255,0.12)', color: '#fff', borderColor: 'rgba(255,255,255,0.25)' }}
-                placeholder={lang === 'am' ? 'በአማርኛ ወይም በእንግሊዝኛ ይጻፉ...' : 'Or type what you want to say...'}
+                placeholder={tr('vh_type_ph')}
                 value={spokenInput}
                 onChange={(e) => setSpokenInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleCallerReply(spokenInput)}
@@ -529,7 +606,7 @@ export function VoicePage() {
       {/* Guide + Direct Crisis Lines */}
       <div className="orange-card" style={{ padding: 20 }}>
         <h3 style={{ margin: '0 0 12px', fontSize: 18, fontWeight: 800 }}>
-          {lang === 'am' ? 'የድምፅ እርዳታ መስመር እንዴት እንደሚሰራ' : 'How the Gemini Live Amharic Hotline Works'}
+          {tr('vh_how_title')}
         </h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {guideSteps.map((step, i) => (
@@ -554,13 +631,13 @@ export function VoicePage() {
         <div style={{ display: 'flex', gap: 10, marginTop: 18, flexWrap: 'wrap', alignItems: 'center' }}>
           <a href="tel:7711" className="btn-orange" style={{ textDecoration: 'none' }}>
             <PhoneCall size={16} />
-            7711 (National GBV)
+            {tr('vh_call_gbv')}
           </a>
           <a href="tel:991" className="btn-outline-orange" style={{ textDecoration: 'none' }}>
-            991 (Police)
+            {tr('vh_call_police')}
           </a>
           <a href="tel:+251115508394" className="btn-outline-orange" style={{ textDecoration: 'none' }}>
-            EWLA +251 11 550 8394
+            {tr('vh_call_ewla')}
           </a>
           {isSpeechSupported() && (
             <button className="btn-ghost-orange" onClick={() => speakText(guideSteps.join(' '), lang)}>
@@ -629,7 +706,7 @@ export function UssdPage() {
         return `${tr('myth_label')}: ${resolveLText(m.myth, lang)}\n${tr('fact_label')}: ${resolveLText(m.fact, lang)}\n\n1 ${tr('next')}\n0 ${tr('back')}`;
       }
       case 'ended':
-        return 'Session ended. Dial *123# to start again.';
+        return tr('vh_ussd_ended');
       default:
         return '';
     }

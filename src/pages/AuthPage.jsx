@@ -3,7 +3,7 @@ import { KeyRound, Lock, LogIn, LogOut, ShieldCheck, Trash2, UserCheck, UserPlus
 import { useApp } from '../core/appContext';
 
 export default function AuthPage() {
-  const { auth, registerVaultUser, loginVaultUser, logoutVaultUser, deleteRemoteVault, navigate } = useApp();
+  const { auth, registerVaultUser, loginVaultUser, logoutVaultUser, deleteRemoteVault, navigate, tr } = useApp();
   const [mode, setMode] = useState('login'); // 'login' | 'register'
   const [username, setUsername] = useState('');
   const [passphrase, setPassphrase] = useState('');
@@ -14,7 +14,7 @@ export default function AuthPage() {
     e.preventDefault();
     setError('');
     if (username.trim().length < 3 || passphrase.length < 6) {
-      setError('Use a pseudonym (min 3 chars) and passphrase (min 6 chars).');
+      setError(tr('au_err_short'));
       return;
     }
     setBusy(true);
@@ -25,7 +25,7 @@ export default function AuthPage() {
         await loginVaultUser(username.trim(), passphrase);
       }
     } catch (err) {
-      setError(err.message || 'Could not reach vault server (make sure backend is running on port 4000).');
+      setError(err.message || tr('au_err_server'));
     } finally {
       setBusy(false);
     }
@@ -53,25 +53,24 @@ export default function AuthPage() {
             <div>
               <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>@{auth.username}</h2>
               <div style={{ fontSize: 13, color: '#15803d', fontWeight: 700 }}>
-                End-to-End Encrypted (AES-256-GCM) • 1-to-1 Private Vault
+                {tr('au_e2e')}
               </div>
             </div>
           </div>
 
           <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.55, marginTop: 0 }}>
-            Your encryption key is derived in your browser and never leaves your device. The server only stores an
-            opaque encrypted blob for your account—nobody else can read your Safety Plan, Check-ins, or Health logs.
+            {tr('au_key_note')}
           </p>
 
           <div style={{ padding: 12, borderRadius: 14, background: 'var(--orange-50)', fontSize: 13, marginBottom: 18 }}>
-            Last encrypted sync:{' '}
-            <strong>{auth.syncedAt ? new Date(auth.syncedAt).toLocaleTimeString() : 'Syncing...'}</strong>
+            {tr('au_last_sync')}{' '}
+            <strong>{auth.syncedAt ? new Date(auth.syncedAt).toLocaleTimeString() : tr('au_syncing')}</strong>
           </div>
 
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <button className="btn-orange" onClick={logoutVaultUser}>
               <LogOut size={16} />
-              Sign Out &amp; Clear Memory
+              {tr('au_signout')}
             </button>
             <button
               className="btn-outline-orange"
@@ -79,7 +78,7 @@ export default function AuthPage() {
               onClick={deleteRemoteVault}
             >
               <Trash2 size={16} />
-              Wipe Server Vault
+              {tr('au_wipe')}
             </button>
           </div>
         </div>
@@ -107,10 +106,10 @@ export default function AuthPage() {
           </div>
           <div>
             <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>
-              {mode === 'login' ? 'Sign In to Encrypted Vault' : 'Create Anonymous Vault'}
+              {mode === 'login' ? tr('au_title_login') : tr('au_title_register')}
             </h2>
             <div style={{ fontSize: 13, color: 'var(--muted)' }}>
-              Zero-Knowledge AES-256-GCM • No email or phone required
+              {tr('au_sub')}
             </div>
           </div>
         </div>
@@ -134,7 +133,7 @@ export default function AuthPage() {
               setError('');
             }}
           >
-            <LogIn size={15} /> Sign In
+            <LogIn size={15} /> {tr('au_tab_login')}
           </button>
           <button
             type="button"
@@ -145,18 +144,18 @@ export default function AuthPage() {
               setError('');
             }}
           >
-            <UserPlus size={15} /> Create Account
+            <UserPlus size={15} /> {tr('au_tab_register')}
           </button>
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div>
             <label style={{ display: 'block', fontSize: 13, fontWeight: 700, marginBottom: 6 }}>
-              Pseudonym / Anonymous Username (do not use your real name)
+              {tr('au_label_user')}
             </label>
             <input
               className="input-orange"
-              placeholder="e.g. sunrise_24"
+              placeholder={tr('au_ph_user')}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               autoComplete="username"
@@ -165,12 +164,12 @@ export default function AuthPage() {
 
           <div>
             <label style={{ display: 'block', fontSize: 13, fontWeight: 700, marginBottom: 6 }}>
-              Secret Passphrase (derives your AES-256 key locally)
+              {tr('au_label_pass')}
             </label>
             <input
               type="password"
               className="input-orange"
-              placeholder="Minimum 6 characters"
+              placeholder={tr('au_ph_pass')}
               value={passphrase}
               onChange={(e) => setPassphrase(e.target.value)}
               autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
@@ -186,13 +185,13 @@ export default function AuthPage() {
           <div style={{ padding: 12, borderRadius: 14, background: 'var(--orange-50)', fontSize: 12.5, color: 'var(--espresso)', display: 'flex', gap: 8 }}>
             <ShieldCheck size={18} color="var(--orange-600)" style={{ flexShrink: 0 }} />
             <span>
-              Your passphrase never leaves your browser. Only an encrypted 1-to-1 vault blob is stored on the server.
+              {tr('au_pass_note')}
             </span>
           </div>
 
           <button type="submit" className="btn-orange" disabled={busy}>
             <KeyRound size={16} />
-            {busy ? 'Encrypting...' : mode === 'login' ? 'Unlock Private Vault' : 'Create Encrypted Vault'}
+            {busy ? tr('au_encrypting') : mode === 'login' ? tr('au_unlock') : tr('au_create_vault')}
           </button>
 
           <button
@@ -200,7 +199,7 @@ export default function AuthPage() {
             className="btn-outline-orange"
             onClick={() => navigate('home')}
           >
-            Continue Anonymously (No Login Needed)
+            {tr('au_anon')}
           </button>
         </form>
       </div>

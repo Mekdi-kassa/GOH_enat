@@ -48,6 +48,7 @@ class Config:
     max_call_seconds: int
     max_concurrent_calls: int
     log_level: str
+    gemini_api_key_fallback: str = ""
 
 
 def load(env: Mapping[str, str] | None = None) -> Config:
@@ -67,6 +68,7 @@ def load(env: Mapping[str, str] | None = None) -> Config:
 
     return Config(
         gemini_api_key=get("GEMINI_API_KEY"),
+        gemini_api_key_fallback=get("GEMINI_API_KEY_FALLBACK"),
         gemini_model=get("GEMINI_MODEL"),
         gemini_voice=get("GEMINI_VOICE", "Kore"),
         gemini_language_code=get("GEMINI_LANGUAGE_CODE") or None,

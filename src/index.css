@@ -292,3 +292,15 @@ select {
       max-width: 82px;
     }
   }
+/* Floating voice controller */
+.voice-fab-spin { animation: voice-fab-spin 1s linear infinite; }
+@keyframes voice-fab-spin { to { transform: rotate(360deg); } }
+.voice-fab-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; }
+.voice-fab-bars i { display: block; width: 3px; background: var(--orange-600, #ea580c); border-radius: 2px; animation: voice-fab-bar 0.9s ease-in-out infinite; }
+.voice-fab-bars i:nth-child(1) { height: 6px; }
+.voice-fab-bars i:nth-child(2) { height: 14px; animation-delay: 0.15s; }
+.voice-fab-bars i:nth-child(3) { height: 9px; animation-delay: 0.3s; }
+@keyframes voice-fab-bar { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .voice-fab-spin, .voice-fab-bars i { animation: none; }
+}

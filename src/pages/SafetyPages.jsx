@@ -75,19 +75,19 @@ export function CheckInPage() {
         >
           <h3 style={{ margin: '0 0 8px', fontSize: 19, fontWeight: 800 }}>
             {totalScore >= 5
-              ? 'Some warning signs came up'
+              ? tr('sf_r_high')
               : totalScore > 0
-                ? 'A few things felt uncomfortable'
-                : 'No warning signs selected'}
+                ? tr('sf_r_mid')
+                : tr('sf_r_none')}
           </h3>
           <p style={{ margin: '0 0 14px', lineHeight: 1.55, fontSize: 14.5 }}>
             {totalScore >= 5
-              ? 'You deserve to feel safe and respected. Even if there is no physical violence, control, fear, or humiliation is never okay. Consider making a safety plan or talking to a support service.'
-              : 'Trust your instincts. If something ever feels wrong or unsafe, you can explore the Safety Plan or reach out to support anytime.'}
+              ? tr('sf_t_high')
+              : tr('sf_t_low')}
           </p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <button className="btn-orange" onClick={() => navigate('plan')}>
-              Open Safety Plan
+              {tr('sm_open_plan')}
             </button>
             <button className="btn-outline-orange" onClick={() => navigate('helplines')}>
               {tr('support')}
@@ -155,7 +155,7 @@ export function HelplinesPage() {
           </div>
           <div>
             <div style={{ fontWeight: 800, fontSize: 16 }}>{tr('voice_support')}</div>
-            <div style={{ fontSize: 13, opacity: 0.92 }}>Learn how the confidential voice hotline works</div>
+            <div style={{ fontSize: 13, opacity: 0.92 }}>{tr('sf_voice_sub')}</div>
           </div>
         </div>
         <button
@@ -170,7 +170,7 @@ export function HelplinesPage() {
             cursor: 'pointer',
           }}
         >
-          Open Voice Guide
+          {tr('sf_open_voice')}
         </button>
       </div>
 
@@ -239,7 +239,7 @@ export function HelplinesPage() {
                 </a>
               ) : (
                 <span style={{ color: 'var(--muted)', fontWeight: 600 }}>
-                  Number pending local verification
+                  {tr('sf_pending')}
                 </span>
               )}
             </div>
@@ -258,7 +258,7 @@ export function PrivacyPage() {
   const handleSaveCode = async (e) => {
     e.preventDefault();
     if (!/^\d{4,6}$/.test(newCode)) {
-      showToast('Please enter 4 to 6 digits');
+      showToast(tr('sf_toast_digits'));
       return;
     }
     await setUnlockCode(newCode);
@@ -313,7 +313,7 @@ export function PrivacyPage() {
               {tr('privacy_code_change')}
             </button>
             <button className="btn-outline-orange" onClick={quickExit}>
-              Test Calculator Disguise
+              {tr('sf_test_calc')}
             </button>
           </div>
         ) : (
@@ -323,16 +323,16 @@ export function PrivacyPage() {
               style={{ maxWidth: 180 }}
               type="password"
               inputMode="numeric"
-              placeholder="4–6 digits"
+              placeholder={tr('sf_digits_ph')}
               value={newCode}
               onChange={(e) => setNewCode(e.target.value)}
             />
             <button type="submit" className="btn-orange">
               <CheckCircle2 size={16} />
-              Save
+              {tr('sf_save')}
             </button>
             <button type="button" className="btn-outline-orange" onClick={() => setShowCodeForm(false)}>
-              Cancel
+              {tr('cp_cancel')}
             </button>
           </form>
         )}
@@ -356,7 +356,7 @@ export function PrivacyPage() {
             }
           >
             <Volume2 size={16} />
-            Play Audio Guide
+            {tr('sf_play_audio')}
           </button>
         )}
       </div>

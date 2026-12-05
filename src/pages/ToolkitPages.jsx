@@ -27,7 +27,7 @@ export function SafetyPlanPage() {
           <div>
             <h2 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>{tr('plan')}</h2>
             <p style={{ margin: '4px 0 0', fontSize: 14, color: 'var(--muted)' }}>
-              Personal checklist to think through your safety options. Kept in session memory only.
+              {tr('tk_plan_intro')}
             </p>
           </div>
           <div
@@ -99,21 +99,21 @@ export function PreparePage() {
 
   const copySummary = async () => {
     const summary = [
-      notes.who && `Who I'm talking to: ${notes.who}`,
-      notes.when && `When/context: ${notes.when}`,
-      notes.what && `What happened: ${notes.what}`,
-      notes.need && `What I need right now: ${notes.need}`,
-      notes.safePlace && `Safe place / contact: ${notes.safePlace}`,
+      notes.who && `${tr('tk_sum_who')} ${notes.who}`,
+      notes.when && `${tr('tk_sum_when')} ${notes.when}`,
+      notes.what && `${tr('tk_sum_what')} ${notes.what}`,
+      notes.need && `${tr('tk_sum_need')} ${notes.need}`,
+      notes.safePlace && `${tr('tk_sum_safe')} ${notes.safePlace}`,
     ]
       .filter(Boolean)
       .join('\n');
     if (!summary) {
-      showToast('Write at least one note first');
+      showToast(tr('tk_toast_empty'));
       return;
     }
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(summary);
-      showToast('Notes copied to clipboard');
+      showToast(tr('tk_toast_copied'));
     }
   };
 
@@ -122,20 +122,20 @@ export function PreparePage() {
       <div className="orange-card shape-wave-card" style={{ padding: 22, background: 'var(--grad-warm)' }}>
         <h2 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>{tr('prepare')}</h2>
         <p style={{ margin: '6px 0 0', fontSize: 14, color: 'var(--muted)' }}>
-          Organize your thoughts before speaking with a counsellor, friend, or support service. Session-only.
+          {tr('tk_prep_intro')}
         </p>
       </div>
 
       <div className="orange-card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div>
           <label style={{ display: 'block', fontWeight: 700, fontSize: 13, marginBottom: 6 }}>
-            Who I want to talk to (e.g., trusted friend, helpline, doctor)
+            {tr('tk_q_who')}
           </label>
           <input className="input-orange" value={notes.who || ''} onChange={(e) => update('who', e.target.value)} />
         </div>
         <div>
           <label style={{ display: 'block', fontWeight: 700, fontSize: 13, marginBottom: 6 }}>
-            What happened (in my own words)
+            {tr('tk_q_what')}
           </label>
           <textarea
             className="input-orange"
@@ -146,19 +146,19 @@ export function PreparePage() {
         </div>
         <div>
           <label style={{ display: 'block', fontWeight: 700, fontSize: 13, marginBottom: 6 }}>
-            When or how often this has been happening
+            {tr('tk_q_when')}
           </label>
           <input className="input-orange" value={notes.when || ''} onChange={(e) => update('when', e.target.value)} />
         </div>
         <div>
           <label style={{ display: 'block', fontWeight: 700, fontSize: 13, marginBottom: 6 }}>
-            What kind of support I want right now
+            {tr('tk_q_need')}
           </label>
           <input className="input-orange" value={notes.need || ''} onChange={(e) => update('need', e.target.value)} />
         </div>
         <div>
           <label style={{ display: 'block', fontWeight: 700, fontSize: 13, marginBottom: 6 }}>
-            A safe time or place to have this conversation
+            {tr('tk_q_safe')}
           </label>
           <input
             className="input-orange"
@@ -170,7 +170,7 @@ export function PreparePage() {
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
           <button className="btn-orange" onClick={copySummary}>
             <Copy size={16} />
-            Copy Summary
+            {tr('tk_copy')}
           </button>
         </div>
       </div>
@@ -182,26 +182,11 @@ export function FriendGuidePage() {
   const { tr, navigate } = useApp();
 
   const tips = [
-    {
-      title: '1. Listen without judging',
-      body: 'Let her tell her story at her own pace. Avoid interrupting or asking "Why did you stay?"',
-    },
-    {
-      title: '2. Believe her',
-      body: 'Tell her clearly: "I believe you, and this is not your fault."',
-    },
-    {
-      title: '3. Respect her choices',
-      body: 'Do not pressure her to leave immediately or confront the abusive partner—leaving can increase danger.',
-    },
-    {
-      title: '4. Offer practical, safe help',
-      body: 'Offer to keep copies of important documents, a spare key, or agree on a simple code word.',
-    },
-    {
-      title: '5. Share support options gently',
-      body: 'Offer verified helpline numbers or go with her to a support service if she asks.',
-    },
+    { title: tr('tk_tip1_t'), body: tr('tk_tip1_b') },
+    { title: tr('tk_tip2_t'), body: tr('tk_tip2_b') },
+    { title: tr('tk_tip3_t'), body: tr('tk_tip3_b') },
+    { title: tr('tk_tip4_t'), body: tr('tk_tip4_b') },
+    { title: tr('tk_tip5_t'), body: tr('tk_tip5_b') },
   ];
 
   return (
@@ -212,7 +197,7 @@ export function FriendGuidePage() {
           <h2 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>{tr('friend_guide')}</h2>
         </div>
         <p style={{ margin: '6px 0 0', fontSize: 14, color: 'var(--muted)' }}>
-          How to be a safe, supportive ally when someone you care about shares what they are going through.
+          {tr('tk_friend_intro')}
         </p>
       </div>
 
@@ -244,11 +229,11 @@ export function FriendGuidePage() {
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         <button className="btn-orange" onClick={() => navigate('helplines')}>
           <HeartHandshake size={16} />
-          Find Support Services
+          {tr('tk_find_support')}
         </button>
         <button className="btn-outline-orange" onClick={() => navigate('myths')}>
           <Shield size={16} />
-          Share Myth vs Fact Cards
+          {tr('tk_share_myths')}
         </button>
       </div>
     </div>

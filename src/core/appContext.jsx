@@ -101,7 +101,25 @@ function createInitialSession() {
 const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
-  const [lang, setLang] = useState('en');
+  const [lang, setLangState] = useState(() => {
+    try {
+      const saved = localStorage.getItem('goh_lang');
+      return saved && ['en', 'am', 'om', 'ti'].includes(saved) ? saved : 'en';
+    } catch {
+      return 'en';
+    }
+  });
+  const setLang = useCallback((code) => {
+    setLangState(code);
+    try {
+      localStorage.setItem('goh_lang', code);
+    } catch {
+      // ignore (private mode)
+    }
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   const [route, setRoute] = useState({ page: 'home', params: {} });
   const [camouflaged, setCamouflaged] = useState(false);
   const [seenIntro, setSeenIntro] = useState(() => localStorage.getItem(STORAGE_KEYS.SEEN_INTRO) === '1');
@@ -301,7 +319,7 @@ export function AppProvider({ children }) {
     setSeenIntro(true);
   }, []);
 
-  const tr = useCallback((key) => trKey(key, lang), [lang]);
+  const tr = useCallback((key, vars) => trKey(key, lang, vars), [lang]);
 
   const value = {
     lang,
