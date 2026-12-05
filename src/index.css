@@ -38,6 +38,7 @@ body {
   color: var(--espresso);
   font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 button,
@@ -272,7 +273,7 @@ select {
 
   @media (max-width: 640px) {
     .website-container {
-      padding: 0 16px;
+      padding: 0 14px;
     }
 
     .hide-mobile {
@@ -285,5 +286,9 @@ select {
 
     .footer-grid {
       grid-template-columns: 1fr;
+    }
+
+    .mobile-lang-select {
+      max-width: 82px;
     }
   }

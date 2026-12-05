@@ -284,7 +284,7 @@ export default function HomePage() {
           </div>
 
           {/* Right Hero Visual: Shaped Orange Cards Collage */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: 14 }}>
             <div
               className="shape-wave-card"
               style={{
@@ -434,7 +434,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: 18 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: 18 }}>
           {FEATURE_CARDS.map((card) => {
             const Icon = card.icon;
             return (
@@ -617,7 +617,7 @@ export default function HomePage() {
         </div>
 
         {/* IG Posts Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(330px, 1fr))', gap: 20 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))', gap: 20 }}>
           {allPosts.map((post, idx) => {
             const liked = Boolean(session.likes[post.id]);
             const saved = Boolean(savedPosts[post.id]);
